@@ -1,0 +1,72 @@
+/* R&A — design tokens. Mọi màu/khoảng cách/bo góc dùng biến ở đây. */
+:root {
+    /* Màu nền & mực */
+    --paper: #f5eee2;
+    --paper-deep: #ece1d1;
+    --cream: #fbf6ec;
+    --white: #fffdf8;
+    --ink: #241b15;
+    --ink-soft: #4b3d33;
+    --muted: #6b5d52;          /* AA trên --paper (≈5.3:1) */
+    --line: #e2d5c3;
+    --line-strong: #cdbba4;
+
+    /* Thương hiệu */
+    --forest: #264336;         /* màu chính */
+    --forest-deep: #1b3027;
+    --forest-soft: #e3eae4;
+    --clay: #b9573c;           /* nhấn, giá */
+    --clay-dark: #97452f;      /* chữ đất nung trên nền sáng (AA) */
+    --clay-soft: #f6e3da;
+    --saffron: #d6a24f;
+    --saffron-soft: #f7ead2;
+
+    /* Trạng thái */
+    --ok: #2f6b4a;   --ok-soft: #e1efe6;
+    --warn: #8a5a12; --warn-soft: #f8ecd3;
+    --bad: #a23a2a;  --bad-soft: #f8e0da;
+    --info: #2d5670; --info-soft: #e0ebf2;
+
+    /* Chữ */
+    --font-display: "Lora", Georgia, "Times New Roman", serif;
+    --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.875rem;
+    --fs-md: 1rem;
+    --fs-lg: 1.125rem;
+    --fs-xl: 1.375rem;
+    --fs-2xl: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem);
+    --fs-3xl: clamp(2.1rem, 1.4rem + 2.6vw, 3.5rem);
+    --fs-4xl: clamp(2.6rem, 1.6rem + 4.4vw, 5.5rem);
+    --tracking-kicker: 0.18em;
+
+    /* Khoảng cách */
+    --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+    --sp-6: 32px; --sp-7: 48px; --sp-8: 72px; --sp-9: 112px;
+
+    /* Bo góc & bóng */
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 24px;
+    --r-pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(36, 27, 21, 0.06), 0 2px 8px rgba(36, 27, 21, 0.04);
+    --shadow-md: 0 12px 32px rgba(36, 27, 21, 0.10);
+    --shadow-lg: 0 24px 60px rgba(36, 27, 21, 0.16);
+
+    /* Bố cục & chuyển động */
+    --container: 1240px;
+    --header-h: 76px;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --dur: 220ms;
+    --focus: 0 0 0 3px var(--saffron);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root { --dur: 0ms; }
+    *:not(.reveal):not(.sec-item):not(.ra-main), *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
