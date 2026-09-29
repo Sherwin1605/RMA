@@ -27,9 +27,16 @@ if (PageCache::isCacheableRequest()) {
 
 require __DIR__ . '/../app/bootstrap.php';
 
+use App\Controllers\AuthController;
 use App\Core\Request;
 use App\Core\Router;
 
 $router = new Router();
+
+$router->get('/login', [AuthController::class, 'login']);
+$router->post('/login', [AuthController::class, 'authenticate']);
+$router->get('/register', [AuthController::class, 'register']);
+$router->post('/register', [AuthController::class, 'store']);
+$router->post('/logout', [AuthController::class, 'logout']);
 
 $router->dispatch((new Request())->method(), (new Request())->path());
