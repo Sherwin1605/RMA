@@ -29,6 +29,7 @@ require __DIR__ . '/../app/bootstrap.php';
 
 use App\Controllers\AccountController;
 use App\Controllers\AuthController;
+use App\Controllers\ComboController;
 use App\Controllers\HomeController;
 use App\Controllers\MenuController;
 use App\Core\Request;
@@ -39,6 +40,7 @@ $router = new Router();
 $router->get('/', [HomeController::class, 'index']);
 $router->get('/menu', [MenuController::class, 'index']);
 $router->get('/menu/{id}', [MenuController::class, 'show']);
+$router->get('/combos', [ComboController::class, 'index']);
 
 $router->get('/login', [AuthController::class, 'login']);
 $router->post('/login', [AuthController::class, 'authenticate']);
