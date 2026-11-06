@@ -1,0 +1,115 @@
+/* R&A — giao diện quản trị. Dùng tokens.css + components.css; phần cuối "phủ" lại các lớp Bootstrap
+   còn dùng trong view admin (card, table, form, btn) để cùng một ngôn ngữ thiết kế. */
+.admin-body { background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+.admin-shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh;
+    background: linear-gradient(to right, var(--forest-deep) 256px, transparent 256px); }
+
+/* Sidebar */
+.admin-sidebar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: var(--sp-5);
+    padding: var(--sp-5) var(--sp-4); background: var(--forest-deep); color: rgba(245, 238, 226, .86);
+}
+.admin-sidebar .admin-brand { display: flex; gap: var(--sp-3); align-items: center; color: var(--paper); text-decoration: none; padding: 0 var(--sp-2); }
+.admin-brand img { width: 40px; height: 40px; border-radius: 50%; background: var(--paper); }
+.admin-brand strong { color: var(--paper); display: block; font-family: var(--font-display); font-size: var(--fs-xl); line-height: 1; }
+.admin-brand small { display: block; font-size: var(--fs-xs); color: rgba(245, 238, 226, .7); letter-spacing: .04em; }
+.admin-nav { display: grid; gap: var(--sp-4); }
+.admin-nav__group { display: grid; gap: 2px; }
+.admin-nav__label { padding: 0 var(--sp-3) var(--sp-1); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--saffron); }
+.admin-sidebar .admin-nav__link {
+    display: flex; align-items: center; gap: var(--sp-3); padding: 9px var(--sp-3); border-radius: var(--r-sm);
+    color: rgba(245, 238, 226, .86); text-decoration: none; font-size: var(--fs-sm); font-weight: 500;
+}
+.admin-nav__link svg { width: 18px; height: 18px; flex: none; }
+.admin-sidebar .admin-nav__link:hover { background: rgba(245, 238, 226, .08); color: var(--paper); }
+.admin-sidebar .admin-nav__link.is-active { background: var(--paper); color: var(--forest-deep); font-weight: 700; }
+.admin-nav__link:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+.admin-sidebar__foot { margin-top: auto; display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-3); border-top: 1px solid rgba(245, 238, 226, .14); }
+.admin-sidebar__foot strong { display: block; color: var(--paper); font-size: var(--fs-sm); }
+.admin-sidebar__foot small { display: block; font-size: var(--fs-xs); color: rgba(245, 238, 226, .7); }
+.profile-avatar--sm { width: 36px; height: 36px; font-size: var(--fs-md); background: var(--clay); flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--paper); font-family: var(--font-display); }
+
+/* Thanh trên */
+.admin-main { min-width: 0; display: flex; flex-direction: column; }
+.admin-topbar {
+    position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--sp-4);
+    padding: var(--sp-3) var(--sp-6); background: rgba(245, 238, 226, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+.admin-topbar__toggle { display: none; border: 1px solid var(--line-strong); background: var(--white); border-radius: var(--r-sm); width: 40px; height: 40px; place-items: center; }
+.admin-topbar__title { display: grid; flex: 1; min-width: 0; }
+.admin-topbar__crumb { font-size: var(--fs-xs); color: var(--muted); }
+.admin-topbar__heading { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.admin-topbar__actions { display: flex; gap: var(--sp-2); align-items: center; }
+.admin-topbar__actions form { margin: 0; }
+.admin-flash { display: grid; gap: var(--sp-2); padding: var(--sp-4) var(--sp-6) 0; }
+.admin-flash ul { margin: var(--sp-1) 0 0; padding-left: 1.1rem; }
+.admin-content { padding: var(--sp-5) var(--sp-6) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); align-content: start; }
+.admin-content > * { margin-bottom: 0 !important; }
+
+/* Khối dùng chung trong trang quản trị */
+.admin-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--sp-3); }
+.admin-head h1 { font-family: var(--font-display); font-size: var(--fs-2xl); margin: 0; }
+.admin-head p { margin: 2px 0 0; color: var(--muted); font-size: var(--fs-sm); }
+.stat-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .stat-grid { grid-template-columns: 1fr; } }
+.stat-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-4) var(--sp-5); display: grid; gap: 4px; }
+.stat-card__label { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.stat-card__value { font-family: var(--font-display); font-size: var(--fs-xl); color: var(--forest); font-weight: 600; line-height: 1.15; }
+.stat-card__hint { font-size: var(--fs-xs); color: var(--muted); }
+.thumb-sm { width: 48px; height: 48px; border-radius: var(--r-sm); object-fit: cover; background: var(--paper-deep); flex: none; }
+.dish-cell { display: flex; gap: var(--sp-3); align-items: center; }
+
+/* ---- Phủ Bootstrap trong vùng quản trị ---- */
+.admin-content .card, .admin-content .app-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-sm); }
+.admin-content .card-body { padding: var(--sp-5); }
+.admin-content h1.h4, .admin-content .h4 { font-family: var(--font-display); font-weight: 600; }
+.admin-content h2.h6.text-uppercase { font-family: var(--font-body); font-size: var(--fs-xs) !important; letter-spacing: .08em; color: var(--clay-dark) !important; font-weight: 700; }
+.admin-content .text-muted { color: var(--muted) !important; }
+.admin-content .table { --bs-table-bg: transparent; --bs-table-hover-bg: #fdf9f1; font-size: var(--fs-sm); margin-bottom: 0; color: var(--ink); }
+.admin-content .table > thead th {
+    background: var(--cream); color: var(--muted); font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    border-bottom: 1px solid var(--line); padding: var(--sp-3) var(--sp-3); white-space: nowrap;
+}
+.admin-content .table > tbody td { border-color: var(--line); padding: var(--sp-3) var(--sp-3); }
+.admin-content .table td.text-end { white-space: nowrap; }
+.admin-content .table td.text-end form { display: inline-block; margin: 0; }
+.admin-content .table > tbody tr:hover > * { background: #fdf9f1; }
+.admin-content .table-responsive { border: 1px solid var(--line); border-radius: var(--r-sm); }
+.admin-content .form-label { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+.admin-content .form-control, .admin-content .form-select {
+    min-height: 42px; border-color: var(--line-strong); border-radius: var(--r-sm); background-color: var(--white); color: var(--ink); font-size: var(--fs-sm);
+}
+.admin-content .form-control:focus, .admin-content .form-select:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(38, 67, 54, .18); }
+.admin-content .form-check-input:checked { background-color: var(--forest); border-color: var(--forest); }
+.admin-content .btn { border-radius: var(--r-pill); font-weight: 600; font-size: var(--fs-sm); padding: 8px 18px; }
+.admin-content .btn-sm { padding: 5px 12px; font-size: var(--fs-xs); }
+.admin-content .btn-app { background: var(--forest); border: 1px solid var(--forest); color: var(--white); }
+.admin-content .btn-app:hover { background: var(--forest-deep); color: var(--white); }
+.admin-content .btn-outline-app, .admin-content .btn-outline-secondary { background: transparent; border: 1px solid var(--line-strong); color: var(--ink); }
+.admin-content .btn-outline-app:hover, .admin-content .btn-outline-secondary:hover { background: var(--white); border-color: var(--ink); color: var(--ink); }
+.admin-content .btn-outline-warning { background: transparent; border: 1px solid #d9b77a; color: var(--warn); }
+.admin-content .btn-outline-warning:hover { background: var(--warn-soft); color: var(--warn); }
+.admin-content .btn-outline-danger { background: transparent; border: 1px solid #e2a597; color: var(--bad); }
+.admin-content .btn-outline-danger:hover { background: var(--bad-soft); color: var(--bad); }
+.admin-content .text-bg-light { background: var(--cream) !important; }
+.admin-content .border { border-color: var(--line) !important; }
+
+@media (max-width: 1100px) {
+    .admin-shell { grid-template-columns: 1fr; background: none; }
+    .admin-sidebar { position: fixed; inset: 0 auto 0 0; width: 272px; z-index: 40; transform: translateX(-100%); transition: transform var(--dur) var(--ease); box-shadow: var(--shadow-lg); }
+    .admin-sidebar.is-open { transform: none; }
+    .admin-topbar__toggle { display: inline-grid; }
+    .admin-topbar { padding: var(--sp-3) var(--sp-4); }
+    .admin-content, .admin-flash { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+    .admin-topbar__actions .btn-ra--ghost { display: none; }
+}
+
+/* Form combo */
+.combo-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); max-width: 980px; }
+.combo-form select, .combo-form input[type="file"] { min-width: 0; max-width: 100%; }
+.combo-items { display: grid; gap: var(--sp-2); }
+.combo-item-row { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto; gap: var(--sp-3); align-items: center; }
+.combo-item-row .field { gap: 0; }
+.combo-form__wide { grid-column: span 2; }
+@media (max-width: 720px) { .combo-form__wide { grid-column: auto; } .combo-item-row { grid-template-columns: minmax(0, 1fr) 76px auto; } }

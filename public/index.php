@@ -33,6 +33,7 @@ use App\Controllers\BookingController;
 use App\Controllers\ComboController;
 use App\Controllers\HomeController;
 use App\Controllers\MenuController;
+use App\Controllers\Admin\DashboardController;
 use App\Core\Request;
 use App\Core\Router;
 
@@ -59,5 +60,7 @@ $router->post('/logout', [AuthController::class, 'logout']);
 $router->get('/profile', [AccountController::class, 'profile']);
 $router->post('/profile', [AccountController::class, 'updateProfile']);
 $router->post('/profile/password', [AccountController::class, 'updatePassword']);
+
+$router->get('/admin', [DashboardController::class, 'index']);
 
 $router->dispatch((new Request())->method(), (new Request())->path());
