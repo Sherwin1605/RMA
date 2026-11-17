@@ -33,10 +33,12 @@ use App\Controllers\BookingController;
 use App\Controllers\ComboController;
 use App\Controllers\HomeController;
 use App\Controllers\MenuController;
+use App\Controllers\Admin\BookingController as AdminBookingController;
 use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Controllers\Admin\ComboController as AdminComboController;
 use App\Controllers\Admin\MenuController as AdminMenuController;
+use App\Controllers\Admin\OrderController as AdminOrderController;
 use App\Core\Request;
 use App\Core\Router;
 
@@ -83,5 +85,13 @@ $router->post('/admin/menu', [AdminMenuController::class, 'store']);
 $router->get('/admin/menu/{id}/edit', [AdminMenuController::class, 'edit']);
 $router->post('/admin/menu/{id}', [AdminMenuController::class, 'update']);
 $router->post('/admin/menu/{id}/toggle', [AdminMenuController::class, 'toggle']);
+
+$router->get('/admin/bookings', [AdminBookingController::class, 'index']);
+$router->get('/admin/bookings/{id}', [AdminBookingController::class, 'show']);
+$router->post('/admin/bookings/{id}/status', [AdminBookingController::class, 'updateStatus']);
+
+$router->get('/admin/orders', [AdminOrderController::class, 'index']);
+$router->get('/admin/orders/{id}', [AdminOrderController::class, 'show']);
+$router->post('/admin/orders/{id}/status', [AdminOrderController::class, 'updateStatus']);
 
 $router->dispatch((new Request())->method(), (new Request())->path());
