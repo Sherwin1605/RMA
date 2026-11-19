@@ -33,6 +33,12 @@ use App\Controllers\BookingController;
 use App\Controllers\ComboController;
 use App\Controllers\HomeController;
 use App\Controllers\MenuController;
+use App\Controllers\Admin\BookingController as AdminBookingController;
+use App\Controllers\Admin\DashboardController;
+use App\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Controllers\Admin\ComboController as AdminComboController;
+use App\Controllers\Admin\MenuController as AdminMenuController;
+use App\Controllers\Admin\OrderController as AdminOrderController;
 use App\Core\Request;
 use App\Core\Router;
 
@@ -59,5 +65,33 @@ $router->post('/logout', [AuthController::class, 'logout']);
 $router->get('/profile', [AccountController::class, 'profile']);
 $router->post('/profile', [AccountController::class, 'updateProfile']);
 $router->post('/profile/password', [AccountController::class, 'updatePassword']);
+
+$router->get('/admin', [DashboardController::class, 'index']);
+$router->get('/admin/categories', [AdminCategoryController::class, 'index']);
+$router->get('/admin/categories/create', [AdminCategoryController::class, 'create']);
+$router->post('/admin/categories', [AdminCategoryController::class, 'store']);
+$router->get('/admin/categories/{id}/edit', [AdminCategoryController::class, 'edit']);
+$router->post('/admin/categories/{id}', [AdminCategoryController::class, 'update']);
+$router->post('/admin/categories/{id}/toggle', [AdminCategoryController::class, 'toggle']);
+$router->get('/admin/combos', [AdminComboController::class, 'index']);
+$router->get('/admin/combos/create', [AdminComboController::class, 'create']);
+$router->post('/admin/combos', [AdminComboController::class, 'store']);
+$router->get('/admin/combos/{id}/edit', [AdminComboController::class, 'edit']);
+$router->post('/admin/combos/{id}', [AdminComboController::class, 'update']);
+$router->post('/admin/combos/{id}/toggle', [AdminComboController::class, 'toggle']);
+$router->get('/admin/menu', [AdminMenuController::class, 'index']);
+$router->get('/admin/menu/create', [AdminMenuController::class, 'create']);
+$router->post('/admin/menu', [AdminMenuController::class, 'store']);
+$router->get('/admin/menu/{id}/edit', [AdminMenuController::class, 'edit']);
+$router->post('/admin/menu/{id}', [AdminMenuController::class, 'update']);
+$router->post('/admin/menu/{id}/toggle', [AdminMenuController::class, 'toggle']);
+
+$router->get('/admin/bookings', [AdminBookingController::class, 'index']);
+$router->get('/admin/bookings/{id}', [AdminBookingController::class, 'show']);
+$router->post('/admin/bookings/{id}/status', [AdminBookingController::class, 'updateStatus']);
+
+$router->get('/admin/orders', [AdminOrderController::class, 'index']);
+$router->get('/admin/orders/{id}', [AdminOrderController::class, 'show']);
+$router->post('/admin/orders/{id}/status', [AdminOrderController::class, 'updateStatus']);
 
 $router->dispatch((new Request())->method(), (new Request())->path());
