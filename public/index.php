@@ -35,6 +35,7 @@ use App\Controllers\HomeController;
 use App\Controllers\MenuController;
 use App\Controllers\Admin\BookingController as AdminBookingController;
 use App\Controllers\Admin\DashboardController;
+use App\Controllers\Admin\InventoryController;
 use App\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Controllers\Admin\ComboController as AdminComboController;
 use App\Controllers\Admin\MenuController as AdminMenuController;
@@ -93,5 +94,9 @@ $router->post('/admin/bookings/{id}/status', [AdminBookingController::class, 'up
 $router->get('/admin/orders', [AdminOrderController::class, 'index']);
 $router->get('/admin/orders/{id}', [AdminOrderController::class, 'show']);
 $router->post('/admin/orders/{id}/status', [AdminOrderController::class, 'updateStatus']);
+
+$router->get('/admin/inventory', [InventoryController::class, 'index']);
+$router->get('/admin/inventory/movements', [InventoryController::class, 'movements']);
+$router->post('/admin/inventory/movements', [InventoryController::class, 'storeMovement']);
 
 $router->dispatch((new Request())->method(), (new Request())->path());
