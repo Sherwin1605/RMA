@@ -40,6 +40,7 @@ use App\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Controllers\Admin\ComboController as AdminComboController;
 use App\Controllers\Admin\MenuController as AdminMenuController;
 use App\Controllers\Admin\OrderController as AdminOrderController;
+use App\Controllers\Admin\StaffController;
 use App\Core\Request;
 use App\Core\Router;
 
@@ -94,6 +95,14 @@ $router->post('/admin/bookings/{id}/status', [AdminBookingController::class, 'up
 $router->get('/admin/orders', [AdminOrderController::class, 'index']);
 $router->get('/admin/orders/{id}', [AdminOrderController::class, 'show']);
 $router->post('/admin/orders/{id}/status', [AdminOrderController::class, 'updateStatus']);
+
+$router->get('/admin/staff', [StaffController::class, 'index']);
+$router->get('/admin/staff/shifts', [StaffController::class, 'shifts']);
+$router->post('/admin/staff/shifts', [StaffController::class, 'storeShift']);
+$router->get('/admin/staff/create', [StaffController::class, 'create']);
+$router->post('/admin/staff', [StaffController::class, 'store']);
+$router->get('/admin/staff/{id}/edit', [StaffController::class, 'edit']);
+$router->post('/admin/staff/{id}', [StaffController::class, 'update']);
 
 $router->get('/admin/inventory', [InventoryController::class, 'index']);
 $router->get('/admin/inventory/movements', [InventoryController::class, 'movements']);
