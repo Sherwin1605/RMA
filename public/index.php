@@ -40,6 +40,7 @@ use App\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Controllers\Admin\ComboController as AdminComboController;
 use App\Controllers\Admin\MenuController as AdminMenuController;
 use App\Controllers\Admin\OrderController as AdminOrderController;
+use App\Controllers\Admin\ReportController;
 use App\Controllers\Admin\StaffController;
 use App\Controllers\Admin\SettingController;
 use App\Core\Request;
@@ -108,6 +109,9 @@ $router->post('/admin/staff/{id}', [StaffController::class, 'update']);
 $router->get('/admin/inventory', [InventoryController::class, 'index']);
 $router->get('/admin/inventory/movements', [InventoryController::class, 'movements']);
 $router->post('/admin/inventory/movements', [InventoryController::class, 'storeMovement']);
+
+$router->get('/admin/reports', [ReportController::class, 'index']);
+$router->get('/admin/reports/export', [ReportController::class, 'export']);
 
 $router->get('/admin/settings', [SettingController::class, 'index']);
 $router->post('/admin/settings', [SettingController::class, 'update']);
