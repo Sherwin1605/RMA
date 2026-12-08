@@ -1,0 +1,302 @@
+"""Vector retrieval for the menu advisor (RAG).
+
+Chunking: one menu item = one chunk ("title: <tên món> | text: <nhóm, giá, mô tả>").
+Dishes are short, so they are never split by length and there is no overlap.
+
+Retrieval: the question and every chunk are embedded with a Gemini embedding
+model (``gemini-embedding-2`` by default, 768 dimensions) and ranked by cosine
+similarity.  Chunk vectors are cached by the hash of their text, in memory and in
+a JSON file under /tmp, so a warm serverless instance only embeds dishes that
+are new or whose text changed.  Missing vectors are fetched in batches with
+``batchEmbedContents`` (one HTTP call per 100 dishes).
+
+When the key is missing or the embedding call fails, callers fall back to the
+keyword ranking so the advisor keeps working.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import re
+import tempfile
+import threading
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+KNOWLEDGE_PATH = Path(__file__).resolve().parent / "knowledge.json"
+_API_BASE = "https://generativelanguage.googleapis.com/v1beta"
+_BATCH_LIMIT = 100  # batchEmbedContents accepts at most 100 requests per call
+
+_cache: list[dict[str, Any]] | None = None
+_vectors: dict[str, list[float]] = {}
+_vectors_loaded = False
+_lock = threading.Lock()
+
+
+class EmbeddingError(RuntimeError):
+    def __init__(self, message: str, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
+
+
+# --------------------------------------------------------------------------
+# Configuration
+# --------------------------------------------------------------------------
+
+def _env(name: str, default: str = "") -> str:
+    value = os.getenv(name, "").strip().strip('"').strip("'").strip()
+    return value or default
+
+
+def embedding_model() -> str:
+    return _env("GEMINI_EMBEDDING_MODEL", "gemini-embedding-2")
+
+
+def embedding_fallback_model() -> str:
+    return _env("GEMINI_EMBEDDING_FALLBACK_MODEL", "gemini-embedding-001")
+
+
+def embedding_dim() -> int:
+    try:
+        return max(128, min(3072, int(_env("GEMINI_EMBEDDING_DIM", "768"))))
+    except ValueError:
+        return 768
+
+
+def _cache_file() -> Path:
+    return Path(_env("RAG_CACHE_FILE", str(Path(tempfile.gettempdir()) / "rma_menu_vectors.json")))
+
+
+def _load_knowledge() -> list[dict[str, Any]]:
+    global _cache
+    if _cache is None:
+        _cache = json.loads(KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+    return _cache
+
+
+# --------------------------------------------------------------------------
+# Chunking
+# --------------------------------------------------------------------------
+
+def chunk_text(item: dict[str, Any]) -> str:
+    """Text of the single chunk that represents one dish."""
+    title = re.sub(r"\s+", " ", str(item.get("title") or "")).strip() or "none"
+    tags = ", ".join(str(t) for t in (item.get("tags") or []) if t)
+    parts = []
+    if tags:
+        parts.append(f"Nhóm: {tags}.")
+    price = item.get("price")
+    if price:
+        parts.append(f"Giá: {int(float(price)):,} VND.")
+    desc = re.sub(r"\s+", " ", str(item.get("content") or "")).strip()
+    if desc:
+        parts.append(desc)
+    return f"title: {title} | text: {' '.join(parts) or title}"
+
+
+def query_text(query: str) -> str:
+    clean = re.sub(r"\s+", " ", query).strip()
+    return f"task: search result | query: {clean}"
+
+
+# --------------------------------------------------------------------------
+# Gemini embeddings
+# --------------------------------------------------------------------------
+
+def _post(url: str, payload: dict[str, Any], key: str, timeout: float) -> dict[str, Any]:
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": key},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = ""
+        try:
+            body = exc.read().decode("utf-8", "replace")
+            body = json.loads(body).get("error", {}).get("message", body)
+        except Exception:
+            pass
+        raise EmbeddingError(f"HTTP {exc.code}: {str(body)[:300]}", exc.code) from exc
+    except urllib.error.URLError as exc:
+        raise EmbeddingError(f"network error: {exc.reason}") from exc
+    except TimeoutError as exc:
+        raise EmbeddingError("timeout") from exc
+
+
+def _request_entry(model: str, text: str) -> dict[str, Any]:
+    entry: dict[str, Any] = {
+        "model": f"models/{model}",
+        "content": {"parts": [{"text": text}]},
+        "outputDimensionality": embedding_dim(),
+    }
+    if not model.startswith("gemini-embedding-2"):
+        # Older models take the task as a field; gemini-embedding-2 reads it from
+        # the "task: ... | query:" / "title: ... | text:" prefixes instead.
+        entry["taskType"] = "RETRIEVAL_QUERY" if text.startswith("task:") else "RETRIEVAL_DOCUMENT"
+    return entry
+
+
+def _normalize(vector: list[float]) -> list[float]:
+    norm = math.sqrt(sum(x * x for x in vector))
+    return [x / norm for x in vector] if norm else vector
+
+
+def _embed_batch(texts: list[str], key: str, model: str, timeout: float) -> list[list[float]]:
+    url = f"{_API_BASE}/models/{model}:batchEmbedContents"
+    vectors: list[list[float]] = []
+    deadline = time.perf_counter() + timeout
+    for start in range(0, len(texts), _BATCH_LIMIT):
+        remaining = deadline - time.perf_counter()
+        if remaining <= 0.5:
+            raise EmbeddingError("timeout")
+        chunk = texts[start:start + _BATCH_LIMIT]
+        data = _post(url, {"requests": [_request_entry(model, t) for t in chunk]}, key, remaining)
+        got = [e.get("values") or [] for e in data.get("embeddings") or []]
+        if len(got) != len(chunk) or any(not v for v in got):
+            raise EmbeddingError("embedding response is missing vectors")
+        vectors.extend(_normalize([float(x) for x in v]) for v in got)
+    return vectors
+
+
+def _model_unavailable(exc: EmbeddingError) -> bool:
+    """True when another embedding model might work (model missing or unsupported)."""
+    return exc.status in (400, 404) and "API key" not in str(exc)
+
+
+# --------------------------------------------------------------------------
+# Vector cache (memory + /tmp)
+# --------------------------------------------------------------------------
+
+def _cache_key(model: str, text: str) -> str:
+    return hashlib.sha1(f"{model}|{embedding_dim()}|{text}".encode("utf-8")).hexdigest()
+
+
+def _load_vector_file() -> None:
+    global _vectors_loaded
+    if _vectors_loaded:
+        return
+    _vectors_loaded = True
+    try:
+        data = json.loads(_cache_file().read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            _vectors.update({k: v for k, v in data.items() if isinstance(v, list)})
+    except Exception:
+        pass
+
+
+def _save_vector_file() -> None:
+    try:
+        path = _cache_file()
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(_vectors), encoding="utf-8")
+        tmp.replace(path)
+    except Exception:
+        pass  # read-only disk: the in-memory cache still works
+
+
+def _document_vectors(texts: list[str], key: str, model: str, timeout: float) -> list[list[float]]:
+    with _lock:
+        _load_vector_file()
+        missing = [t for t in dict.fromkeys(texts) if _cache_key(model, t) not in _vectors]
+    if missing:
+        fresh = _embed_batch(missing, key, model, timeout)
+        with _lock:
+            for text, vector in zip(missing, fresh):
+                _vectors[_cache_key(model, text)] = vector
+            _save_vector_file()
+    return [_vectors[_cache_key(model, t)] for t in texts]
+
+
+# --------------------------------------------------------------------------
+# Retrieval
+# --------------------------------------------------------------------------
+
+def cosine(a: list[float], b: list[float]) -> float:
+    if len(a) != len(b) or not a:
+        return 0.0
+    dot = sum(x * y for x, y in zip(a, b))
+    na = math.sqrt(sum(x * x for x in a))
+    nb = math.sqrt(sum(y * y for y in b))
+    return dot / (na * nb) if na and nb else 0.0
+
+
+def semantic_scores(query: str, items: list[dict[str, Any]], key: str, timeout: float = 8.0) -> list[float]:
+    """Cosine similarity between the question and each dish, in the order of ``items``.
+
+    Tries GEMINI_EMBEDDING_MODEL, then GEMINI_EMBEDDING_FALLBACK_MODEL when the first
+    model is missing.  Question and dishes always use the same model, because vectors
+    from different models are not comparable.  Raises EmbeddingError on failure;
+    callers then rank by keywords.
+    """
+    if not items:
+        return []
+    texts = [chunk_text(i) for i in items]
+    deadline = time.perf_counter() + timeout
+    errors = []
+    for model in dict.fromkeys([embedding_model(), embedding_fallback_model()]):
+        remaining = deadline - time.perf_counter()
+        if remaining <= 1:
+            errors.append(f"{model}: skipped (time budget used up)")
+            break
+        try:
+            q_vector = _embed_batch([query_text(query)], key, model, remaining)[0]
+            doc_vectors = _document_vectors(texts, key, model, max(1.0, deadline - time.perf_counter()))
+            return [cosine(q_vector, v) for v in doc_vectors]
+        except EmbeddingError as exc:
+            errors.append(f"{model}: {exc}")
+            if not _model_unavailable(exc):
+                break
+    raise EmbeddingError(" | ".join(errors))
+
+
+def _tokenize(text: str) -> list[str]:
+    return re.findall(r"\w+", text.lower(), flags=re.UNICODE)
+
+
+def _keyword_scores(query: str, items: list[dict[str, Any]]) -> dict[str, float]:
+    tokens = set(_tokenize(query))
+    scores: dict[str, float] = {}
+    for item in items:
+        haystack = set(_tokenize(f"{item.get('title', '')} {item.get('content', '')} {' '.join(item.get('tags', []))}"))
+        if tokens:
+            scores[str(item["id"])] = len(tokens & haystack) / len(tokens)
+    return scores
+
+
+def retrieve(query: str, top_k: int = 3, items: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+    """Return the top-k dishes for a query: cosine on embeddings, keyword overlap as fallback."""
+    items = items if items is not None else _load_knowledge()
+    if not items:
+        return []
+    key = _env("GEMINI_API_KEY") or _env("GOOGLE_API_KEY")
+    if key:
+        try:
+            scores = semantic_scores(query, items, key)
+            order = sorted(range(len(items)), key=lambda i: scores[i], reverse=True)
+            return [items[i] for i in order[:max(1, top_k)]]
+        except Exception:
+            pass
+    scores_kw = _keyword_scores(query, items)
+    ranked = sorted(scores_kw.items(), key=lambda pair: pair[1], reverse=True)[: max(1, top_k)]
+    by_id = {str(item["id"]): item for item in items}
+    return [by_id[item_id] for item_id, _ in ranked if item_id in by_id]
+
+
+def status() -> dict[str, Any]:
+    """Small diagnostics block for /api/health."""
+    return {
+        "embedding_model": embedding_model(),
+        "embedding_fallback_model": embedding_fallback_model(),
+        "embedding_dim": embedding_dim(),
+        "cached_vectors": len(_vectors),
+    }
