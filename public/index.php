@@ -28,6 +28,7 @@ if (PageCache::isCacheableRequest()) {
 require __DIR__ . '/../app/bootstrap.php';
 
 use App\Controllers\AccountController;
+use App\Controllers\AiController;
 use App\Controllers\AuthController;
 use App\Controllers\BookingController;
 use App\Controllers\ComboController;
@@ -59,6 +60,9 @@ $router->get('/bookings/availability', [BookingController::class, 'availability'
 $router->post('/bookings', [BookingController::class, 'store']);
 $router->get('/bookings/{id}/pay', [BookingController::class, 'pay']);
 $router->post('/bookings/{id}/cancel', [BookingController::class, 'cancel']);
+
+$router->get('/ai', [AiController::class, 'index']);
+$router->get('/ai/history', [AiController::class, 'history']);
 
 $router->get('/login', [AuthController::class, 'login']);
 $router->post('/login', [AuthController::class, 'authenticate']);
