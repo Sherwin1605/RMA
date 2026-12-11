@@ -1,0 +1,21 @@
+FROM dunglas/frankenphp:1-php8.4-alpine AS base
+WORKDIR /app
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+RUN set -eux; \
+    if ! php -m | grep -qi '^pdo_pgsql$'; then apk add --no-cache libpq-dev && docker-php-ext-install pdo_pgsql; fi; \
+    if ! php -m | grep -qi '^mbstring$'; then docker-php-ext-install mbstring; fi
+
+FROM base AS dependencies
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+RUN apk add --no-cache unzip
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --no-progress --optimize-autoloader
+
+FROM base AS runtime
+COPY --from=dependencies /app/vendor ./vendor
+COPY Caddyfile /etc/caddy/Caddyfile
+COPY app ./app
+COPY api ./api
+COPY public ./public
+ENV PORT=80
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
