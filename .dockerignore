@@ -1,0 +1,12 @@
+.git
+.gitignore
+tools
+vendor
+backend
+database
+storage
+public/uploads
+.env
+.env.*
+README.md
+LICENSE
