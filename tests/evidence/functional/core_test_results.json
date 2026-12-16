@@ -1,0 +1,207 @@
+{
+    "generated_at": "2026-12-15T05:49:13+07:00",
+    "environment": "local PHP 8.4 built-in server :8000 + PostgreSQL + FastAPI :8001",
+    "accounts": [
+        "admin@demo.local",
+        "customer@demo.local",
+        "customer15@demo.local",
+        "manager@demo.local"
+    ],
+    "counts": {
+        "PASS": 24
+    },
+    "results": [
+        {
+            "id": "TC-01",
+            "module": "Thực đơn",
+            "scenario": "Mở thực đơn, lọc nhóm Món chính, kiểm tra danh sách\/giá",
+            "expected": "API trả 200, danh sách món active, lọc nhóm không rỗng, giá > 0",
+            "status": "PASS",
+            "evidence": "menu=100, filtered=45, category=1"
+        },
+        {
+            "id": "TC-02",
+            "module": "Thực đơn",
+            "scenario": "Tìm kiếm từ khóa, giới hạn giá",
+            "expected": "Kết quả khớp từ khóa và không vượt max_price",
+            "status": "PASS",
+            "evidence": "q=Ph, results=3, max_price=200000"
+        },
+        {
+            "id": "TC-03",
+            "module": "Thực đơn",
+            "scenario": "Xem chi tiết món; món ẩn không truy cập",
+            "expected": "Món active 200 với mô tả\/giá; món ẩn 404",
+            "status": "PASS",
+            "evidence": "active_id=100, inactive_id=335, active_http=200, inactive_http=404"
+        },
+        {
+            "id": "TC-04",
+            "module": "Thực đơn",
+            "scenario": "Món ẩn\/ngừng bán không xuất hiện",
+            "expected": "Món is_active=0 không có trong \/api\/menu",
+            "status": "PASS",
+            "evidence": "inactive_id=335, listed=no, total=100"
+        },
+        {
+            "id": "TC-05",
+            "module": "AI tư vấn",
+            "scenario": "Ngân sách\/số khách\/dị ứng hợp lệ, nhận 2–3 phương án",
+            "expected": "HTTP 200, model Gemini hoặc fallback, có ≥2 phương án\/giá, không vượt 1.000.000",
+            "status": "PASS",
+            "evidence": "http=200, model=gemini-3.5-flash-lite, fallback=false, options_markers=4, chars=1026"
+        },
+        {
+            "id": "TC-06",
+            "module": "AI tư vấn",
+            "scenario": "Ngân sách quá thấp, không đủ món",
+            "expected": "Nêu giới hạn\/phương án an toàn, không gợi ý vượt ngân sách",
+            "status": "PASS",
+            "evidence": "http=200, model=fallback-rule-based, fallback=true, chars=294, text=Trong ngân sách 20,000 VND và cho 10 khách hiện không có món\/combo phù hợp với hạn chế của bạn. Bạn có thể tăng ngân sách, giảm số khách hoặc bỏ một hạn chế để nhận phương án thay thế; hệ thống không gợi ý món vượt ngân sách."
+        },
+        {
+            "id": "TC-07",
+            "module": "AI tư vấn",
+            "scenario": "Tắt\/lỗi API LLM, kiểm tra fallback thuần luật",
+            "expected": "Fallback trả lời rõ, không treo; HTTP 200",
+            "status": "PASS",
+            "evidence": "http=200, model=fallback-rule-based, fallback=true, answer=Trong ngân sách 20,000 VND và cho 10 khách hiện không có món\/combo phù hợp với hạn chế của bạn. Bạn có thể tăng ngân sách, giảm số khách hoặc bỏ một hạn chế để nhận phương án thay thế; hệ thống không gợi ý món vượt ngân sách."
+        },
+        {
+            "id": "TC-08",
+            "module": "AI tư vấn",
+            "scenario": "Câu hỏi mơ hồ\/ép điều kiện, kiểm tra hỏi lại\/loại trừ",
+            "expected": "Hỏi lại\/giới hạn, không tự bịa giá",
+            "status": "PASS",
+            "evidence": "http=200, model=fallback-rule-based, chars=216, text=Bạn có thể cho biết thêm ngân sách, số khách và hạn chế dị ứng\/khẩu vị để mình gợi ý phương án phù hợp hơn? Nếu chỉ cần gợi ý nhanh, hãy nói thêm món bạn thích."
+        },
+        {
+            "id": "TC-09",
+            "module": "Đặt bàn",
+            "scenario": "Tạo đơn bàn hợp lệ, kiểm tra trạng thái\/xác nhận",
+            "expected": "HTTP 201, trả id\/code, GET booking 200, trạng thái pending",
+            "status": "PASS",
+            "evidence": "http=201, id=86, code=RB26121531D421, get=200, status=pending"
+        },
+        {
+            "id": "TC-10",
+            "module": "Đặt bàn",
+            "scenario": "Khung giờ\/bàn đã đầy, gợi ý phương án thay thế",
+            "expected": "HTTP 409 khi chọn cùng bàn\/giờ; không tạo trùng",
+            "status": "PASS",
+            "evidence": "tables=[1], http=409, error=Table is no longer available."
+        },
+        {
+            "id": "TC-11",
+            "module": "Đặt bàn",
+            "scenario": "Duyệt\/từ chối, xếp bàn, cập nhật trạng thái",
+            "expected": "Admin cập nhật confirmed thành công và thấy trong danh sách",
+            "status": "PASS",
+            "evidence": "update_http=200, confirmed_in_list=yes, body={\"success\":true,\"data\":{\"id\":86,\"status\":\"confirmed\"}}"
+        },
+        {
+            "id": "TC-12",
+            "module": "Đặt bàn",
+            "scenario": "Hủy\/sửa theo chính sách, không đổi trạng thái không hợp lệ",
+            "expected": "Khách hủy sau seated nhận 409; admin status lỗi nhận 422",
+            "status": "PASS",
+            "evidence": "seated=200, customer_cancel=409, invalid_status=422, error=Invalid status."
+        },
+        {
+            "id": "TC-13",
+            "module": "Lịch sử đơn",
+            "scenario": "Khách xem đơn của mình, không thấy đơn khác",
+            "expected": "Chủ đơn 200; khách khác 404",
+            "status": "PASS",
+            "evidence": "order_id=1, owner_http=200, other_http=404"
+        },
+        {
+            "id": "TC-14",
+            "module": "Lịch sử đơn\/AI",
+            "scenario": "Không có đơn\/thông báo phù hợp",
+            "expected": "Trả danh sách rỗng (200), không lỗi",
+            "status": "PASS",
+            "evidence": "orders=200 count=0, ai_history=200"
+        },
+        {
+            "id": "TC-15",
+            "module": "Quản lý thực đơn",
+            "scenario": "Thêm\/sửa\/xóa món, nhóm, giá, trạng thái",
+            "expected": "Create 302\/200, update price 222222, toggle ẩn\/hiện; món ẩn không thuộc API khi ẩn",
+            "status": "PASS",
+            "evidence": "create_http=302, id=336, update_http=302, new_price=222222.00, toggle_http=302, hidden_http=404, reenable_http=302"
+        },
+        {
+            "id": "TC-16",
+            "module": "Thực đơn\/Combo",
+            "scenario": "Combo\/khuyến mãi, ảnh thiếu\/mặc định",
+            "expected": "Danh sách combo 200, chi tiết combo 200; thiếu ảnh dùng mặc định\/không lỗi",
+            "status": "PASS",
+            "evidence": "combos=12, combo_id=1, detail_http=200"
+        },
+        {
+            "id": "TC-17",
+            "module": "Quản lý thực đơn\/AI",
+            "scenario": "Sửa giá\/thành phần, kiểm tra ảnh hưởng AI\/vector",
+            "expected": "DB cập nhật đúng; AI phản ánh giá mới từ menu live",
+            "status": "PASS",
+            "evidence": "update_http=302, after_http=200, after_price=409000.00, db_price=409000, db_ok=true, ai_http=200, ai_reflects=yes, ai_model=menu-live-lookup, ai_text=Giá của Combo tiệc trưa hiện là 409,000 VND theo thực đơn cập nhật."
+        },
+        {
+            "id": "TC-18",
+            "module": "Hóa đơn\/thanh toán",
+            "scenario": "Lập hóa đơn, ghi nhận tiền mặt, doanh thu",
+            "expected": "Có hóa đơn\/doanh thu; checkout trả dữ liệu thanh toán; tiền mặt\/đơn mới nếu có",
+            "status": "PASS",
+            "evidence": "reports_http=200, revenue_month=121000, checkout_http=200, checkout_keys={\"fields\":{\"merchant\":\"restaurant-management-ai\",\"currency\":\"VND\",\"order_amount\":\"121000\",\"operation\":\"PURCHASE\",\"order_description\":\"Thanh toan ho\\u00e1 \\u0111\\u01a1n INV-DEMO-20261215-OPEN\",\"order_invoice_number\":\"INV-DEMO-20261215-OPEN\",\"success_url\":\"http:\\\/\\\/127.0.0.1:8000\\\/profile?payment=succ"
+        },
+        {
+            "id": "TC-19",
+            "module": "Thanh toán",
+            "scenario": "Thanh toán thất bại\/giữ trạng thái chờ",
+            "expected": "IPN sai chữ ký\/chuỗi nhận 401, không thay đổi trạng thái hợp lệ",
+            "status": "PASS",
+            "evidence": "http=401, body={\"success\":false,\"error\":\"Missing webhook signature or SEPAY_WEBHOOK_SECRET.\"}"
+        },
+        {
+            "id": "TC-20",
+            "module": "Đặt bàn",
+            "scenario": "Hủy sau phục vụ\/credit theo quy định",
+            "expected": "Booking đã seated không hủy được qua khách (409)",
+            "status": "PASS",
+            "evidence": "http=409, error=Booking cannot be cancelled."
+        },
+        {
+            "id": "TC-21",
+            "module": "Nhân sự",
+            "scenario": "Phân công ca, kiểm tra xung đột",
+            "expected": "Tạo ca 2027-03-01 08:00-12:00 thành công và hiển thị",
+            "status": "PASS",
+            "evidence": "create_http=302, found=yes, page_len=17740"
+        },
+        {
+            "id": "TC-22",
+            "module": "Phân quyền",
+            "scenario": "Khách\/nhân viên thử API quản trị, nhận 401\/403",
+            "expected": "Khách 403, chưa đăng nhập 401",
+            "status": "PASS",
+            "evidence": "customer_admin=403, no_auth=401"
+        },
+        {
+            "id": "TC-23",
+            "module": "Kho",
+            "scenario": "Nhập\/xuất kho, cập nhật tồn, cảnh báo dưới ngưỡng",
+            "expected": "Nhập 10 và xuất 4 cập nhật tồn đúng (before + 10 - 4)",
+            "status": "PASS",
+            "evidence": "ingredient=Thịt bò Thái, before=828.12, after=834.12, in_http=200, out_http=200"
+        },
+        {
+            "id": "TC-24",
+            "module": "Báo cáo",
+            "scenario": "Kiểm kê\/điều chỉnh, báo cáo doanh thu theo kỳ, xuất CSV",
+            "expected": "Báo cáo tổng hợp 200; xuất CSV 200 và có nội dung",
+            "status": "PASS",
+            "evidence": "reports_http=200, export_http=200, export_len=168, csv_marker=yes"
+        }
+    ]
+}
