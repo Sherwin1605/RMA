@@ -1,0 +1,648 @@
+{
+  "target": "https://restaurant-management-ai-drab.vercel.app/",
+  "timestamp": "2026-12-14T21:57:00.484Z",
+  "axeVersion": "4.14.1",
+  "viewport": {
+    "width": 1366,
+    "height": 900
+  },
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "17.4pt (23.2px)",
+                "fontWeight": "bold",
+                "messageKey": "imgNode",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<header class=\"lacaph-header\" id=\"lacaphHeader\">",
+                  "target": [
+                    "#lacaphHeader"
+                  ]
+                },
+                {
+                  "html": "<img src=\"https://restaurant-management-ai-drab.vercel.app/assets/images/booking.jpg\" alt=\"Khách đặt bàn và không gian nhà hàng R&amp;A\" width=\"1400\" height=\"1000\" loading=\"lazy\" decoding=\"async\">",
+                  "target": [
+                    "#experience > .lacaph-inner > .lacaph-media > img[height=\"1000\"][width=\"1400\"][loading=\"lazy\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined because element contains an image node"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"lacaph-brand-name\">R&amp;A</span>",
+          "target": [
+            ".lacaph-brand-name"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "7.7pt (10.24px)",
+                "fontWeight": "bold",
+                "messageKey": "imgNode",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<header class=\"lacaph-header\" id=\"lacaphHeader\">",
+                  "target": [
+                    "#lacaphHeader"
+                  ]
+                },
+                {
+                  "html": "<img src=\"https://restaurant-management-ai-drab.vercel.app/assets/images/booking.jpg\" alt=\"Khách đặt bàn và không gian nhà hàng R&amp;A\" width=\"1400\" height=\"1000\" loading=\"lazy\" decoding=\"async\">",
+                  "target": [
+                    "#experience > .lacaph-inner > .lacaph-media > img[height=\"1000\"][width=\"1400\"][loading=\"lazy\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined because element contains an image node"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"lacaph-brand-tag\">Nhà hàng Việt</span>",
+          "target": [
+            ".lacaph-brand-tag"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.0pt (14.72px)",
+                "fontWeight": "normal",
+                "messageKey": "imgNode",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<header class=\"lacaph-header\" id=\"lacaphHeader\">",
+                  "target": [
+                    "#lacaphHeader"
+                  ]
+                },
+                {
+                  "html": "<img src=\"https://restaurant-management-ai-drab.vercel.app/assets/images/booking.jpg\" alt=\"Khách đặt bàn và không gian nhà hàng R&amp;A\" width=\"1400\" height=\"1000\" loading=\"lazy\" decoding=\"async\">",
+                  "target": [
+                    "#experience > .lacaph-inner > .lacaph-media > img[height=\"1000\"][width=\"1400\"][loading=\"lazy\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined because element contains an image node"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<a class=\"lacaph-nav-link\" href=\"https://restaurant-management-ai-drab.vercel.app/\">Trang chủ</a>",
+          "target": [
+            ".lacaph-nav-link:nth-child(1)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.0pt (14.72px)",
+                "fontWeight": "normal",
+                "messageKey": "imgNode",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<header class=\"lacaph-header\" id=\"lacaphHeader\">",
+                  "target": [
+                    "#lacaphHeader"
+                  ]
+                },
+                {
+                  "html": "<img src=\"https://restaurant-management-ai-drab.vercel.app/assets/images/booking.jpg\" alt=\"Khách đặt bàn và không gian nhà hàng R&amp;A\" width=\"1400\" height=\"1000\" loading=\"lazy\" decoding=\"async\">",
+                  "target": [
+                    "#experience > .lacaph-inner > .lacaph-media > img[height=\"1000\"][width=\"1400\"][loading=\"lazy\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined because element contains an image node"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<a class=\"lacaph-nav-link\" href=\"#story\">Câu chuyện</a>",
+          "target": [
+            ".lacaph-nav-link[href$=\"#story\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.0pt (14.72px)",
+                "fontWeight": "normal",
+                "messageKey": "imgNode",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<header class=\"lacaph-header\" id=\"lacaphHeader\">",
+                  "target": [
+                    "#lacaphHeader"
+                  ]
+                },
+                {
+                  "html": "<img src=\"https://restaurant-management-ai-drab.vercel.app/assets/images/booking.jpg\" alt=\"Khách đặt bàn và không gian nhà hàng R&amp;A\" width=\"1400\" height=\"1000\" loading=\"lazy\" decoding=\"async\">",
+                  "target": [
+                    "#experience > .lacaph-inner > .lacaph-media > img[height=\"1000\"][width=\"1400\"][loading=\"lazy\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined because element contains an image node"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<a class=\"lacaph-nav-link\" href=\"#experience\">Trải nghiệm</a>",
+          "target": [
+            ".lacaph-nav-link[href$=\"#experience\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.0pt (14.72px)",
+                "fontWeight": "normal",
+                "messageKey": "imgNode",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<header class=\"lacaph-header\" id=\"lacaphHeader\">",
+                  "target": [
+                    "#lacaphHeader"
+                  ]
+                },
+                {
+                  "html": "<img src=\"https://restaurant-management-ai-drab.vercel.app/assets/images/booking.jpg\" alt=\"Khách đặt bàn và không gian nhà hàng R&amp;A\" width=\"1400\" height=\"1000\" loading=\"lazy\" decoding=\"async\">",
+                  "target": [
+                    "#experience > .lacaph-inner > .lacaph-media > img[height=\"1000\"][width=\"1400\"][loading=\"lazy\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined because element contains an image node"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"lacaph-dropdown-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"lacaphMenuDropdown\">",
+          "target": [
+            ".lacaph-dropdown-toggle"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.0pt (14.72px)",
+                "fontWeight": "normal",
+                "messageKey": "imgNode",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<header class=\"lacaph-header\" id=\"lacaphHeader\">",
+                  "target": [
+                    "#lacaphHeader"
+                  ]
+                },
+                {
+                  "html": "<img src=\"https://restaurant-management-ai-drab.vercel.app/assets/images/booking.jpg\" alt=\"Khách đặt bàn và không gian nhà hàng R&amp;A\" width=\"1400\" height=\"1000\" loading=\"lazy\" decoding=\"async\">",
+                  "target": [
+                    "#experience > .lacaph-inner > .lacaph-media > img[height=\"1000\"][width=\"1400\"][loading=\"lazy\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined because element contains an image node"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<a class=\"lacaph-nav-link\" href=\"https://restaurant-management-ai-drab.vercel.app/ai\">Tư vấn AI</a>",
+          "target": [
+            ".lacaph-nav-link:nth-child(5)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "10.6pt (14.08px)",
+                "fontWeight": "bold",
+                "messageKey": "imgNode",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<header class=\"lacaph-header\" id=\"lacaphHeader\">",
+                  "target": [
+                    "#lacaphHeader"
+                  ]
+                },
+                {
+                  "html": "<img src=\"https://restaurant-management-ai-drab.vercel.app/assets/images/booking.jpg\" alt=\"Khách đặt bàn và không gian nhà hàng R&amp;A\" width=\"1400\" height=\"1000\" loading=\"lazy\" decoding=\"async\">",
+                  "target": [
+                    "#experience > .lacaph-inner > .lacaph-media > img[height=\"1000\"][width=\"1400\"][loading=\"lazy\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined because element contains an image node"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"lacaph-btn-text\">Gọi</span>",
+          "target": [
+            ".lacaph-btn-text"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "9.4pt (12.48px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<section class=\"lacaph-hero main-section-lacaph\" id=\"home\" style=\"height: 900px;\">",
+                  "target": [
+                    "#home"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"lacaph-kicker lacaph-kicker--light\">R&amp;A · Nhà hàng Việt truyền thống</span>",
+          "target": [
+            ".lacaph-kicker--light"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "73.8pt (98.352px)",
+                "fontWeight": "normal",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<section class=\"lacaph-hero main-section-lacaph\" id=\"home\" style=\"height: 900px;\">",
+                  "target": [
+                    "#home"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<h1>Món ăn cho<br><span>người tò mò</span></h1>",
+          "target": [
+            "h1"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "73.8pt (98.352px)",
+                "fontWeight": "normal",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<section class=\"lacaph-hero main-section-lacaph\" id=\"home\" style=\"height: 900px;\">",
+                  "target": [
+                    "#home"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>người tò mò</span>",
+          "target": [
+            "h1 > span"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "14.3pt (19.124px)",
+                "fontWeight": "normal",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<section class=\"lacaph-hero main-section-lacaph\" id=\"home\" style=\"height: 900px;\">",
+                  "target": [
+                    "#home"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<p class=\"lacaph-hero-lead\">\n                Thực đơn 103 món và 12 combo, đặt bàn/tiệc online và AI tư vấn thực đơn — tất cả trong một góc ấm cúng.\n            </p>",
+          "target": [
+            ".lacaph-hero-lead"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "11.4pt (15.2px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<section class=\"lacaph-hero main-section-lacaph\" id=\"home\" style=\"height: 900px;\">",
+                  "target": [
+                    "#home"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<a class=\"lacaph-btn lacaph-btn--light\" href=\"https://restaurant-management-ai-drab.vercel.app/menu\">",
+          "target": [
+            ".lacaph-btn--light"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "11.4pt (15.2px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<section class=\"lacaph-hero main-section-lacaph\" id=\"home\" style=\"height: 900px;\">",
+                  "target": [
+                    "#home"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<a class=\"lacaph-btn lacaph-btn--ghost-light\" href=\"https://restaurant-management-ai-drab.vercel.app/bookings/create\">Đặt bàn/tiệc</a>",
+          "target": [
+            ".lacaph-btn--ghost-light"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "10.8pt (14.4px)",
+                "fontWeight": "normal",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<section class=\"lacaph-hero main-section-lacaph\" id=\"home\" style=\"height: 900px;\">",
+                  "target": [
+                    "#home"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>",
+          "target": [
+            ".lacaph-hero-meta > span:nth-child(1)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "10.8pt (14.4px)",
+                "fontWeight": "normal",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<section class=\"lacaph-hero main-section-lacaph\" id=\"home\" style=\"height: 900px;\">",
+                  "target": [
+                    "#home"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>",
+          "target": [
+            ".lacaph-hero-meta > span:nth-child(2)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "10.8pt (14.4px)",
+                "fontWeight": "normal",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<section class=\"lacaph-hero main-section-lacaph\" id=\"home\" style=\"height: 900px;\">",
+                  "target": [
+                    "#home"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>",
+          "target": [
+            "span:nth-child(3)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "9.4pt (12.48px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<section class=\"lacaph-hero main-section-lacaph\" id=\"home\" style=\"height: 900px;\">",
+                  "target": [
+                    "#home"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Cuộn để khám phá</span>",
+          "target": [
+            ".lacaph-scroll-cue > span"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        }
+      ]
+    }
+  ],
+  "passesCount": 20
+}

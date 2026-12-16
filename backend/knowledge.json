@@ -1,0 +1,336 @@
+[
+  {
+    "id": "pho-bo",
+    "title": "Phở bò tái",
+    "category": "Món chính",
+    "price": 55000,
+    "tags": [
+      "bò",
+      "phở",
+      "nóng",
+      "hấp dẫn",
+      "kinh điển"
+    ],
+    "content": "Phở bò tái với nước dùng sắc từ xương bò, bánh phở mềm, tái bò tươi, rau thơm và gia vị tự nêm. Phù hợp khách muốn món nóng, bổ dưỡng, trung tính."
+  },
+  {
+    "id": "goi-chon",
+    "title": "Gỏi cuốn",
+    "category": "Khai vị",
+    "price": 40000,
+    "tags": [
+      "đậu hũ",
+      "rau",
+      "mát",
+      "nhẹ",
+      "chiến thắng"
+    ],
+    "content": "Gỏi cuốn tôm thịt hoặc chay với rau tươi, bánh tráng mềm và nước chấm. Phù hợp khách ăn nhẹ, vegetarian hoặc muốn món lạnh."
+  },
+  {
+    "id": "lau-bo",
+    "title": "Lẩu bò",
+    "category": "Tiệc",
+    "price": 1200000,
+    "tags": [
+      "lẩu",
+      "bò",
+      "nóng",
+      "tiệc",
+      "nhiều khách"
+    ],
+    "content": "Lẩu bò nấu theo kiểu Hàn Quốc với nấm, rau, thịt bò và nước dùng đậm vị. Phù hợp tiệc nhóm, từ 6 khách trở lên; có thể đặt cọc."
+  },
+  {
+    "id": "ca-phe",
+    "title": "Cà phê đen đá",
+    "category": "Đồ uống",
+    "price": 25000,
+    "tags": [
+      "cà phê",
+      "đồ uống",
+      "mát",
+      "nhanh"
+    ],
+    "content": "Cà phê đen đá pha chế từ cà phê rang, mát và đậm vị. Phù hợp đồ uống kèm món hoặc khách cần đồ uống nhanh."
+  },
+  {
+    "id": "chao",
+    "title": "Cháo thịt băm",
+    "category": "Món chính",
+    "price": 45000,
+    "tags": [
+      "cháo",
+      "nhẹ",
+      "đông trùng",
+      "dễ tiêu",
+      "ăn sáng"
+    ],
+    "content": "Cháo thịt băm mặn mặn, dễ tiêu, phù hợp khách ăn nhẹ, khách lớn tuổi hoặc bữa sáng."
+  },
+  {
+    "id": "bun-cha",
+    "title": "Bún chả",
+    "category": "Món chính",
+    "price": 155000,
+    "tags": [
+      "bún",
+      "chả",
+      "nóng",
+      "đậm vị",
+      "việt nam"
+    ],
+    "content": "Bún chả với thịt nướng, nem, bún và nước chấm chua ngọt. Phù hợp khách muốn món đậm vị, năng lượng cao."
+  },
+  {
+    "id": "salad",
+    "title": "Salad gà nướng",
+    "category": "Salad",
+    "price": 145000,
+    "tags": [
+      "salad",
+      "gà",
+      "nhẹ",
+      "ít calo",
+      "mát"
+    ],
+    "content": "Salad gà nướng với rau tươi, chanh, dầu olive và hạt. Phù hợp khách kiểm soát calo, ăn nhẹ hoặc vegetarian (nếu thay gà bằng đậu hũ)."
+  },
+  {
+    "id": "banh-mi",
+    "title": "Bánh mì thịt",
+    "category": "Món chính",
+    "price": 55000,
+    "tags": [
+      "bánh mì",
+      "thịt",
+      "nhanh",
+      "ăn nhanh"
+    ],
+    "content": "Bánh mì thịt với pate, chả, rau tươi và sốt. Phù hợp bữa nhanh, món ăn liền hoặc khách đi đường."
+  },
+  {
+    "id": "trai-cay",
+    "title": "Trà chanh đá",
+    "category": "Đồ uống",
+    "price": 35000,
+    "tags": [
+      "trà",
+      "chanh",
+      "đồ uống",
+      "mát",
+      "giá rẻ"
+    ],
+    "content": "Trà chanh đá mát, thanh, phù hợp đồ uống kèm món hoặc khách muốn đồ uống nhẹ."
+  },
+  {
+    "id": "com-tam",
+    "title": "Cơm tấm sườn",
+    "category": "Món chính",
+    "price": 95000,
+    "tags": [
+      "cơm",
+      "sườn",
+      "nóng",
+      "bữa trưa",
+      "thịt"
+    ],
+    "content": "Cơm tấm với sườn nướng, trứng ốp la, dưa chua và mắm. Phù hợp bữa trưa, món nóng đầy đủ dinh dưỡng."
+  },
+  {
+    "id": "hot-dog",
+    "title": "Hot dog",
+    "category": "Món chính",
+    "price": 75000,
+    "tags": [
+      "hot dog",
+      "nhanh",
+      "ăn vặt",
+      "trẻ em"
+    ],
+    "content": "Hot dog bánh mì, xúc xích, sốt mayo và tương ớt. Phù hợp khách trẻ em, bữa nhanh hoặc món ăn vặt."
+  },
+  {
+    "id": "chao-liquen",
+    "title": "Cháo trứng & nấm",
+    "category": "Món chính",
+    "price": 60000,
+    "tags": [
+      "cháo",
+      "trứng",
+      "nấm",
+      "nhẹ",
+      "vegetarian",
+      "ít mỡ"
+    ],
+    "content": "Cháo trứng và nấm thanh nhẹ, không mỡ, phù hợp vegetarian, khách ăn nhẹ hoặc cần dinh dưỡng nhẹ."
+  },
+  {
+    "id": "combo-01",
+    "title": "COMBO01 — Cơm Nhà Sum Vầy",
+    "category": "Combo",
+    "price": 329000,
+    "tags": [
+      "combo",
+      "cơm",
+      "gia đình",
+      "truyền thống",
+      "tiệc nhỏ"
+    ],
+    "content": "Bữa cơm Việt truyền thống với các món mặn, canh và rau. Phù hợp 3–4 người, bữa ăn gia đình hoặc gặp mặt thân mật. Thành phần: thịt kho tàu, cá bống kho tiêu, canh cua rau đay, rau muống xào tỏi, cơm niêu."
+  },
+  {
+    "id": "combo-02",
+    "title": "COMBO02 — Gà Nướng Quê Nhà",
+    "category": "Combo",
+    "price": 399000,
+    "tags": [
+      "combo",
+      "gà",
+      "nướng",
+      "gia đình",
+      "nhóm bạn"
+    ],
+    "content": "Kết hợp món nướng, món khai vị và rau củ. Phù hợp 3–4 người, gia đình hoặc nhóm bạn. Thành phần: gà nướng mật ong, gỏi xoài tôm khô, khoai lang kén, rau củ luộc, cơm trắng."
+  },
+  {
+    "id": "combo-03",
+    "title": "COMBO03 — Hải Sản Tươi Ngon",
+    "category": "Combo",
+    "price": 499000,
+    "tags": [
+      "combo",
+      "hải sản",
+      "lẩu",
+      "cuốn",
+      "họp mặt"
+    ],
+    "content": "Combo hải sản với món hấp, món cuốn và lẩu. Phù hợp 3–4 người, họp mặt hoặc ăn uống cuối tuần. Thành phần: lẩu Thái hải sản, nghêu hấp sả, gỏi cuốn tôm thịt, rau và bún ăn kèm."
+  },
+  {
+    "id": "combo-04",
+    "title": "COMBO04 — Tiệc Nướng Việt",
+    "category": "Combo",
+    "price": 599000,
+    "tags": [
+      "combo",
+      "nướng",
+      "tiệc",
+      "nhóm đông",
+      "BBQ"
+    ],
+    "content": "Nhiều món nướng và món ăn kèm, phù hợp nhóm đông. Phù hợp 4–5 người, sinh nhật nhỏ, nhóm bạn hoặc liên hoan. Thành phần: sườn nướng BBQ kiểu Việt, cánh gà sốt mắm tỏi, bò cuộn nấm kim châm, salad rau củ, cơm chiên sườn."
+  },
+  {
+    "id": "combo-05",
+    "title": "COMBO05 — Hải Sản Đại Tiệc",
+    "category": "Combo",
+    "price": 699000,
+    "tags": [
+      "combo",
+      "hải sản",
+      "tiệc",
+      "cao cấp",
+      "đại tiệc"
+    ],
+    "content": "Bữa tiệc hải sản đa dạng cách chế biến. Phù hợp 4–5 người, tiệc gia đình hoặc họp mặt. Thành phần: tôm sú rang muối, mực hấp gừng, hàu nướng mỡ hành, lẩu Thái hải sản, gỏi ngó sen tôm thịt."
+  },
+  {
+    "id": "combo-06",
+    "title": "COMBO06 — Đặc Sản Việt",
+    "category": "Combo",
+    "price": 799000,
+    "tags": [
+      "combo",
+      "đặc sản",
+      "vùng miền",
+      "tiệc",
+      "dân dã"
+    ],
+    "content": "Kết hợp món ăn đặc trưng từ nhiều vùng miền Việt Nam. Phù hợp 5–6 người, tiệc gia đình hoặc tiếp khách thân mật. Thành phần: gà hấp lá chanh, bò lúc lắc khoai tây, cá kho tộ, nem rán Hà Nội, canh chua cá lóc, cơm niêu."
+  },
+  {
+    "id": "combo-07",
+    "title": "COMBO07 — Lẩu Thượng Hạng",
+    "category": "Combo",
+    "price": 899000,
+    "tags": [
+      "combo",
+      "lẩu",
+      "thượng hạng",
+      "nấm",
+      "bò"
+    ],
+    "content": "Nồi lẩu làm trung tâm, kết hợp thịt bò, hải sản và nấm. Phù hợp 5–6 người, họp mặt hoặc liên hoan. Thành phần: lẩu riêu cua bắp bò, tôm sú tươi, bò cuộn nấm, mực hấp gừng, nấm tổng hợp, rau và mì ăn kèm."
+  },
+  {
+    "id": "combo-08",
+    "title": "COMBO08 — Yến Tiệc Sum Vầy",
+    "category": "Combo",
+    "price": 1090000,
+    "tags": [
+      "combo",
+      "tiệc",
+      "cao cấp",
+      "sum vầy",
+      "nhiều món"
+    ],
+    "content": "Thực đơn nhiều món, có khai vị, món chính và tráng miệng. Phù hợp 6–8 người, sinh nhật, tiệc gia đình hoặc họp mặt đông người. Thành phần: gà nướng mật ong nguyên con, cá hấp xì dầu, tôm sú rang muối, sườn nướng BBQ, gỏi ngó sen, cơm chiên hải sản lá sen, chè khúc bạch."
+  },
+  {
+    "id": "combo-09",
+    "title": "COMBO09 — Hải Sản Hoàng Gia",
+    "category": "Combo",
+    "price": 1290000,
+    "tags": [
+      "combo",
+      "hải sản",
+      "VIP",
+      "hoàng gia",
+      "tiệc cao cấp"
+    ],
+    "content": "Thực đơn hải sản cao cấp, đa dạng món nóng và món khai vị. Phù hợp 6–8 người, tiếp khách, sinh nhật hoặc tiệc đặc biệt. Thành phần: tôm hùm nướng phô mai, tôm sú hấp bia, hàu nướng mỡ hành, cá hấp xì dầu, súp hải sản, salad rong biển, trái cây theo mùa."
+  },
+  {
+    "id": "combo-10",
+    "title": "COMBO10 — Tinh Hoa Ẩm Thực Việt",
+    "category": "Combo",
+    "price": 1590000,
+    "tags": [
+      "combo",
+      "tinh hoa",
+      "việt",
+      "tiệc",
+      "cao cấp"
+    ],
+    "content": "Tôn vinh nguyên liệu và món ăn Việt, kết hợp cách trình bày hiện đại. Phù hợp 8–10 người, tiệc gia đình lớn hoặc tiếp khách. Thành phần: gà Đông Tảo, bò sốt tiêu đen, cá lăng nướng riềng mẻ, tôm sú rang muối, nem công thức đặc biệt, lẩu riêu cua bắp bò, chè khúc bạch."
+  },
+  {
+    "id": "combo-11",
+    "title": "COMBO11 — Đại Tiệc Thượng Lưu",
+    "category": "Combo",
+    "price": 2190000,
+    "tags": [
+      "combo",
+      "đại tiệc",
+      "VIP",
+      "doanh nghiệp",
+      "cao cấp"
+    ],
+    "content": "Thực đơn cao cấp với hải sản, thịt và món khai vị. Phù hợp 8–10 người, tiệc doanh nghiệp hoặc tiếp khách quan trọng. Thành phần: tôm hùm nướng bơ tỏi, cua hấp, cá tầm nướng, bò áp chảo sốt tiêu, súp bào ngư, salad cao cấp, trái cây và bánh tráng miệng."
+  },
+  {
+    "id": "combo-12",
+    "title": "COMBO12 — Bàn Tiệc Đế Vương",
+    "category": "Combo",
+    "price": 2990000,
+    "tags": [
+      "combo",
+      "đế vương",
+      "VIP",
+      "sự kiện",
+      "siêu cao cấp"
+    ],
+    "content": "Bàn tiệc dành cho dịp quan trọng, sử dụng nguyên liệu cao cấp. Giá hải sản có thể cập nhật theo thời điểm. Phù hợp 10–12 người, tiệc VIP, sự kiện doanh nghiệp hoặc tiếp khách đặc biệt. Thành phần: tôm hùm hấp hoặc nướng, cua hoàng đế theo thời giá, bào ngư sốt dầu hào, cá tầm hấp xì dầu, bò Mỹ áp chảo, lẩu hải sản đặc biệt, tráng miệng cao cấp."
+  }
+]

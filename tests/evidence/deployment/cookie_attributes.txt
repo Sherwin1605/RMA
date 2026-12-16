@@ -1,0 +1,5 @@
+Time: 2026-12-15T04:56:18
+URL: https://restaurant-management-ai-drab.vercel.app/login
+Cookie value redacted; attributes recorded.
+
+Cookie: PHPSESSID=<redacted>; path=/; secure; HttpOnly; SameSite=Lax

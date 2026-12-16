@@ -1,0 +1,3610 @@
+{
+  "target": "https://restaurant-management-ai-drab.vercel.app/menu",
+  "timestamp": "2026-12-14T21:57:15.619Z",
+  "axeVersion": "4.14.1",
+  "viewport": {
+    "width": 1366,
+    "height": 900
+  },
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "18.6pt (24.8px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<header class=\"site-header\">",
+                  "target": [
+                    "header"
+                  ]
+                },
+                {
+                  "html": "<body class=\"app-body \">",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"brand-name\">R&amp;A</span>",
+          "target": [
+            ".site-header-inner > .brand > .brand-type > .brand-name"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "8.6pt (11.52px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<header class=\"site-header\">",
+                  "target": [
+                    "header"
+                  ]
+                },
+                {
+                  "html": "<body class=\"app-body \">",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"brand-tag\">Nhà hàng Việt</span>",
+          "target": [
+            ".site-header-inner > .brand > .brand-type > .brand-tag"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "9.8pt (13.12px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<span class=\"app-badge\">",
+                  "target": [
+                    ".col-lg-8 > .app-badge"
+                  ]
+                },
+                {
+                  "html": "<body class=\"app-body \">",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"app-badge\">",
+          "target": [
+            ".col-lg-8 > .app-badge"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "51.2pt (68.3px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<body class=\"app-body \">",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<h1 class=\"page-title mt-3\">Thực đơn R&amp;A</h1>",
+          "target": [
+            "h1"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "12.6pt (16.8px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<body class=\"app-body \">",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<p class=\"page-lead\">\n                    Chọn theo khu vực, từ khóa hoặc ngân sách. Mỗi món có mô tả và giá; combo gồm các món được chọn sẵn cho bữa ăn đông người.\n                </p>",
+          "target": [
+            ".page-lead"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "9.8pt (13.12px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<span class=\"app-badge\">",
+                  "target": [
+                    ".page-hero-media-overlay > .app-badge"
+                  ]
+                },
+                {
+                  "html": "<div class=\"page-hero-media-overlay\">",
+                  "target": [
+                    ".page-hero-media-overlay"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"app-badge\">",
+          "target": [
+            ".page-hero-media-overlay > .app-badge"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"page-hero-media-overlay\">",
+                  "target": [
+                    ".page-hero-media-overlay"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<p class=\"mb-3\">Từ phở, bún đến món chính và đồ uống — chọn nhanh theo khu vực và ngân sách.</p>",
+          "target": [
+            ".page-hero-media-overlay > .mb-3"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "messageKey": "bgImage",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<select class=\"form-select\" id=\"category\" name=\"category\">",
+                  "target": [
+                    "#category"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background image"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<select class=\"form-select\" id=\"category\" name=\"category\">",
+          "target": [
+            "#category"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "messageKey": "bgImage",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<select class=\"form-select\" id=\"sort\" name=\"sort\">",
+                  "target": [
+                    "#sort"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background image"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<select class=\"form-select\" id=\"sort\" name=\"sort\">",
+          "target": [
+            "#sort"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "18.0pt (24px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<body class=\"app-body \">",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<h2 class=\"h4 mb-0\">Thực đơn</h2>",
+          "target": [
+            ".h4"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<body class=\"app-body \">",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"text-muted small\">100 món</span>",
+          "target": [
+            ".text-muted"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(1) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(1) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(2) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(2) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(3) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(3) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(4) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(4) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(5) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(5) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">S</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(6) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">S</span>",
+          "target": [
+            "article:nth-child(6) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">J</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(7) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">J</span>",
+          "target": [
+            "article:nth-child(7) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">N</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(8) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">N</span>",
+          "target": [
+            "article:nth-child(8) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(9) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(9) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">R</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(10) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">R</span>",
+          "target": [
+            "article:nth-child(10) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(11) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(11) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(12) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(12) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">S</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(13) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">S</span>",
+          "target": [
+            "article:nth-child(13) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">N</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(14) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">N</span>",
+          "target": [
+            "article:nth-child(14) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">N</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(15) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">N</span>",
+          "target": [
+            "article:nth-child(15) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">S</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(16) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">S</span>",
+          "target": [
+            "article:nth-child(16) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">T</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(17) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">T</span>",
+          "target": [
+            "article:nth-child(17) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">T</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(18) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">T</span>",
+          "target": [
+            "article:nth-child(18) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(19) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(19) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(20) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(20) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(21) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(21) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(22) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(22) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(23) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(23) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">N</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(24) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">N</span>",
+          "target": [
+            "article:nth-child(24) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">G</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(25) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">G</span>",
+          "target": [
+            "article:nth-child(25) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(26) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(26) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(27) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(27) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(28) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(28) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">S</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(29) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">S</span>",
+          "target": [
+            "article:nth-child(29) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">S</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(30) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">S</span>",
+          "target": [
+            "article:nth-child(30) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">K</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(31) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">K</span>",
+          "target": [
+            "article:nth-child(31) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(32) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(32) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(33) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(33) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(34) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(34) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(35) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(35) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">V</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(36) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">V</span>",
+          "target": [
+            "article:nth-child(36) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">S</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(37) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">S</span>",
+          "target": [
+            "article:nth-child(37) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">M</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(38) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">M</span>",
+          "target": [
+            "article:nth-child(38) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">N</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(39) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">N</span>",
+          "target": [
+            "article:nth-child(39) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">L</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(40) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">L</span>",
+          "target": [
+            "article:nth-child(40) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">L</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(41) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">L</span>",
+          "target": [
+            "article:nth-child(41) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">L</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(42) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">L</span>",
+          "target": [
+            "article:nth-child(42) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">L</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(43) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">L</span>",
+          "target": [
+            "article:nth-child(43) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(44) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(44) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">T</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(45) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">T</span>",
+          "target": [
+            "article:nth-child(45) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(46) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(46) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">X</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(47) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">X</span>",
+          "target": [
+            "article:nth-child(47) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">N</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(48) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">N</span>",
+          "target": [
+            "article:nth-child(48) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">N</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(49) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">N</span>",
+          "target": [
+            "article:nth-child(49) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">N</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(50) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">N</span>",
+          "target": [
+            "article:nth-child(50) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">N</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(51) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">N</span>",
+          "target": [
+            "article:nth-child(51) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">L</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(52) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">L</span>",
+          "target": [
+            "article:nth-child(52) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">L</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(53) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">L</span>",
+          "target": [
+            "article:nth-child(53) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">L</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(54) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">L</span>",
+          "target": [
+            "article:nth-child(54) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">L</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(55) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">L</span>",
+          "target": [
+            "article:nth-child(55) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">P</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(56) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">P</span>",
+          "target": [
+            "article:nth-child(56) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">G</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(57) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">G</span>",
+          "target": [
+            "article:nth-child(57) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(58) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(58) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(59) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(59) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">G</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(60) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">G</span>",
+          "target": [
+            "article:nth-child(60) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(61) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(61) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">G</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(62) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">G</span>",
+          "target": [
+            "article:nth-child(62) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">�</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(63) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">�</span>",
+          "target": [
+            "article:nth-child(63) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">R</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(64) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">R</span>",
+          "target": [
+            "article:nth-child(64) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(65) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(65) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(66) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(66) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">T</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(67) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">T</span>",
+          "target": [
+            "article:nth-child(67) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">G</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(68) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">G</span>",
+          "target": [
+            "article:nth-child(68) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(69) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(69) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(70) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(70) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(71) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(71) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">T</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(72) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">T</span>",
+          "target": [
+            "article:nth-child(72) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">�</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(73) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">�</span>",
+          "target": [
+            "article:nth-child(73) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">T</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(74) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">T</span>",
+          "target": [
+            "article:nth-child(74) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">H</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(75) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">H</span>",
+          "target": [
+            "article:nth-child(75) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">H</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(76) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">H</span>",
+          "target": [
+            "article:nth-child(76) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">G</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(77) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">G</span>",
+          "target": [
+            "article:nth-child(77) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">L</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(78) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">L</span>",
+          "target": [
+            "article:nth-child(78) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">L</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(79) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">L</span>",
+          "target": [
+            "article:nth-child(79) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">L</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(80) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">L</span>",
+          "target": [
+            "article:nth-child(80) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">M</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(81) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">M</span>",
+          "target": [
+            "article:nth-child(81) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">T</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(82) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">T</span>",
+          "target": [
+            "article:nth-child(82) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">T</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(83) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">T</span>",
+          "target": [
+            "article:nth-child(83) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(84) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(84) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(85) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(85) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">G</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(86) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">G</span>",
+          "target": [
+            "article:nth-child(86) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">G</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(87) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">G</span>",
+          "target": [
+            "article:nth-child(87) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">G</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(88) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">G</span>",
+          "target": [
+            "article:nth-child(88) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">T</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(89) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">T</span>",
+          "target": [
+            "article:nth-child(89) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(90) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(90) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(91) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(91) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(92) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(92) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(93) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(93) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">C</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(94) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">C</span>",
+          "target": [
+            "article:nth-child(94) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(95) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(95) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(96) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(96) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(97) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(97) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">B</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(98) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">B</span>",
+          "target": [
+            "article:nth-child(98) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">P</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(99) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">P</span>",
+          "target": [
+            "article:nth-child(99) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "50.4pt (67.2px)",
+                "fontWeight": "normal",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"menu-card-media\">\n                                                                                                                <span class=\"menu-initial\" aria-hidden=\"true\">P</span>\n                                                                    </div>",
+                  "target": [
+                    "article:nth-child(100) > .menu-card-media"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"menu-initial\" aria-hidden=\"true\">P</span>",
+          "target": [
+            "article:nth-child(100) > .menu-card-media > .menu-initial[aria-hidden=\"true\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ]
+    }
+  ],
+  "passesCount": 23
+}

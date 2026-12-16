@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-12-15T17:09:39.631Z",
+  "baseUrl": "https://restaurant-management-ai-drab.vercel.app",
+  "concurrency": 30,
+  "durationSeconds": 90,
+  "results": [
+    {
+      "url": "https://restaurant-management-ai-drab.vercel.app/menu",
+      "concurrency": 30,
+      "durationSeconds": 90,
+      "durationActual": 90.3,
+      "requests": {
+        "average": 88.19,
+        "mean": 88.19,
+        "stddev": 12.19,
+        "min": 1,
+        "max": 102,
+        "total": 7937,
+        "p0_001": 1,
+        "p0_01": 1,
+        "p0_1": 1,
+        "p1": 1,
+        "p2_5": 54,
+        "p10": 82,
+        "p25": 88,
+        "p50": 91,
+        "p75": 93,
+        "p90": 95,
+        "p97_5": 98,
+        "p99": 102,
+        "p99_9": 102,
+        "p99_99": 102,
+        "p99_999": 102,
+        "sent": 7967
+      },
+      "latency": {
+        "average": 339.44,
+        "mean": 339.44,
+        "stddev": 167.03,
+        "min": 86,
+        "max": 2414,
+        "p0_001": 86,
+        "p0_01": 86,
+        "p0_1": 99,
+        "p1": 149,
+        "p2_5": 172,
+        "p10": 202,
+        "p25": 254,
+        "p50": 302,
+        "p75": 377,
+        "p90": 492,
+        "p97_5": 737,
+        "p99": 959,
+        "p99_9": 2104,
+        "p99_99": 2414,
+        "p99_999": 2414,
+        "totalCount": 7937
+      },
+      "statusCodeStats": {
+        "200": {
+          "count": 7937
+        }
+      },
+      "errors": 0,
+      "timeouts": 0,
+      "non2xx": 0,
+      "name": "menu"
+    },
+    {
+      "url": "https://restaurant-management-ai-drab.vercel.app/api/menu",
+      "concurrency": 30,
+      "durationSeconds": 90,
+      "durationActual": 90.29,
+      "requests": {
+        "average": 165.46,
+        "mean": 165.46,
+        "stddev": 86.87,
+        "min": 15,
+        "max": 341,
+        "total": 14891,
+        "p0_001": 15,
+        "p0_01": 15,
+        "p0_1": 15,
+        "p1": 15,
+        "p2_5": 42,
+        "p10": 59,
+        "p25": 81,
+        "p50": 167,
+        "p75": 251,
+        "p90": 279,
+        "p97_5": 325,
+        "p99": 341,
+        "p99_9": 341,
+        "p99_99": 341,
+        "p99_999": 341,
+        "sent": 14921
+      },
+      "latency": {
+        "average": 181.2,
+        "mean": 181.2,
+        "stddev": 242.08,
+        "min": 47,
+        "max": 2459,
+        "p0_001": 47,
+        "p0_01": 47,
+        "p0_1": 49,
+        "p1": 51,
+        "p2_5": 54,
+        "p10": 65,
+        "p25": 77,
+        "p50": 96,
+        "p75": 123,
+        "p90": 606,
+        "p97_5": 928,
+        "p99": 1023,
+        "p99_9": 1548,
+        "p99_99": 2297,
+        "p99_999": 2459,
+        "totalCount": 14891
+      },
+      "statusCodeStats": {
+        "200": {
+          "count": 14891
+        }
+      },
+      "errors": 0,
+      "timeouts": 0,
+      "non2xx": 0,
+      "name": "api_menu"
+    }
+  ]
+}
