@@ -49,6 +49,7 @@ def health() -> dict[str, Any]:
             "model": ai_service.model_name(),
             "fallback_model": ai_service.fallback_model_name(),
             "gemini_configured": bool(ai_service.api_key()),
+            "rag": ai_service.rag.status(),
             "internal_token_configured": bool(os.getenv("AI_INTERNAL_TOKEN", "").strip()),
             "running_on_vercel": bool(os.getenv("VERCEL")),
         },

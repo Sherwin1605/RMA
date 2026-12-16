@@ -160,6 +160,7 @@ final class AiService
             'answer' => $answer,
             'model' => (string) ($decoded['model'] ?? 'unknown'),
             'fallback_reason' => $decoded['fallback_reason'] ?? null,
+            'retrieval' => $decoded['retrieval'] ?? null,
             'conversation_id' => $conversationId,
             'latency_ms' => isset($decoded['latency_ms']) ? (int) $decoded['latency_ms'] : null,
             'tokens' => [

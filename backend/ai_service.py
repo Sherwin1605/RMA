@@ -392,27 +392,68 @@ def is_drink(item: dict[str, Any]) -> bool:
     return bool(re.search(r"do uong|nuoc uong|\bca phe\b|\btra\b|\bbia\b|sinh to|nuoc ep|soda", text))
 
 
+def _keyword_score(message: str, item: dict[str, Any]) -> int:
+    """Keyword overlap between the question and one dish (accent-insensitive), plus small rules."""
+    plain = _strip_accents(message.lower())
+    tokens = set(re.findall(r"\w+", plain)) - _STOPWORDS
+    wants_drink = bool(re.search(r"uong|nuoc|tra|ca phe|bia|sinh to", plain))
+    veg = bool(re.search(r"\bchay\b", plain))
+    hay = set(re.findall(r"\w+", _strip_accents(_item_text(item))))
+    title = set(re.findall(r"\w+", _strip_accents(str(item.get("title", "")).lower())))
+    score = len(tokens & hay) + 2 * len(tokens & title)
+    text = _item_text(item)
+    if is_drink(item) and not wants_drink:
+        score -= 3
+    if veg and "chay" in text:
+        score += 3
+    return score
+
+
+_STOPWORDS = {"cho", "toi", "minh", "nguoi", "khach", "goi", "y", "mon", "an", "gi", "nao", "co", "khong",
+              "va", "voi", "la", "nhe", "a", "di", "muon", "can", "ngan", "sach", "khoang", "trieu", "k"}
+
+
 def _rank(message: str, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Order items by keyword overlap with the question (accent-insensitive)."""
-    tokens = set(re.findall(r"\w+", _strip_accents(message.lower())))
-    stop = {"cho", "toi", "minh", "nguoi", "khach", "goi", "y", "mon", "an", "gi", "nao", "co", "khong",
-            "va", "voi", "la", "nhe", "a", "di", "muon", "can", "ngan", "sach", "khoang", "trieu", "k"}
-    tokens -= stop
-    wants_drink = bool(re.search(r"uong|nuoc|tra|ca phe|bia|sinh to", _strip_accents(message.lower())))
-    veg = bool(re.search(r"\bchay\b", _strip_accents(message.lower())))
-    scored = []
-    for index, item in enumerate(items):
-        hay = set(re.findall(r"\w+", _strip_accents(_item_text(item))))
-        title = set(re.findall(r"\w+", _strip_accents(str(item.get("title", "")).lower())))
-        score = len(tokens & hay) + 2 * len(tokens & title)
-        text = _item_text(item)
-        if is_drink(item) and not wants_drink:
-            score -= 3
-        if veg and "chay" in text:
-            score += 3
-        scored.append((-score, index, item))
+    """Order items by keyword overlap with the question (fallback when embeddings fail)."""
+    scored = [(-_keyword_score(message, item), index, item) for index, item in enumerate(items)]
     scored.sort(key=lambda t: (t[0], t[1]))
     return [item for _, _, item in scored]
+
+
+def _rag_top_k() -> int:
+    try:
+        return max(5, int(_env("RAG_TOP_K", "40")))
+    except ValueError:
+        return 40
+
+
+def _embedding_timeout() -> float:
+    try:
+        return max(2.0, float(_env("GEMINI_EMBEDDING_TIMEOUT", "8")))
+    except ValueError:
+        return 8.0
+
+
+def _retrieve(message: str, items: list[dict[str, Any]], key: str) -> tuple[list[dict[str, Any]], str, str | None]:
+    """Vector retrieval: rank dishes by cosine similarity to the question.
+
+    The keyword rules (no drinks unless asked, vegetarian boost) are kept as a small
+    adjustment so they still apply on top of the vectors.  Returns the top-k dishes,
+    the method used ("embedding" or "keyword") and the embedding error, if any.
+    """
+    if not items:
+        return [], "keyword", None
+    try:
+        sims = rag.semantic_scores(message, items, key, timeout=_embedding_timeout())
+    except Exception as exc:  # noqa: BLE001 - retrieval must never fail the request
+        logger.warning("Embedding retrieval failed, using keyword ranking: %s", exc)
+        return _rank(message, items)[:80], "keyword", str(exc)[:300]
+    scored = [
+        (sims[i] + 0.03 * _keyword_score(message, item), i, item)
+        for i, item in enumerate(items)
+    ]
+    scored.sort(key=lambda t: (-t[0], t[1]))
+    return [item for _, _, item in scored[:_rag_top_k()]], "embedding", None
 
 
 def _fallback(message: str, c: dict[str, Any], items: list[dict[str, Any]]) -> str:
@@ -511,6 +552,7 @@ def recommend(
     started = time.perf_counter()
     all_items = menu if menu is not None else rag._load_knowledge()
     c = _merge_constraints(message, history, party_size, budget, dietary)
+    meta: dict[str, Any] = {"retrieval": None, "retrieval_error": None, "retrieved": 0}
 
     def result(answer: str, model: str, fallback: bool, reason: str | None = None) -> dict[str, Any]:
         return {
@@ -523,6 +565,7 @@ def recommend(
             "latency_ms": int((time.perf_counter() - started) * 1000),
             "prompt_tokens": None,
             "response_tokens": None,
+            **meta,
         }
 
     # Hỏi giá một món cụ thể: trả lời trực tiếp từ menu live để không bao giờ dùng giá cũ.
@@ -543,8 +586,10 @@ def recommend(
         logger.warning("GEMINI_API_KEY is not set in the backend environment; using rule-based fallback")
         return result(_fallback(message, c, all_items), "fallback-rule-based", True, "no_api_key")
 
-    # Put the most relevant safe items first so they survive truncation.
-    ranked = _rank(message, safe_all or all_items)[:80]
+    # RAG: retrieve the dishes closest to the question (embeddings, keyword fallback).
+    deadline = time.perf_counter() + _time_budget()
+    ranked, meta["retrieval"], meta["retrieval_error"] = _retrieve(message, safe_all or all_items, key)
+    meta["retrieved"] = len(ranked)
     summary = _describe_constraints(c) or "chưa nêu"
     contents: list[dict[str, Any]] = []
     for turn in (history or [])[-8:]:
@@ -553,7 +598,7 @@ def recommend(
         if text:
             contents.append({"role": role, "parts": [{"text": text[:1500]}]})
     contents.append({"role": "user", "parts": [{"text": (
-        f"THỰC ĐƠN (đã lọc theo yêu cầu của khách; tên | giá | nhóm | mô tả):\n{_menu_lines(ranked)}\n\n"
+        f"THỰC ĐƠN (các món liên quan nhất, đã lọc theo yêu cầu của khách; tên | giá | nhóm | mô tả):\n{_menu_lines(ranked)}\n\n"
         f"Yêu cầu đọc được từ hội thoại: {summary}.\n\n"
         f"Câu hỏi của khách: {message}"
     )}]})
@@ -562,7 +607,6 @@ def recommend(
         contents.pop(0)
 
     errors = []
-    deadline = time.perf_counter() + _time_budget()
     models = list(dict.fromkeys([model_name(), fallback_model_name()]))
     for index, model in enumerate(models):
         remaining = deadline - time.perf_counter()

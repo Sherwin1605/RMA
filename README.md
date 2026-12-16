@@ -258,7 +258,10 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Model chính, nhanh & rẻ |
 | `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash` | Dùng khi model chính lỗi |
 | `GEMINI_EMBEDDING_MODEL` | `gemini-embedding-2` | Embeddings cho RAG |
-| `GEMINI_EMBEDDING_FALLBACK_MODEL` | `gemini-embedding-1` | Embeddings dự phòng |
+| `GEMINI_EMBEDDING_FALLBACK_MODEL` | `gemini-embedding-001` | Embeddings dự phòng (khi model chính không có) |
+| `GEMINI_EMBEDDING_DIM` | `768` | Số chiều vector |
+| `RAG_TOP_K` | `40` | Số món gần nhất đưa vào prompt |
+| `GEMINI_EMBEDDING_TIMEOUT` | `8` | Thời gian tối đa cho bước embedding (giây) |
 | `AI_TIMEOUT` | `45` (prod) | Thời gian PHP chờ backend AI (giây) |
 
 ### Ngữ cảnh hội thoại
@@ -267,7 +270,8 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 # Mỗi lượt hỏi:
 1. Đọc số khách / ngân sách / kiêng cữ từ câu hỏi hiện tại
 2. Bổ sung từ các lượt trước trong cùng cuộc hội thoại
-3. Truy xuất top-k món liên quan (cosine embeddings → keyword overlap)
+3. Truy xuất top-k món liên quan: mỗi món là 1 chunk, embedding Gemini (cache theo hash) + cosine;
+   lỗi embedding → xếp hạng theo từ khoá
 4. Gửi prompt kèm danh sách món + giá thật cho Gemini
 5. Hết thời gian / lỗi → model dự phòng → rule-based (trả fallback_reason)
 ```
