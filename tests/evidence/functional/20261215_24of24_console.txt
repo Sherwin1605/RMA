@@ -1,0 +1,26 @@
+TC-01  PASS    Thực đơn | Mở thực đơn, lọc nhóm Món chính, kiểm tra danh sách/giá
+TC-02  PASS    Thực đơn | Tìm kiếm từ khóa, giới hạn giá
+TC-03  PASS    Thực đơn | Xem chi tiết món; món ẩn không truy cập
+TC-04  PASS    Thực đơn | Món ẩn/ngừng bán không xuất hiện
+TC-05  PASS    AI tư vấn | Ngân sách/số khách/dị ứng hợp lệ, nhận 2–3 phương án
+TC-06  PASS    AI tư vấn | Ngân sách quá thấp, không đủ món
+TC-07  PASS    AI tư vấn | Tắt/lỗi API LLM, kiểm tra fallback thuần luật
+TC-08  PASS    AI tư vấn | Câu hỏi mơ hồ/ép điều kiện, kiểm tra hỏi lại/loại trừ
+TC-09  PASS    Đặt bàn | Tạo đơn bàn hợp lệ, kiểm tra trạng thái/xác nhận
+TC-10  PASS    Đặt bàn | Khung giờ/bàn đã đầy, gợi ý phương án thay thế
+TC-11  PASS    Đặt bàn | Duyệt/từ chối, xếp bàn, cập nhật trạng thái
+TC-12  PASS    Đặt bàn | Hủy/sửa theo chính sách, không đổi trạng thái không hợp lệ
+TC-13  PASS    Lịch sử đơn | Khách xem đơn của mình, không thấy đơn khác
+TC-14  PASS    Lịch sử đơn/AI | Không có đơn/thông báo phù hợp
+TC-15  PASS    Quản lý thực đơn | Thêm/sửa/xóa món, nhóm, giá, trạng thái
+TC-16  PASS    Thực đơn/Combo | Combo/khuyến mãi, ảnh thiếu/mặc định
+TC-17  PASS    Quản lý thực đơn/AI | Sửa giá/thành phần, kiểm tra ảnh hưởng AI/vector
+TC-18  PASS    Hóa đơn/thanh toán | Lập hóa đơn, ghi nhận tiền mặt, doanh thu
+TC-19  PASS    Thanh toán | Thanh toán thất bại/giữ trạng thái chờ
+TC-20  PASS    Đặt bàn | Hủy sau phục vụ/credit theo quy định
+TC-21  PASS    Nhân sự | Phân công ca, kiểm tra xung đột
+TC-22  PASS    Phân quyền | Khách/nhân viên thử API quản trị, nhận 401/403
+TC-23  PASS    Kho | Nhập/xuất kho, cập nhật tồn, cảnh báo dưới ngưỡng
+TC-24  PASS    Báo cáo | Kiểm kê/điều chỉnh, báo cáo doanh thu theo kỳ, xuất CSV
+
+TOTAL 24 PASS=24 FAIL=0 PARTIAL=0
