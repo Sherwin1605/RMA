@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-12-15T00:00:00+07:00",
+  "description": "Kết quả kiểm thử và minh chứng JSON/console",
+  "note": "Không dùng ảnh làm kết quả chính; không chứa cookie/session/token/secret.",
+  "files": [
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/accessibility/axe_home.json",
+      "bytes": 25226,
+      "sha256": "ae903a7cea2bae5abdce84d47c353c7b5015f0e44464d8f5997db29147599cc4"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/accessibility/axe_login.json",
+      "bytes": 6211,
+      "sha256": "e2897ec8011f53b5a7804beaa9723b20265dd63b90fb470e5a2c04c72a7c3ac6"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/accessibility/axe_menu.json",
+      "bytes": 157142,
+      "sha256": "53118c69abf2b2a81d0ac41e7d14640eaf7e668031fd41647463193248593aec"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/deployment/cookie_attributes.txt",
+      "bytes": 205,
+      "sha256": "95d4116e3a7b170fc76c0a65b2217450e0e65d443f09d26a750f12148f15963a"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/deployment/headers_health.txt",
+      "bytes": 5274,
+      "sha256": "1f4e67d979e39951e14757bea4a833b44f396668db88b3a34cef36c6ec1d5ddc"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/deployment/menu_live.json",
+      "bytes": 37427,
+      "sha256": "1343e5d8ae012d3b761603ae25fcb62af37f09fff078596c6f8abb574ee803b4"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/functional/20261215_24of24_console.txt",
+      "bytes": 2153,
+      "sha256": "f164393a35717da119e2a0315406c120455e509c59559bce607a4785047c18ba"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/functional/core_test_results.json",
+      "bytes": 10847,
+      "sha256": "724cb1ac1586e7d869acdd2c46228947a976a4e827592fb9fa348d42e2f0da03"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/functional/functional_summary.txt",
+      "bytes": 7335,
+      "sha256": "c3ee912c14ff2e14a2ed7d3e2723d9786ba10e4e3653641bd23ed2d167dc0008"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/load/10_30/load_api_10.jsonl",
+      "bytes": 994,
+      "sha256": "367a243b3b29f1aace46c480065cc2006567f43515e9195851ce1b3f0a722541"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/load/10_30/load_home_10.jsonl",
+      "bytes": 1153,
+      "sha256": "62d917563244eee30fac9a520421c17d16e9ac2c011e35d0a5d5300a086a1099"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/load/10_30/load_menu_10.jsonl",
+      "bytes": 990,
+      "sha256": "d5139eb102fdf3d612e78dc81c4e08e3015c3de29a61bca4c612c3e067cbff74"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/load/30_90/load_api.jsonl",
+      "bytes": 1158,
+      "sha256": "6272666693bdbfcd33eb7a68614835f8513e67a5ee8b8724d7aaae138c349489"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/load/30_90/load_home.jsonl",
+      "bytes": 1166,
+      "sha256": "3dfe59b8894869eb473f5deed0f7c33d08521dd32ca6603c9dba592bab374f69"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/load/30_90/load_menu.jsonl",
+      "bytes": 1176,
+      "sha256": "7e28eb48fd449151511ac87f4b6d190bbfe2e412bda99d713f912dd2f0479a3e"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/load/load_results.json",
+      "bytes": 12626,
+      "sha256": "212a673b6e955b13a736d407577f8f4d69c36063c1c35aab4483f537fc58aa1d"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/load/load_results_after_opt.json",
+      "bytes": 6216,
+      "sha256": "a9fcfb6d68122829ebcc1c97980072b68f4ab423c50ece9d8c89533dd25666a9"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/load/load_results_after_opt2.json",
+      "bytes": 6294,
+      "sha256": "8d993f9180cf89492464ae5545e8652d3908b3d052c94e07faaa77e81d17ae8b"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/load/load_results_after_opt3.json",
+      "bytes": 6285,
+      "sha256": "eda341014ada49bab2ea40f807a2f738f5c6d232899feababfd677073753c6ee"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/load/load_results_before_opt.json",
+      "bytes": 12626,
+      "sha256": "212a673b6e955b13a736d407577f8f4d69c36063c1c35aab4483f537fc58aa1d"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/load/load_results_clean_menu_api.json",
+      "bytes": 2815,
+      "sha256": "2b9f686649f9c13eddb262ff2f2619a09d288f70355fea63e17b7d9f04e8a1a2"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/README.md",
+      "bytes": 2239,
+      "sha256": "9157f7da5f1165c6506747fa61165d88a4476b30d5ecca2d3cf516aee5afc9c2"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/security/security_report.json",
+      "bytes": 2968,
+      "sha256": "cb7e2fb3b1a1d500c02ef41b8193031d549f3153dd325281cc81671cf7b09648"
+    },
+    {
+      "path": "C:/Users/fpt/Doan/restaurant-management-ai/tests/evidence/security/security_report.md",
+      "bytes": 2181,
+      "sha256": "dc5e4e67e1404b08b106a50d1d7a981739411abe7e263c78980cb80c2d4a63d3"
+    }
+  ]
+}

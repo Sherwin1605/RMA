@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Logo nhà hàng R và A">
+  <circle cx="256" cy="256" r="248" fill="#264336"/>
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#D6A24F" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round"/>
+  <path d="M120 268h272a136 136 0 0 1-272 0z" fill="#FBF6EC"/>
+  <path d="M206 410h100" stroke="#FBF6EC" stroke-width="18" stroke-linecap="round"/>
+  <path d="M120 268h272" stroke="#FBF6EC" stroke-width="18" stroke-linecap="round"/>
+  <path d="M300 112l92 116M336 104l82 104" stroke="#D6A24F" stroke-width="16" stroke-linecap="round"/>
+  <path d="M226 238c-14-20 14-34 0-56M286 238c-14-20 14-34 0-56" fill="none" stroke="#B9573C" stroke-width="12" stroke-linecap="round"/>
+  <text x="256" y="350" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="#264336">R&amp;A</text>
+</svg>

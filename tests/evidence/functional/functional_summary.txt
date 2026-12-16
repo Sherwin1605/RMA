@@ -1,0 +1,100 @@
+KET QUA Kiem thu chuc nang 24 TC
+generated_at: 2026-12-15T05:49:13+07:00
+environment: local PHP 8.4 built-in server :8000 + PostgreSQL + FastAPI :8001
+counts: {"PASS": 24}
+
+[PASS] TC-01 — Thực đơn | Mở thực đơn, lọc nhóm Món chính, kiểm tra danh sách/giá
+  expected: API trả 200, danh sách món active, lọc nhóm không rỗng, giá > 0
+  evidence: menu=100, filtered=45, category=1
+
+[PASS] TC-02 — Thực đơn | Tìm kiếm từ khóa, giới hạn giá
+  expected: Kết quả khớp từ khóa và không vượt max_price
+  evidence: q=Ph, results=3, max_price=200000
+
+[PASS] TC-03 — Thực đơn | Xem chi tiết món; món ẩn không truy cập
+  expected: Món active 200 với mô tả/giá; món ẩn 404
+  evidence: active_id=100, inactive_id=335, active_http=200, inactive_http=404
+
+[PASS] TC-04 — Thực đơn | Món ẩn/ngừng bán không xuất hiện
+  expected: Món is_active=0 không có trong /api/menu
+  evidence: inactive_id=335, listed=no, total=100
+
+[PASS] TC-05 — AI tư vấn | Ngân sách/số khách/dị ứng hợp lệ, nhận 2–3 phương án
+  expected: HTTP 200, model Gemini hoặc fallback, có ≥2 phương án/giá, không vượt 1.000.000
+  evidence: http=200, model=gemini-3.5-flash-lite, fallback=false, options_markers=4, chars=1026
+
+[PASS] TC-06 — AI tư vấn | Ngân sách quá thấp, không đủ món
+  expected: Nêu giới hạn/phương án an toàn, không gợi ý vượt ngân sách
+  evidence: http=200, model=fallback-rule-based, fallback=true, chars=294, text=Trong ngân sách 20,000 VND và cho 10 khách hiện không có món/combo phù hợp với hạn chế của bạn. Bạn có thể tăng ngân sách, giảm số khách hoặc bỏ một hạn chế để nhận phương án thay thế; hệ thống không gợi ý món vượt ngân sách.
+
+[PASS] TC-07 — AI tư vấn | Tắt/lỗi API LLM, kiểm tra fallback thuần luật
+  expected: Fallback trả lời rõ, không treo; HTTP 200
+  evidence: http=200, model=fallback-rule-based, fallback=true, answer=Trong ngân sách 20,000 VND và cho 10 khách hiện không có món/combo phù hợp với hạn chế của bạn. Bạn có thể tăng ngân sách, giảm số khách hoặc bỏ một hạn chế để nhận phương án thay thế; hệ thống không gợi ý món vượt ngân sách.
+
+[PASS] TC-08 — AI tư vấn | Câu hỏi mơ hồ/ép điều kiện, kiểm tra hỏi lại/loại trừ
+  expected: Hỏi lại/giới hạn, không tự bịa giá
+  evidence: http=200, model=fallback-rule-based, chars=216, text=Bạn có thể cho biết thêm ngân sách, số khách và hạn chế dị ứng/khẩu vị để mình gợi ý phương án phù hợp hơn? Nếu chỉ cần gợi ý nhanh, hãy nói thêm món bạn thích.
+
+[PASS] TC-09 — Đặt bàn | Tạo đơn bàn hợp lệ, kiểm tra trạng thái/xác nhận
+  expected: HTTP 201, trả id/code, GET booking 200, trạng thái pending
+  evidence: http=201, id=86, code=RB26121531D421, get=200, status=pending
+
+[PASS] TC-10 — Đặt bàn | Khung giờ/bàn đã đầy, gợi ý phương án thay thế
+  expected: HTTP 409 khi chọn cùng bàn/giờ; không tạo trùng
+  evidence: tables=[1], http=409, error=Table is no longer available.
+
+[PASS] TC-11 — Đặt bàn | Duyệt/từ chối, xếp bàn, cập nhật trạng thái
+  expected: Admin cập nhật confirmed thành công và thấy trong danh sách
+  evidence: update_http=200, confirmed_in_list=yes, body={"success":true,"data":{"id":86,"status":"confirmed"}}
+
+[PASS] TC-12 — Đặt bàn | Hủy/sửa theo chính sách, không đổi trạng thái không hợp lệ
+  expected: Khách hủy sau seated nhận 409; admin status lỗi nhận 422
+  evidence: seated=200, customer_cancel=409, invalid_status=422, error=Invalid status.
+
+[PASS] TC-13 — Lịch sử đơn | Khách xem đơn của mình, không thấy đơn khác
+  expected: Chủ đơn 200; khách khác 404
+  evidence: order_id=1, owner_http=200, other_http=404
+
+[PASS] TC-14 — Lịch sử đơn/AI | Không có đơn/thông báo phù hợp
+  expected: Trả danh sách rỗng (200), không lỗi
+  evidence: orders=200 count=0, ai_history=200
+
+[PASS] TC-15 — Quản lý thực đơn | Thêm/sửa/xóa món, nhóm, giá, trạng thái
+  expected: Create 302/200, update price 222222, toggle ẩn/hiện; món ẩn không thuộc API khi ẩn
+  evidence: create_http=302, id=336, update_http=302, new_price=222222.00, toggle_http=302, hidden_http=404, reenable_http=302
+
+[PASS] TC-16 — Thực đơn/Combo | Combo/khuyến mãi, ảnh thiếu/mặc định
+  expected: Danh sách combo 200, chi tiết combo 200; thiếu ảnh dùng mặc định/không lỗi
+  evidence: combos=12, combo_id=1, detail_http=200
+
+[PASS] TC-17 — Quản lý thực đơn/AI | Sửa giá/thành phần, kiểm tra ảnh hưởng AI/vector
+  expected: DB cập nhật đúng; AI phản ánh giá mới từ menu live
+  evidence: update_http=302, after_http=200, after_price=409000.00, db_price=409000, db_ok=true, ai_http=200, ai_reflects=yes, ai_model=menu-live-lookup, ai_text=Giá của Combo tiệc trưa hiện là 409,000 VND theo thực đơn cập nhật.
+
+[PASS] TC-18 — Hóa đơn/thanh toán | Lập hóa đơn, ghi nhận tiền mặt, doanh thu
+  expected: Có hóa đơn/doanh thu; checkout trả dữ liệu thanh toán; tiền mặt/đơn mới nếu có
+  evidence: reports_http=200, revenue_month=121000, checkout_http=200, checkout_keys={"fields":{"merchant":"restaurant-management-ai","currency":"VND","order_amount":"121000","operation":"PURCHASE","order_description":"Thanh toan ho\u00e1 \u0111\u01a1n INV-DEMO-20261215-OPEN","order_invoice_number":"INV-DEMO-20261215-OPEN","success_url":"http:\/\/127.0.0.1:8000\/profile?payment=succ
+
+[PASS] TC-19 — Thanh toán | Thanh toán thất bại/giữ trạng thái chờ
+  expected: IPN sai chữ ký/chuỗi nhận 401, không thay đổi trạng thái hợp lệ
+  evidence: http=401, body={"success":false,"error":"Missing webhook signature or SEPAY_WEBHOOK_SECRET."}
+
+[PASS] TC-20 — Đặt bàn | Hủy sau phục vụ/credit theo quy định
+  expected: Booking đã seated không hủy được qua khách (409)
+  evidence: http=409, error=Booking cannot be cancelled.
+
+[PASS] TC-21 — Nhân sự | Phân công ca, kiểm tra xung đột
+  expected: Tạo ca 2027-03-01 08:00-12:00 thành công và hiển thị
+  evidence: create_http=302, found=yes, page_len=17740
+
+[PASS] TC-22 — Phân quyền | Khách/nhân viên thử API quản trị, nhận 401/403
+  expected: Khách 403, chưa đăng nhập 401
+  evidence: customer_admin=403, no_auth=401
+
+[PASS] TC-23 — Kho | Nhập/xuất kho, cập nhật tồn, cảnh báo dưới ngưỡng
+  expected: Nhập 10 và xuất 4 cập nhật tồn đúng (before + 10 - 4)
+  evidence: ingredient=Thịt bò Thái, before=828.12, after=834.12, in_http=200, out_http=200
+
+[PASS] TC-24 — Báo cáo | Kiểm kê/điều chỉnh, báo cáo doanh thu theo kỳ, xuất CSV
+  expected: Báo cáo tổng hợp 200; xuất CSV 200 và có nội dung
+  evidence: reports_http=200, export_http=200, export_len=168, csv_marker=yes

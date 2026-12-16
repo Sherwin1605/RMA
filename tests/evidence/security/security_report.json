@@ -1,0 +1,83 @@
+{
+  "target": "https://restaurant-management-ai-drab.vercel.app",
+  "timestamp": "2026-12-15T04:58:09+0700",
+  "scope": "Bảng kiểm phi hại theo OWASP Top 10 mức demo; không thay thế pentest chuyên nghiệp đã phê duyệt.",
+  "summary": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 10
+  },
+  "findings": [
+    {
+      "severity": "Info",
+      "title": "TLS",
+      "detail": "Certificate subject: ((('commonName', '*.vercel.app'),),); notAfter: Jan 29 11:46:09 2027 GMT",
+      "recommendation": "Giữ chứng chỉ hợp lệ, bật HSTS; kiểm tra lại định kỳ.",
+      "evidence": {}
+    },
+    {
+      "severity": "Info",
+      "title": "API /api/me chưa có route",
+      "detail": "Trả 404; đây là lỗi bổ trợ, không lộ dữ liệu.",
+      "recommendation": "Bổ sung/loại bỏ route nếu không dùng.",
+      "evidence": {}
+    },
+    {
+      "severity": "Info",
+      "title": "Trang /admin dẫn về form đăng nhập",
+      "detail": "Không có dữ liệu admin lộ với người chưa đăng nhập.",
+      "recommendation": "Giữ bảo vệ theo role; kiểm tra lại sau khi đăng nhập.",
+      "evidence": {}
+    },
+    {
+      "severity": "Info",
+      "title": "Kiểm tra /.git/config",
+      "detail": "Trả 404 — không thấy nội dung cấu hình/debug.",
+      "recommendation": "Tiếp tục theo dõi.",
+      "evidence": {}
+    },
+    {
+      "severity": "Info",
+      "title": "Kiểm tra /.env",
+      "detail": "Trả 404 — không thấy nội dung cấu hình/debug.",
+      "recommendation": "Tiếp tục theo dõi.",
+      "evidence": {}
+    },
+    {
+      "severity": "Info",
+      "title": "Kiểm tra /server-status",
+      "detail": "Trả 404 — không thấy nội dung cấu hình/debug.",
+      "recommendation": "Tiếp tục theo dõi.",
+      "evidence": {}
+    },
+    {
+      "severity": "Info",
+      "title": "Kiểm tra /phpinfo.php",
+      "detail": "Trả 404 — không thấy nội dung cấu hình/debug.",
+      "recommendation": "Tiếp tục theo dõi.",
+      "evidence": {}
+    },
+    {
+      "severity": "Info",
+      "title": "Kiểm tra /debug",
+      "detail": "Trả 404 — không thấy nội dung cấu hình/debug.",
+      "recommendation": "Tiếp tục theo dõi.",
+      "evidence": {}
+    },
+    {
+      "severity": "Info",
+      "title": "Kiểm tra /.svn/entries",
+      "detail": "Trả 404 — không thấy nội dung cấu hình/debug.",
+      "recommendation": "Tiếp tục theo dõi.",
+      "evidence": {}
+    },
+    {
+      "severity": "Info",
+      "title": "Kiểm tra SQLi/SQL lỗi",
+      "detail": "/menu với payload trả 200 — không thấy lỗi SQL rõ ràng.",
+      "recommendation": "Dùng prepared statement; kiểm thử sâu bằng tài khoản/kỹ thuật chuyên sâu.",
+      "evidence": {}
+    }
+  ]
+}
