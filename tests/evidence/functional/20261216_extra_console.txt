@@ -1,0 +1,29 @@
+TCX-01 PASS    Giao diện | Trang công khai dùng header chung, không lỗi PHP
+TCX-02 PASS    Giao diện | Trang 404 dùng giao diện chung
+TCX-03 PASS    Giao diện | Khách vào trang quản trị nhận 403 cùng giao diện
+TCX-04 FAIL    Hình ảnh | Mọi món và combo đang bán có ảnh tồn tại
+  EXPECT: 0 món/combo thiếu ảnh
+  EVIDENCE: 112 thiếu: menu:Tôm nướng muối tôm, menu:Phở bò chín, menu:Gà xào pepper salt, menu:Cá hồi nướng muối tiêu, menu:Cá thu nướng lá chanh, menu:Tôm nướng muối ớt, menu:Tôm hấp nấm, menu:Mực nướng sa tế
+TCX-05 PASS    Hình ảnh | Món thiếu ảnh hoặc ảnh hỏng dùng ảnh mặc định
+TCX-06 PASS    Trang chủ | Số món/combo lấy từ CSDL, có món nổi bật
+TCX-07 PASS    Thực đơn | Thẻ món có ảnh, phân trang, món liên quan, combo có ảnh + thành phần
+TCX-23 PASS    Đặt bàn | Bàn bận theo khung giờ bị đánh dấu; form nhận thông tin điền sẵn từ combo
+TCX-08 PASS    Thanh toán | Chủ đơn xem trang cọc: có mã hoá đơn và số tiền cọc
+TCX-09 PASS    Thanh toán | Khách khác không xem được đơn; mã không tồn tại báo 404
+TCX-10 PASS    Thanh toán | SePay chưa cấu hình: trang báo rõ là demo, không có nút giả “đã thanh toán”
+TCX-11 PASS    Thanh toán | Đơn đã trả cọc hoặc đã hủy không còn nút thanh toán
+TCX-24 PASS    Tài khoản | Đăng ký sai dữ liệu: quay lại form, báo lỗi ngay dưới từng trường
+TCX-12 PASS    Quản trị | Các trang quản trị dùng chung layout admin; dashboard có biểu đồ
+TCX-13 PASS    Nhóm món | Tạo nhóm món hợp lệ
+TCX-14 PASS    Nhóm món | Tên nhóm trùng (không phân biệt hoa thường) bị từ chối
+TCX-15 PASS    Nhóm món | Không ẩn được nhóm còn món đang bán
+TCX-16 PASS    Nhóm món | Lễ tân không có quyền tạo nhóm món
+TCX-17 PASS    Combo | Tạo combo 2 món: hiện trên /combos và /api/combos
+TCX-18 PASS    Combo | Giá 0 bị từ chối
+TCX-19 PASS    Combo | Số khách tối thiểu lớn hơn tối đa bị từ chối
+TCX-20 PASS    Combo | Combo trùng món hoặc không có món bị từ chối; form giữ dữ liệu đã nhập
+TCX-21 PASS    Combo | Ẩn combo thì biến mất khỏi trang combo
+TCX-22 PASS    Combo | Lễ tân không có quyền tạo combo
+
+TOTAL 24 PASS=23 FAIL=1 PARTIAL=0
+NONPASS TCX-04 FAIL — 112 thiếu: menu:Tôm nướng muối tôm, menu:Phở bò chín, menu:Gà xào pepper salt, menu:Cá hồi nướng muối tiêu, menu:Cá thu nướng lá chanh, menu:Tôm nướng muối ớt, menu:Tôm hấp nấm, menu:Mực nướng sa tế
