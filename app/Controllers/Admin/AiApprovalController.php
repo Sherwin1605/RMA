@@ -127,17 +127,22 @@ final class AiApprovalController extends Controller
         }
         $d = $res['data'] ?? [];
         $this->audit('ai_kb.sync', 'kb_documents', null, null, $d);
-        Flash::set(
-            'success',
-            sprintf(
-                'Đồng bộ Contextual KB hoàn tất (%d tài liệu · %d chunks · nhúng mới %d · dùng lại cache %d · %s).',
-                (int) ($d['docs_total'] ?? 0),
-                (int) ($d['chunks_total'] ?? 0),
-                (int) ($d['chunks_embedded'] ?? 0),
-                (int) ($d['chunks_reused'] ?? 0),
-                (string) ($d['embedding_model'] ?? 'voyage-4-lite'),
-            ),
+        $message = sprintf(
+            'Đồng bộ Contextual KB hoàn tất (%d tài liệu · %d chunks · nhúng mới %d · dùng lại cache %d · %s).',
+            (int) ($d['docs_total'] ?? 0),
+            (int) ($d['chunks_total'] ?? 0),
+            (int) ($d['chunks_embedded'] ?? 0),
+            (int) ($d['chunks_reused'] ?? 0),
+            (string) ($d['embedding_model'] ?? 'voyage-4-lite'),
         );
+        $pending = (int) ($d['llm_pending'] ?? 0);
+        if ($pending > 0) {
+            $message .= sprintf(' Còn %d chunk chưa có ngữ cảnh AI (đang dùng ngữ cảnh cấu trúc), bấm đồng bộ lại để làm tiếp.', $pending);
+        }
+        if (!empty($d['embed_error'])) {
+            $message .= ' Lỗi embedding: ' . mb_substr((string) $d['embed_error'], 0, 200);
+        }
+        Flash::set(!empty($d['embed_error']) ? 'warning' : 'success', $message);
         Response::redirect('/admin/ai-approvals');
     }
 }
