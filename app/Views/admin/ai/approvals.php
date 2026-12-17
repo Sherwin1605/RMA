@@ -33,7 +33,7 @@ $statusLabels = [
     <div class="hitl-kpi">
         <span>Chỉ mục Kho tri thức</span>
         <strong><?= (int) ($kb['embedded_chunks'] ?? 0) ?> / <?= (int) ($kb['chunks_total'] ?? 0) ?></strong>
-        <small><?= e((string) ($kb['embedding_model'] ?? 'gemini-embedding-2')) ?> · <?= !empty($kb['pgvector_enabled']) ? 'pgvector HNSW' : 'JSONB cosine' ?></small>
+        <small><?= e((string) ($kb['embedding_model'] ?? 'voyage-4-lite')) ?> · <?= !empty($kb['pgvector_enabled']) ? 'pgvector HNSW' : 'JSONB cosine' ?></small>
     </div>
 </div>
 

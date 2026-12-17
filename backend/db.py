@@ -19,6 +19,7 @@ from psycopg.rows import dict_row
 logger = logging.getLogger("rma_db")
 
 _pgvector_available: bool | None = None
+_pgvector_dim: int | None = None
 _schema_ensured = False
 
 
@@ -102,6 +103,54 @@ def has_pgvector(force_refresh: bool = False) -> bool:
     return _pgvector_available
 
 
+def pgvector_dim() -> int:
+    """Dimension of kb_chunks.embedding_vec (0 when pgvector is not available)."""
+    return _pgvector_dim or 0
+
+
+def _sync_vector_dim(conn: psycopg.Connection[dict[str, Any]]) -> None:
+    """Resize kb_chunks.embedding_vec to the embedding model's dimension.
+
+    The column was created as vector(768) for gemini-embedding-2; voyage-4-lite
+    returns 1024 dimensions.  Old vectors cannot be converted, so the column is
+    re-created empty and the next knowledge-base sync re-embeds every chunk.
+    """
+    global _pgvector_dim
+    import rag  # local import: rag does not depend on db
+
+    row = conn.execute(
+        """
+        SELECT a.atttypmod AS dim
+        FROM pg_attribute a
+        WHERE a.attrelid = to_regclass('kb_chunks') AND a.attname = 'embedding_vec' AND NOT a.attisdropped
+        """
+    ).fetchone()
+    if not row:
+        _pgvector_dim = None
+        return
+    current = int(row.get("dim") or 0)
+    target = rag.embedding_dim()
+    if current == target:
+        _pgvector_dim = current
+        return
+    if target > 2000:
+        # pgvector HNSW indexes support at most 2,000 dimensions; use JSONB cosine instead.
+        _pgvector_dim = current
+        return
+    try:
+        conn.execute("DROP INDEX IF EXISTS idx_kb_chunks_vec_hnsw")
+        conn.execute("ALTER TABLE kb_chunks DROP COLUMN embedding_vec")
+        conn.execute(f"ALTER TABLE kb_chunks ADD COLUMN embedding_vec vector({int(target)})")
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_kb_chunks_vec_hnsw ON kb_chunks USING hnsw (embedding_vec vector_cosine_ops)"
+        )
+        _pgvector_dim = target
+        logger.info("Resized kb_chunks.embedding_vec from %s to %s dimensions", current, target)
+    except Exception as exc:
+        logger.warning("Could not resize kb_chunks.embedding_vec to %s: %s", target, exc)
+        _pgvector_dim = current
+
+
 def ensure_harness_schema(force: bool = False) -> bool:
     """Idempotently apply the Harness & Contextual RAG migration if needed."""
     global _schema_ensured
@@ -114,6 +163,7 @@ def ensure_harness_schema(force: bool = False) -> bool:
     try:
         with get_conn(autocommit=True) as conn:
             conn.execute(sql)
+            _sync_vector_dim(conn)
         _schema_ensured = True
         has_pgvector(force_refresh=True)
         return True

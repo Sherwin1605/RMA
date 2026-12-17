@@ -500,12 +500,12 @@ def _rag_top_k() -> int:
 
 def _embedding_timeout() -> float:
     try:
-        return max(2.0, float(_env("GEMINI_EMBEDDING_TIMEOUT", "8")))
+        return max(2.0, float(_env("EMBEDDING_TIMEOUT", "8")))
     except ValueError:
         return 8.0
 
 
-def _retrieve(message: str, items: list[dict[str, Any]], key: str) -> tuple[list[dict[str, Any]], str, str | None]:
+def _retrieve(message: str, items: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], str, str | None]:
     """Vector retrieval: rank dishes by cosine similarity to the question.
 
     The keyword rules (no drinks unless asked, vegetarian boost) are kept as a small
@@ -515,7 +515,7 @@ def _retrieve(message: str, items: list[dict[str, Any]], key: str) -> tuple[list
     if not items:
         return [], "keyword", None
     try:
-        sims = rag.semantic_scores(message, items, key, timeout=_embedding_timeout())
+        sims = rag.semantic_scores(message, items, timeout=_embedding_timeout())
     except Exception as exc:  # noqa: BLE001 - retrieval must never fail the request
         logger.warning("Embedding retrieval failed, using keyword ranking: %s", exc)
         return _rank(message, items)[:80], "keyword", str(exc)[:300]
@@ -658,12 +658,12 @@ def recommend(
         logger.warning("Neither DEEPSEEK_API_KEY nor GEMINI_API_KEY is set; using rule-based fallback")
         return result(_fallback(message, c, all_items), "fallback-rule-based", True, "no_api_key")
 
-    # RAG: retrieve the dishes closest to the question using Gemini embeddings (keyword fallback if no Gemini key).
+    # RAG: retrieve the dishes closest to the question using Voyage embeddings (keyword fallback if no embedding key).
     deadline = time.perf_counter() + _time_budget()
-    if g_key:
-        ranked, meta["retrieval"], meta["retrieval_error"] = _retrieve(message, safe_all or all_items, g_key)
+    if rag.embedding_configured():
+        ranked, meta["retrieval"], meta["retrieval_error"] = _retrieve(message, safe_all or all_items)
     else:
-        ranked, meta["retrieval"], meta["retrieval_error"] = _rank_items(message, safe_all or all_items)[:14], "keyword", "no_gemini_key"
+        ranked, meta["retrieval"], meta["retrieval_error"] = _rank_items(message, safe_all or all_items)[:14], "keyword", "no_embedding_key"
     meta["retrieved"] = len(ranked)
     summary = _describe_constraints(c) or "chưa nêu"
     contents: list[dict[str, Any]] = []

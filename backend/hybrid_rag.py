@@ -1,10 +1,10 @@
-"""PostgreSQL-backed Contextual Hybrid RAG engine (Vietnamese BM25 + Gemini Embedding 2 Cosine + RRF + Sibling Expansion).
+"""PostgreSQL-backed Contextual Hybrid RAG engine (Vietnamese BM25 + Voyage voyage-4-lite Cosine + RRF + Sibling Expansion).
 
 Pure-Python Vietnamese BM25 + dense vector + RRF hybrid retriever with zero heavy
 dependencies so it stays fast and Vercel-serverless friendly:
 - Pure-Python Okapi BM25 with Vietnamese accent normalization, stopwords, compound bigrams,
   and 2x heading boost.
-- Persistent 768-dim L2-normalized Gemini Embedding 2 vectors stored in PostgreSQL `kb_chunks`
+- Persistent 1024-dim L2-normalized voyage-4-lite vectors stored in PostgreSQL `kb_chunks`
   (native pgvector HNSW cosine when available, automatic JSONB cosine fallback otherwise),
   plus legacy `menu_embeddings` synchronization.
 - Weighted Reciprocal Rank Fusion (RRF): 1.2 / (40 + bm25_rank) + 1.0 / (40 + vec_rank) + sim bonus.
@@ -130,49 +130,53 @@ def bm25_rank(
 
 def _embed_texts_with_fallback(
     texts: list[str],
-    api_key: str,
     is_query: bool = False,
     timeout: float = 35.0,
-    batch_size: int = 15,
+    batch_size: int | None = None,
 ) -> tuple[list[list[float]], str]:
-    """Embed texts using gemini-embedding-2 (with free-tier TPM pacing and fallback to gemini-embedding-001)."""
+    """Embed texts with EMBEDDING_MODEL (voyage-4-lite), retrying 429s and trying
+    EMBEDDING_FALLBACK_MODEL (if set) when the main model is unavailable."""
     if not texts:
         return [], rag.embedding_model()
-    formatted = [rag.query_text(t) if is_query else t for t in texts]
+    kind = "query" if is_query else "document"
     errors: list[str] = []
-    for model in dict.fromkeys([rag.embedding_model(), rag.embedding_fallback_model()]):
+    models = rag._models()
+    if not models:
+        raise rag.EmbeddingError(f"missing API key for {rag.embedding_model()}")
+    for model in models:
+        # Voyage free tier without a card is 3 requests/min, so send large batches.
+        size = batch_size or (128 if rag.provider(model) == "voyage" else 15)
         vectors: list[list[float]] = []
         try:
-            for start in range(0, len(formatted), batch_size):
+            for start in range(0, len(texts), size):
                 if start > 0:
                     time.sleep(1.2)  # stay comfortably inside free-tier TPM/RPM
-                batch = formatted[start : start + batch_size]
+                batch = texts[start : start + size]
                 for attempt in range(4):
                     try:
-                        vecs = rag._embed_batch(batch, api_key, model, timeout=timeout)
+                        vecs = rag._embed_batch(batch, model, timeout, kind)
                         vectors.extend(vecs)
                         break
                     except rag.EmbeddingError as exc:
-                        if exc.status == 429 and attempt < 3:
-                            time.sleep(5.0 * (attempt + 1))
+                        if exc.status == 429 and attempt < 3 and not is_query:
+                            time.sleep(10.0 * (attempt + 1))
                             continue
                         raise
             return vectors, model
         except rag.EmbeddingError as exc:
             errors.append(f"{model}: {exc}")
-            # Allow fallback to gemini-embedding-001 on both 404/400 AND 429 quota exhaustion
             if not (rag._model_unavailable(exc) or exc.status == 429):
                 break
     raise rag.EmbeddingError(" | ".join(errors))
 
 
-def embed_query_cached(query: str, api_key: str) -> tuple[list[float], str]:
+def embed_query_cached(query: str) -> tuple[list[float], str]:
     cache_k = f"{rag.embedding_model()}|{rag.embedding_dim()}|{query.strip().lower()}"
     with _QUERY_CACHE_LOCK:
         if cache_k in _QUERY_VEC_CACHE:
             _QUERY_VEC_CACHE.move_to_end(cache_k)
             return list(_QUERY_VEC_CACHE[cache_k]), rag.embedding_model()
-    vecs, model_used = _embed_texts_with_fallback([query], api_key, is_query=True, timeout=10.0)
+    vecs, model_used = _embed_texts_with_fallback([query], is_query=True, timeout=10.0)
     vec = vecs[0]
     with _QUERY_CACHE_LOCK:
         _QUERY_VEC_CACHE[cache_k] = vec
@@ -192,7 +196,7 @@ def sync_knowledge_base(
     force_reembed: bool = False,
 ) -> dict[str, Any]:
     """Build canonical KB from live DB + policies, enrich via Contextual Retrieval,
-    embed changed chunks with Gemini Embedding 2, and persist into PostgreSQL."""
+    embed changed chunks with voyage-4-lite, and persist into PostgreSQL."""
     t0 = time.perf_counter()
     db.ensure_harness_schema()
     use_pgvec = db.has_pgvector()
@@ -310,11 +314,10 @@ def sync_knowledge_base(
     embedded_now = 0
     embed_error: str | None = None
     model_used = target_model
-    api_key = ai_service.api_key()
-    if need_embed_indices and api_key:
+    if need_embed_indices and rag.embedding_configured():
         try:
             texts_to_embed = [prepared_chunks[i]["embedding_text"] for i in need_embed_indices]
-            vectors, model_used = _embed_texts_with_fallback(texts_to_embed, api_key, is_query=False)
+            vectors, model_used = _embed_texts_with_fallback(texts_to_embed, is_query=False)
             for idx, vec in zip(need_embed_indices, vectors):
                 prepared_chunks[idx]["embedding_json"] = vec
                 prepared_chunks[idx]["embedding_model"] = model_used
@@ -366,7 +369,7 @@ def sync_knowledge_base(
 
         for ch in prepared_chunks:
             vec_json = json.dumps(ch["embedding_json"]) if ch["embedding_json"] is not None else None
-            if use_pgvec and ch["embedding_json"] is not None and len(ch["embedding_json"]) == 768:
+            if use_pgvec and ch["embedding_json"] is not None and len(ch["embedding_json"]) == db.pgvector_dim():
                 vec_lit = db.format_vector_literal(ch["embedding_json"])
                 conn.execute(
                     """
@@ -564,11 +567,10 @@ def hybrid_search(
         vec_ranked: list[tuple[str, int, float]] = []
         retrieval_mode = "bm25_only"
         embed_error: str | None = None
-        api_key = ai_service.api_key()
-        if api_key and all_chunks:
+        if rag.embedding_configured() and all_chunks:
             try:
-                q_vec, _ = embed_query_cached(query, api_key)
-                if use_pgvec and len(q_vec) == 768:
+                q_vec, _ = embed_query_cached(query)
+                if use_pgvec and len(q_vec) == db.pgvector_dim():
                     vec_lit = db.format_vector_literal(q_vec)
                     vec_params: list[Any] = [vec_lit]
                     vec_where = "WHERE d.is_active = 1 AND c.embedding_vec IS NOT NULL"
