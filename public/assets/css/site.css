@@ -363,6 +363,10 @@
 .auth-title { font-size: var(--fs-3xl); margin: var(--sp-2) 0 var(--sp-2); }
 .auth-lead { color: var(--ink-soft); margin-bottom: var(--sp-5); }
 .auth-switch { margin-top: var(--sp-5); font-size: var(--fs-sm); color: var(--muted); text-align: center; }
+.auth-divider { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-5) 0 var(--sp-4); color: var(--muted); font-size: var(--fs-sm); }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
+.btn-google { gap: 10px; margin-bottom: var(--sp-5); }
+.btn-google svg { flex: none; }
 .auth-switch a { color: var(--clay-dark); font-weight: 600; }
 .profile-layout { display: grid; gap: var(--sp-5); grid-template-columns: 320px minmax(0, 1fr); align-items: start; }
 .profile-card { display: grid; gap: var(--sp-4); justify-items: start; }
