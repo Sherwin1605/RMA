@@ -198,3 +198,37 @@ def test_recommend_reports_keyword_fallback(monkeypatch):
     out = ai_service.recommend("cho tôi phở bò", menu=MENU)
     assert out["retrieval"] == "keyword" and "503" in out["retrieval_error"]
     assert out["fallback"] is False
+
+
+def test_voyage_batches_are_capped_by_tokens(monkeypatch):
+    monkeypatch.setenv("VOYAGE_MAX_BATCH_TOKENS", "1000")
+    texts = ["x" * 1000] * 7  # ~401 tokens each -> 2 per batch
+    batches = rag.split_batches(texts, "voyage-4-lite")
+    assert [len(b) for b in batches] == [2, 2, 2, 1]
+    assert all(sum(rag.estimate_tokens(t) for t in b) <= 1000 for b in batches)
+    assert [len(b) for b in rag.split_batches(texts, "gemini-embedding-001")] == [7]
+
+
+def test_rate_limit_keeps_partial_progress(monkeypatch):
+    """A 429 after the first batch keeps the vectors already embedded for next time."""
+    monkeypatch.setenv("VOYAGE_MAX_BATCH_TOKENS", "500")
+    fake = FakeEmbeddings()
+    state = {"n": 0}
+
+    def limited(url, payload, headers, timeout):
+        state["n"] += 1
+        if state["n"] > 2:  # query + first document batch pass, then 429
+            raise rag.EmbeddingError("HTTP 429: reduced rate limits of 3 RPM and 10K TPM", 429)
+        return fake(url, payload, headers, timeout)
+
+    menu = [{"id": i, "title": f"Món {i}", "price": 1000, "tags": [], "content": "mô tả " * 80} for i in range(1, 7)]
+    monkeypatch.setattr(rag, "_post", limited)
+    with pytest.raises(rag.EmbeddingError):
+        rag.semantic_scores("món 1", menu)
+    cached = len(rag._vectors)
+    assert 0 < cached < len(menu)
+    # next question (rate limit lifted): only the missing dishes are embedded
+    fake.calls.clear()
+    monkeypatch.setattr(rag, "_post", fake)
+    rag.semantic_scores("món 2", menu)
+    assert sum(n for _, n in fake.calls) == 1 + len(menu) - cached

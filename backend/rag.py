@@ -206,23 +206,71 @@ def _normalize(vector: list[float]) -> list[float]:
     return [x / norm for x in vector] if norm else vector
 
 
-def _embed_batch(texts: list[str], model: str, timeout: float, kind: str = "document") -> list[list[float]]:
-    """Embed texts with ``model`` (kind = "query" or "document"); L2-normalized vectors."""
+def estimate_tokens(text: str) -> int:
+    """Rough token count for rate-limit planning (Vietnamese ≈ 2.5 characters per token)."""
+    return max(1, int(len(text) / 2.5) + 1)
+
+
+def _max_batch_tokens() -> int:
+    # Voyage without a payment method: 3 requests/min and 10K tokens/min.
+    try:
+        return max(500, int(_env("VOYAGE_MAX_BATCH_TOKENS", "6000")))
+    except ValueError:
+        return 6000
+
+
+def split_batches(texts: list[str], model: str) -> list[list[str]]:
+    """Group texts into request-sized batches (count limit, plus a token cap for Voyage)."""
+    if provider(model) != "voyage":
+        return [texts[i:i + _BATCH_LIMIT] for i in range(0, len(texts), _BATCH_LIMIT)]
+    cap = _max_batch_tokens()
+    batches: list[list[str]] = []
+    current: list[str] = []
+    used = 0
+    for text in texts:
+        cost = estimate_tokens(text)
+        if current and (used + cost > cap or len(current) >= _VOYAGE_BATCH_LIMIT):
+            batches.append(current)
+            current, used = [], 0
+        current.append(text)
+        used += cost
+    if current:
+        batches.append(current)
+    return batches
+
+
+def embed_prefix(
+    texts: list[str], model: str, timeout: float, kind: str = "document"
+) -> tuple[list[list[float]], EmbeddingError | None]:
+    """Embed batch after batch and stop at the first error or when time runs out.
+
+    Returns the vectors of the texts embedded so far (a prefix of ``texts``) and the
+    error that stopped it, so callers can keep partial progress under rate limits.
+    """
     key = api_key_for(model)
     if not key:
-        raise EmbeddingError(f"missing API key for {model}")
-    limit = _VOYAGE_BATCH_LIMIT if provider(model) == "voyage" else _BATCH_LIMIT
+        return [], EmbeddingError(f"missing API key for {model}")
     vectors: list[list[float]] = []
     deadline = time.perf_counter() + timeout
-    for start in range(0, len(texts), limit):
+    for chunk in split_batches(texts, model):
         remaining = deadline - time.perf_counter()
         if remaining <= 0.5:
-            raise EmbeddingError("timeout")
-        chunk = texts[start:start + limit]
-        got = _embed_request(chunk, model, kind, key, remaining)
+            return vectors, EmbeddingError("timeout")
+        try:
+            got = _embed_request(chunk, model, kind, key, remaining)
+        except EmbeddingError as exc:
+            return vectors, exc
         if len(got) != len(chunk) or any(not v for v in got):
-            raise EmbeddingError("embedding response is missing vectors")
+            return vectors, EmbeddingError("embedding response is missing vectors")
         vectors.extend(_normalize([float(x) for x in v]) for v in got)
+    return vectors, None
+
+
+def _embed_batch(texts: list[str], model: str, timeout: float, kind: str = "document") -> list[list[float]]:
+    """Embed all texts with ``model`` (kind = "query" or "document"); L2-normalized vectors."""
+    vectors, error = embed_prefix(texts, model, timeout, kind)
+    if error is not None:
+        raise error
     return vectors
 
 
@@ -268,11 +316,16 @@ def _document_vectors(texts: list[str], model: str, timeout: float) -> list[list
         _load_vector_file()
         missing = [t for t in dict.fromkeys(texts) if _cache_key(model, t) not in _vectors]
     if missing:
-        fresh = _embed_batch(missing, model, timeout, "document")
-        with _lock:
-            for text, vector in zip(missing, fresh):
-                _vectors[_cache_key(model, text)] = vector
-            _save_vector_file()
+        fresh, error = embed_prefix(missing, model, timeout, "document")
+        if fresh:
+            # Keep partial progress: under Voyage's free-tier limits the next question
+            # only has to embed the dishes that are still missing.
+            with _lock:
+                for text, vector in zip(missing, fresh):
+                    _vectors[_cache_key(model, text)] = vector
+                _save_vector_file()
+        if error is not None:
+            raise error
     return [_vectors[_cache_key(model, t)] for t in texts]
 
 

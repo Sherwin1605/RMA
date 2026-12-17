@@ -266,6 +266,7 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Model chính cho Agentic Function Calling & Contextualizer |
 | `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash` | Dùng khi model chính lỗi |
 | `VOYAGE_API_KEY` | — | Khoá API Voyage AI cho embedding (bắt buộc để dùng vector; thiếu thì chỉ dùng BM25/từ khoá) |
+| `VOYAGE_MAX_BATCH_TOKENS` | `6000` | Số token ước tính tối đa mỗi request Voyage (tài khoản chưa thêm thẻ: 3 request + 10K token mỗi phút; mỗi lần đồng bộ nhúng tiếp phần còn thiếu) |
 | `EMBEDDING_MODEL` | `voyage-4-lite` | Embeddings cho Contextual Hybrid RAG |
 | `EMBEDDING_FALLBACK_MODEL` | _(trống)_ | Model dự phòng tuỳ chọn, ví dụ `gemini-embedding-001` (dùng `GEMINI_API_KEY`) |
 | `EMBEDDING_DIM` | `1024` | Số chiều vector chuẩn hóa L2 (voyage-4-lite: 256/512/1024/2048) |
