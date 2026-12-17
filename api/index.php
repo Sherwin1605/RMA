@@ -43,8 +43,11 @@ $router->get('/api/orders', static fn (array $params, Request $request) => ApiCo
 $router->get('/api/orders/{id}', static fn (array $params, Request $request) => ApiController::order($params['id']));
 
 $router->post('/api/ai/recommend', static fn (array $params, Request $request) => ApiController::aiRecommend());
+$router->post('/api/ai/chat', static fn (array $params, Request $request) => ApiController::aiChat());
 $router->get('/api/ai/status', static fn (array $params, Request $request) => ApiController::aiStatus());
 $router->get('/api/ai/history', static fn (array $params, Request $request) => ApiController::aiHistory());
+$router->get('/api/ai/actions/{id}/status', static fn (array $params, Request $request) => ApiController::aiActionStatus((int) $params['id']));
+$router->post('/api/ai/actions/{id}/confirm', static fn (array $params, Request $request) => ApiController::aiActionConfirm((int) $params['id']));
 
 $router->get('/api/admin/summary', static fn (array $params, Request $request) => ApiController::adminSummary());
 $router->get('/api/admin/bookings', static fn (array $params, Request $request) => ApiController::adminBookings());
@@ -54,6 +57,8 @@ $router->post('/api/admin/orders/{id}/status', static fn (array $params, Request
 $router->get('/api/admin/inventory', static fn (array $params, Request $request) => ApiController::adminInventory());
 $router->post('/api/admin/inventory/movements', static fn (array $params, Request $request) => ApiController::adminStockMovement());
 $router->get('/api/admin/reports', static fn (array $params, Request $request) => ApiController::adminReports());
+$router->get('/api/admin/ai/kb/status', static fn (array $params, Request $request) => ApiController::adminAiKbStatus());
+$router->post('/api/admin/ai/kb/sync', static fn (array $params, Request $request) => ApiController::adminAiKbSync());
 
 $router->post('/api/payments/checkout', static fn (array $params, Request $request) => ApiController::checkout());
 $router->get('/api/payments/{id}/status', static fn (array $params, Request $request) => ApiController::paymentStatus((int) $params['id']));

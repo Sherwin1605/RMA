@@ -40,7 +40,7 @@ $canAdmin = $headerUser !== null && (Auth::can('report.view') || Auth::can('menu
                 </div>
             </div>
             <a class="ra-nav__link" href="<?= url('/bookings/create') ?>" <?= $isActive('/bookings/create') ? 'aria-current="page"' : '' ?>>Đặt bàn/tiệc</a>
-            <a class="ra-nav__link" href="<?= url('/ai') ?>" <?= $isActive('/ai') ? 'aria-current="page"' : '' ?>>Tư vấn AI</a>
+            <a class="ra-nav__link ra-nav__link--ai" href="<?= url('/ai') ?>" <?= $isActive('/ai') ? 'aria-current="page"' : '' ?>><i data-lucide="sparkles" aria-hidden="true"></i> Trợ lý AI</a>
         </nav>
 
         <div class="ra-header__actions">
@@ -69,6 +69,9 @@ $canAdmin = $headerUser !== null && (Auth::can('report.view') || Auth::can('menu
                     </div>
                 </div>
             <?php endif; ?>
+            <button class="btn-ra btn-ra--sm btn-ra--ai-pill" type="button" data-ai-open-drawer aria-label="Mở Trợ lý AI">
+                <i data-lucide="sparkles" aria-hidden="true"></i> <span>Chat AI</span>
+            </button>
             <a class="btn-ra btn-ra--sm ra-header__cta" href="<?= url('/bookings/create') ?>">
                 <i data-lucide="calendar-plus" aria-hidden="true"></i> <span>Đặt bàn</span>
             </a>

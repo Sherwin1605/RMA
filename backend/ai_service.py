@@ -55,6 +55,22 @@ def fallback_model_name() -> str:
     return _env("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash")
 
 
+def deepseek_api_key() -> str:
+    return _env("DEEPSEEK_API_KEY")
+
+
+def deepseek_model_name() -> str:
+    return _env("DEEPSEEK_MODEL", "deepseek-chat")
+
+
+def deepseek_base_url() -> str:
+    return _env("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/")
+
+
+def chat_model_name() -> str:
+    return deepseek_model_name() if deepseek_api_key() else model_name()
+
+
 # --------------------------------------------------------------------------
 # Gemini client
 # --------------------------------------------------------------------------
@@ -89,6 +105,31 @@ def _post_json(url: str, payload: dict[str, Any], key: str, timeout: float = 30)
         raise GeminiError("timeout") from exc
 
 
+def _post_deepseek_json(payload: dict[str, Any], key: str, timeout: float = 30) -> dict[str, Any]:
+    url = f"{deepseek_base_url()}/chat/completions"
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = ""
+        try:
+            body = exc.read().decode("utf-8", "replace")
+            body = json.loads(body).get("error", {}).get("message", body)
+        except Exception:
+            pass
+        raise GeminiError(f"DeepSeek HTTP {exc.code}: {str(body)[:300]}", exc.code) from exc
+    except urllib.error.URLError as exc:
+        raise GeminiError(f"DeepSeek network error: {exc.reason}") from exc
+    except TimeoutError as exc:
+        raise GeminiError("DeepSeek timeout") from exc
+
+
 def _extract_text(data: dict[str, Any]) -> str:
     candidates = data.get("candidates") or []
     if not candidates:
@@ -103,6 +144,26 @@ def _extract_text(data: dict[str, Any]) -> str:
 
 
 def _generate(system: str, contents: list[dict[str, Any]], key: str, model: str, timeout: float = 30) -> str:
+    if model.startswith("deepseek") or (deepseek_api_key() and key == deepseek_api_key()):
+        messages: list[dict[str, Any]] = [{"role": "system", "content": system}]
+        for turn in contents:
+            role = "assistant" if turn.get("role") == "model" else "user"
+            text = "".join(str(p.get("text", "")) for p in (turn.get("parts") or []) if isinstance(p, dict))
+            if text.strip():
+                messages.append({"role": role, "content": text})
+        data = _post_deepseek_json(
+            {"model": model, "messages": messages, "temperature": 0.4, "max_tokens": 2048},
+            key,
+            timeout=timeout,
+        )
+        choices = data.get("choices") or []
+        if not choices:
+            raise GeminiError("DeepSeek returned no choices")
+        text = str((choices[0].get("message") or {}).get("content") or "").strip()
+        if not text:
+            raise GeminiError("DeepSeek empty answer")
+        return text
+
     url = f"{_API_BASE}/models/{model}:generateContent"
     payload: dict[str, Any] = {
         "systemInstruction": {"parts": [{"text": system}]},
@@ -134,16 +195,26 @@ def _time_budget() -> float:
 
 
 def probe() -> dict[str, Any]:
-    """Send a one-word prompt to each configured model and report what Gemini says.
+    """Send a one-word prompt to each configured chat model (DeepSeek & Gemini) and report results.
 
-    Used by the diagnostics page; never returns the key itself.
+    Used by the diagnostics page; never returns any API key.
     """
-    key = api_key()
-    out: dict[str, Any] = {"gemini_configured": bool(key), "models": []}
-    if not key:
-        return out
+    ds_key = deepseek_api_key()
+    g_key = api_key()
+    out: dict[str, Any] = {
+        "deepseek_configured": bool(ds_key),
+        "gemini_configured": bool(g_key),
+        "chat_model": chat_model_name(),
+        "models": [],
+    }
     contents = [{"role": "user", "parts": [{"text": "Trả lời đúng một từ: OK"}]}]
-    for model in dict.fromkeys([model_name(), fallback_model_name()]):
+    targets: list[tuple[str, str]] = []
+    if ds_key:
+        targets.append((deepseek_model_name(), ds_key))
+    if g_key:
+        for model in dict.fromkeys([model_name(), fallback_model_name()]):
+            targets.append((model, g_key))
+    for model, key in targets:
         started = time.perf_counter()
         entry: dict[str, Any] = {"model": model, "ok": False, "error": None}
         try:
@@ -530,10 +601,10 @@ _SYSTEM = (
     "Quy tắc:\n"
     "1. Trả lời ĐÚNG câu hỏi mới nhất của khách (xem cả các lượt trước để hiểu ngữ cảnh).\n"
     "2. Chỉ dùng món, giá, mô tả trong THỰC ĐƠN bên dưới; không bịa món, giá hay thành phần. Viết tên món đúng như thực đơn.\n"
-    "3. Khi khách cần gợi ý: đề xuất 2–3 phương án (món hoặc combo), mỗi phương án ghi tên, giá dạng '120,000 VND' "
+    "3. Khi khách cần gợi ý: đề xuất 2–3 phương án đánh nhãn 'Gợi ý 1:', 'Gợi ý 2:' (món hoặc combo), mỗi phương án ghi tên, giá dạng '120,000 VND' "
     "và lý do ngắn; tổng tiền không vượt ngân sách; đủ phần cho số khách; tôn trọng ăn chay/dị ứng/không cay.\n"
     "4. Nếu khách hỏi giá, thành phần hay một món cụ thể thì trả lời thẳng vào điều đó.\n"
-    "5. Nếu câu hỏi quá mơ hồ để gợi ý, hỏi lại số khách, ngân sách, khẩu vị.\n"
+    "5. Nếu khách chưa nêu rõ ngân sách, khẩu vị hoặc câu hỏi còn chung chung, LUÔN kết thúc bằng 1 câu hỏi lại ngắn gọn về ngân sách, số khách hoặc khẩu vị/dị ứng.\n"
     "6. Nếu câu hỏi ngoài phạm vi thực đơn (giờ mở cửa, địa chỉ, đặt bàn…), nói ngắn gọn là bạn chỉ tư vấn món ăn "
     "và mời khách dùng trang Đặt bàn hoặc liên hệ nhà hàng.\n"
     "Không dùng markdown phức tạp; dùng gạch đầu dòng '-' khi liệt kê."
@@ -581,14 +652,18 @@ def recommend(
         # Ràng buộc không thể đáp ứng: trả lời xác định, không cần LLM.
         return result(_fallback(message, c, all_items), "fallback-rule-based", True, "budget_infeasible")
 
-    key = api_key()
-    if not key:
-        logger.warning("GEMINI_API_KEY is not set in the backend environment; using rule-based fallback")
+    ds_key = deepseek_api_key()
+    g_key = api_key()
+    if not ds_key and not g_key:
+        logger.warning("Neither DEEPSEEK_API_KEY nor GEMINI_API_KEY is set; using rule-based fallback")
         return result(_fallback(message, c, all_items), "fallback-rule-based", True, "no_api_key")
 
-    # RAG: retrieve the dishes closest to the question (embeddings, keyword fallback).
+    # RAG: retrieve the dishes closest to the question using Gemini embeddings (keyword fallback if no Gemini key).
     deadline = time.perf_counter() + _time_budget()
-    ranked, meta["retrieval"], meta["retrieval_error"] = _retrieve(message, safe_all or all_items, key)
+    if g_key:
+        ranked, meta["retrieval"], meta["retrieval_error"] = _retrieve(message, safe_all or all_items, g_key)
+    else:
+        ranked, meta["retrieval"], meta["retrieval_error"] = _rank_items(message, safe_all or all_items)[:14], "keyword", "no_gemini_key"
     meta["retrieved"] = len(ranked)
     summary = _describe_constraints(c) or "chưa nêu"
     contents: list[dict[str, Any]] = []
@@ -607,22 +682,24 @@ def recommend(
         contents.pop(0)
 
     errors = []
-    models = list(dict.fromkeys([model_name(), fallback_model_name()]))
-    for index, model in enumerate(models):
+    providers: list[tuple[str, str]] = []
+    if ds_key:
+        providers.append((deepseek_model_name(), ds_key))
+    if g_key:
+        for gm in dict.fromkeys([model_name(), fallback_model_name()]):
+            providers.append((gm, g_key))
+
+    for index, (model, prov_key) in enumerate(providers):
         remaining = deadline - time.perf_counter()
         if remaining < 3:
             errors.append(f"{model}: skipped (time budget used up)")
             break
-        # Leave room for the second model when the first one hangs.
-        share = remaining * 0.6 if index < len(models) - 1 else remaining
+        share = remaining * 0.65 if index < len(providers) - 1 else remaining
         try:
-            answer = _generate(_SYSTEM, contents, key, model, timeout=share)
+            answer = _generate(_SYSTEM, contents, prov_key, model, timeout=share)
             return result(answer, model, False)
         except Exception as exc:  # noqa: BLE001 - never fail the request because of the LLM
-            logger.warning("Gemini request failed (model=%s): %s", model, exc)
+            logger.warning("Chat LLM request failed (model=%s): %s", model, exc)
             errors.append(f"{model}: {exc}")
-            status = getattr(exc, "status", None)
-            if status in (400, 401, 403) and "API key" in str(exc):
-                break  # wrong key: another model will not help
     return result(_fallback(message, c, all_items), "fallback-rule-based", True,
-                  "gemini_error: " + " | ".join(errors)[:500])
+                  "llm_error: " + " | ".join(errors)[:500])

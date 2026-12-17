@@ -64,6 +64,7 @@ $pageTitle = isset($title) && $title !== '' ? $title . ' · R&A' : 'R&A — Nhà
 </main>
 
 <?php require __DIR__ . '/partials/footer.php'; ?>
+<?php require dirname(__DIR__) . '/partials/ai-widget.php'; ?>
 
 <!-- Bootstrap và Lucide tự host để giao diện/icon chạy cả khi không có mạng. -->
 <script src="<?= asset('vendor/bootstrap/bootstrap.bundle.min.js') ?>"></script>
@@ -80,5 +81,6 @@ $pageTitle = isset($title) && $title !== '' ? $title . ' · R&A' : 'R&A — Nhà
 <script src="<?= asset('vendor/chartjs/chart.umd.min.js') ?>"></script>
 <?php endif; ?>
 <script src="<?= asset('js/app.js') ?>"></script>
+<script src="<?= asset('js/ai-harness.js') ?>"></script>
 </body>
 </html>

@@ -91,10 +91,12 @@ final class PaymentService
             );
 
             if ($payment['invoice_id'] !== null) {
-                Database::execute('UPDATE invoices SET status = %s, payment_method = %s WHERE id = %s', ['paid', $provider ?? 'cash', (int) $payment['invoice_id']]);
-                $orderId = $payment['order_id'] ?? null;
+                Database::execute('UPDATE invoices SET status = %s, payment_method = %s WHERE id = %s', ['paid', $provider ?: 'cash', (int) $payment['invoice_id']]);
+                $inv = Database::fetchOne('SELECT order_id FROM invoices WHERE id = %s', [(int) $payment['invoice_id']]);
+                $orderId = isset($inv['order_id']) && $inv['order_id'] !== null ? (int) $inv['order_id'] : null;
                 if ($orderId !== null) {
-                    Database::execute('UPDATE orders SET status = %s WHERE id = %s', ['completed', (int) $orderId]);
+                    Database::execute('UPDATE orders SET status = %s WHERE id = %s', ['completed', $orderId]);
+                    self::decrementStockForOrder($orderId);
                 }
             }
 
@@ -115,6 +117,14 @@ final class PaymentService
 
     public static function decrementStockForOrder(int $orderId): int
     {
+        $already = Database::fetchOne(
+            'SELECT 1 FROM stock_movements WHERE reference_type = %s AND reference_id = %s LIMIT 1',
+            ['order', $orderId],
+        );
+        if ($already !== null) {
+            return 0;
+        }
+
         $items = Database::fetchAll(
             'SELECT oi.menu_item_id, oi.quantity, mii.ingredient_id, mii.quantity AS qty_per_portion, i.unit
              FROM order_items oi
@@ -150,7 +160,7 @@ final class PaymentService
         foreach ($moves as $move) {
             Database::execute(
                 'INSERT INTO stock_movements (ingredient_id, type, quantity, unit_cost, reference_type, reference_id, note, user_id)
-                 VALUES (%s, %s, %s, NULL, %s, %s, %s, %s)',
+                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)',
                 $move,
             );
             Database::execute(

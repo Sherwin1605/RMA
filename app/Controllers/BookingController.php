@@ -360,18 +360,25 @@ final class BookingController extends Controller
 
     private function autoSelectTables(int $partySize, string $date, string $start, string $end): array
     {
-        $tables = Database::fetchAll('SELECT * FROM tables WHERE is_active = 1 AND capacity >= %s ORDER BY capacity ASC, table_no', [$partySize]);
+        $singleTables = Database::fetchAll('SELECT * FROM tables WHERE is_active = 1 AND capacity >= %s ORDER BY capacity ASC, table_no', [$partySize]);
+        foreach ($singleTables as $table) {
+            if ($this->tableIsFree((int) $table['id'], $date, $start, $end)) {
+                return [(int) $table['id']];
+            }
+        }
+        // Fallback: combine multiple free tables for larger groups
+        $allTables = Database::fetchAll('SELECT * FROM tables WHERE is_active = 1 ORDER BY zone_id, capacity DESC, table_no');
         $selected = [];
         $load = 0;
-        foreach ($tables as $table) {
+        foreach ($allTables as $table) {
             if ($this->tableIsFree((int) $table['id'], $date, $start, $end)) {
                 $selected[] = (int) $table['id'];
                 $load += (int) $table['capacity'];
                 if ($load >= $partySize) {
-                    break;
+                    return $selected;
                 }
             }
         }
-        return $selected;
+        return [];
     }
 }
