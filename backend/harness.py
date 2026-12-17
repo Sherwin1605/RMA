@@ -43,7 +43,7 @@ FUNCTION_DECLARATIONS: list[dict[str, Any]] = [
     {
         "name": "search_knowledge_base",
         "description": (
-            "Tra cứu Kho Tri thức Contextual Hybrid RAG (BM25 + Gemini Embedding 2 + RRF) của nhà hàng R&A: "
+            "Tra cứu Kho Tri thức Contextual Hybrid RAG (BM25 + Voyage voyage-4-lite + RRF) của nhà hàng R&A: "
             "chính sách đặt bàn/đặt cọc/hủy bàn, giờ mở cửa, hướng dẫn thanh toán VietQR & SePay, "
             "FAQ dị ứng thực phẩm, quy định duyệt quản trị viên (HITL), và mô tả món/combo."
         ),

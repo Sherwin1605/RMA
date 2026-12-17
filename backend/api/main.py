@@ -96,7 +96,7 @@ def health() -> dict[str, Any]:
             "gemini_model": ai_service.model_name(),
             "fallback_model": ai_service.fallback_model_name(),
             "gemini_configured": bool(ai_service.api_key()),
-            "rag_embedding_model": os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-2"),
+            "rag_embedding_model": rag.embedding_model(),
             "db_configured": db.db_configured(),
             "pgvector_enabled": db.has_pgvector() if db.db_configured() else False,
             "rag": rag.status(),
