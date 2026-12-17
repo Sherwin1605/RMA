@@ -70,6 +70,8 @@ $router->post('/login', [AuthController::class, 'authenticate']);
 $router->get('/register', [AuthController::class, 'register']);
 $router->post('/register', [AuthController::class, 'store']);
 $router->post('/logout', [AuthController::class, 'logout']);
+$router->get('/auth/google', [AuthController::class, 'google']);
+$router->get('/auth/google/callback', [AuthController::class, 'googleCallback']);
 
 $router->get('/profile', [AccountController::class, 'profile']);
 $router->post('/profile', [AccountController::class, 'updateProfile']);

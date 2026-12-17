@@ -547,6 +547,8 @@ GEMINI_FALLBACK_MODEL=gemini-3.5-flash
 
 # SePay webhook ngân hàng (tuỳ chọn, để tự xác nhận tiền cọc)
 SEPAY_WEBHOOK_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
 ```
 
 **4️⃣ Chạy web app**
