@@ -111,6 +111,24 @@ final class SepayService
             return ['success' => true, 'ignored' => $notificationType, 'event_id' => $eventId];
         }
 
+        // Luồng Agentic AI Harness: mã nội dung AIDEP... khớp yêu cầu đặt bàn từ Trợ lý AI.
+        if (str_starts_with(strtoupper(trim($reference)), 'AIDEP')) {
+            $harnessRes = AiService::dispatchSepayEvent($reference, $eventId, $amount, $payload);
+            Database::execute('UPDATE sepay_webhook_logs SET processed_at = NOW() WHERE event_id = %s', [$eventId]);
+            AuditService::log('payment.sepay_ai_harness', 'ai_action_requests', isset($harnessRes['action_id']) ? (int) $harnessRes['action_id'] : null, null, [
+                'event_id' => $eventId,
+                'reference' => $reference,
+                'amount' => $amount,
+                'harness' => $harnessRes,
+            ]);
+            return [
+                'success' => true,
+                'matched' => (bool) ($harnessRes['matched'] ?? false),
+                'event_id' => $eventId,
+                'ai_harness' => $harnessRes,
+            ];
+        }
+
         $payment = self::findPaymentForReference($reference);
         if ($payment === null) {
             Logger::warning('Sepay IPN for unknown payment', ['reference' => $reference, 'event_id' => $eventId]);
@@ -144,6 +162,7 @@ final class SepayService
                     $order = Database::fetchOne('SELECT status FROM orders WHERE id = %s', [$orderId]);
                     if ($order !== null && $order['status'] !== 'cancelled') {
                         Database::execute('UPDATE orders SET status = %s WHERE id = %s', ['completed', $orderId]);
+                        PaymentService::decrementStockForOrder($orderId);
                     }
                 }
             }
@@ -288,10 +307,15 @@ final class SepayService
      */
     public static function referenceFromContent(string $content): string
     {
-        if (preg_match('/\b((?:DEP|INV)[0-9A-Z]{4,})/i', strtoupper($content), $m)) {
+        $upper = strtoupper($content);
+        // Ưu tiên khớp chính xác định dạng 17 ký tự AIDEP + yymmdd + 6 hex (tránh dính chuỗi mã GD phía sau nếu ngân hàng bỏ dấu cách).
+        if (preg_match('/(AIDEP[0-9]{6}[0-9A-F]{6})/', $upper, $m)) {
             return $m[1];
         }
-        if (preg_match('/((?:DEP|INV)[0-9A-Z]{4,})/i', strtoupper($content), $m)) {
+        if (preg_match('/\b((?:AIDEP|DEP|INV)[0-9A-Z]{4,})/', $upper, $m)) {
+            return $m[1];
+        }
+        if (preg_match('/((?:AIDEP|DEP|INV)[0-9A-Z]{4,})/', $upper, $m)) {
             return $m[1];
         }
         return '';

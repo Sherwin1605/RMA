@@ -34,6 +34,7 @@ use App\Controllers\BookingController;
 use App\Controllers\ComboController;
 use App\Controllers\HomeController;
 use App\Controllers\MenuController;
+use App\Controllers\Admin\AiApprovalController;
 use App\Controllers\Admin\BookingController as AdminBookingController;
 use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\InventoryController;
@@ -119,5 +120,10 @@ $router->get('/admin/reports/export', [ReportController::class, 'export']);
 
 $router->get('/admin/settings', [SettingController::class, 'index']);
 $router->post('/admin/settings', [SettingController::class, 'update']);
+
+$router->get('/admin/ai-approvals', [AiApprovalController::class, 'index']);
+$router->post('/admin/ai-approvals/sync-kb', [AiApprovalController::class, 'syncKb']);
+$router->post('/admin/ai-approvals/{id}/approve', [AiApprovalController::class, 'approve']);
+$router->post('/admin/ai-approvals/{id}/reject', [AiApprovalController::class, 'reject']);
 
 $router->dispatch((new Request())->method(), (new Request())->path());

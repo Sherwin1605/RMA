@@ -113,3 +113,81 @@
 .combo-item-row .field { gap: 0; }
 .combo-form__wide { grid-column: span 2; }
 @media (max-width: 720px) { .combo-form__wide { grid-column: auto; } .combo-item-row { grid-template-columns: minmax(0, 1fr) 76px auto; } }
+
+
+/* Admin HITL Approval Center & Contextual KB Dashboard */
+.admin-nav__badge {
+    margin-left: auto;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--saffron);
+    color: #1f1711;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+.hitl-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+.hitl-kpi {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.hitl-kpi span { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+.hitl-kpi strong { font-size: 1.5rem; font-family: var(--font-display); color: var(--forest); }
+.hitl-kpi small { font-size: 0.76rem; color: var(--muted); }
+.hitl-kpi--warn { border-left: 4px solid var(--saffron); }
+.hitl-kpi--info { border-left: 4px solid var(--info); }
+.hitl-kpi--ok { border-left: 4px solid var(--ok); }
+.hitl-list { display: flex; flex-direction: column; gap: 14px; }
+.hitl-card {
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 16px;
+    background: var(--white);
+}
+.hitl-card--urgent {
+    border-color: var(--saffron);
+    background: #fffcf4;
+    box-shadow: 0 4px 16px rgba(214, 162, 79, 0.14);
+}
+.hitl-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.hitl-code { font-family: monospace; font-weight: 700; font-size: 0.85rem; color: var(--forest); margin-right: 8px; }
+.hitl-tier { font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; background: var(--paper-deep); color: var(--ink-soft); }
+.hitl-badge { padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+.hitl-badge--warn { background: var(--warn-soft); color: var(--warn); }
+.hitl-badge--info { background: var(--info-soft); color: var(--info); }
+.hitl-badge--ok { background: var(--ok-soft); color: var(--ok); }
+.hitl-badge--bad { background: var(--bad-soft); color: var(--bad); }
+.hitl-badge--muted { background: var(--paper-deep); color: var(--muted); }
+.hitl-card__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    font-size: 0.88rem;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+}
+.hitl-reasons {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 8px 10px; border-radius: var(--r-sm);
+    background: var(--warn-soft); margin-top: 6px; font-size: 0.8rem;
+}
+.hitl-reasons__title { font-weight: 700; color: var(--warn); display: inline-flex; align-items: center; gap: 5px; }
+.hitl-reasons__title svg { width: 15px; height: 15px; }
+.hitl-reason-pill {
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--white); border: 1px solid rgba(138, 90, 18, 0.35);
+    color: #5b3a08; font-weight: 600; font-size: 0.75rem;
+}
+.hitl-actions {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line);
+}

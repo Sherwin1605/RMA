@@ -8,6 +8,7 @@ use App\Core\Auth;
 use App\Core\ApiMenuCache;
 use App\Core\CSRF;
 use App\Core\Database;
+use App\Core\Env;
 use App\Core\Flash;
 use App\Core\Request;
 use App\Core\Response;
@@ -234,10 +235,13 @@ final class ApiController
     {
         $user = self::requireUser();
         $customer = Database::fetchOne('SELECT id FROM customers WHERE user_id = %s', [(int) $user['id']]);
+        if ($customer === null && !Auth::can('booking.view')) {
+            Response::json(['success' => false, 'error' => 'Booking not found.'], 404);
+        }
         $row = Database::fetchOne(
             'SELECT r.*, z.name AS zone_name FROM reservations r LEFT JOIN zones z ON z.id = r.zone_id
-             WHERE r.id = %s' . ($customer !== null ? ' AND r.customer_id = %s' : '') ,
-            array_filter([(int) $id, $customer !== null ? (int) $customer['id'] : null], static fn ($v) => $v !== null),
+             WHERE r.id = %s' . ($customer !== null ? ' AND r.customer_id = %s' : ''),
+            array_values(array_filter([(int) $id, $customer !== null ? (int) $customer['id'] : null], static fn ($v) => $v !== null)),
         );
         if ($row === null) {
             Response::json(['success' => false, 'error' => 'Booking not found.'], 404);
@@ -312,7 +316,9 @@ final class ApiController
             }
         }
 
-        $deposit = ($data['reservation_type'] ?? 'table') === 'party' || $partySize >= 6 ? (float) random_int(200000, 500000) : 0.0;
+        $deposit = ($data['reservation_type'] ?? 'table') === 'party' || $partySize >= 6
+            ? (float) min(500000, max(200000, $partySize * 40000))
+            : 0.0;
         $code = 'RB' . date('ymd') . strtoupper(bin2hex(random_bytes(3)));
         while (Database::fetchOne('SELECT id FROM reservations WHERE code = %s', [$code]) !== null) {
             $code = 'RB' . date('ymd') . strtoupper(bin2hex(random_bytes(3)));
@@ -386,6 +392,58 @@ final class ApiController
         $result = AiService::recommend($data + ['user_id' => (int) $user['id']]);
         $status = $result['success'] ? 200 : 422;
         Response::json($result, $status);
+    }
+
+    public static function aiChat(): void
+    {
+        $user = Auth::user();
+        if ($user !== null) {
+            self::verifyCsrf();
+        }
+        $data = self::request()->jsonBody();
+        $result = AiService::chat($data, $user);
+        $status = $result['success'] ? 200 : 422;
+        Response::json($result, $status);
+    }
+
+    public static function aiActionStatus(int $actionId): void
+    {
+        $user = self::requireUser();
+        $allowAdmin = Auth::can('booking.manage') || Auth::can('booking.view');
+        $res = AiService::actionStatus($actionId, (int) $user['id'], $allowAdmin);
+        if (!$res['success']) {
+            Response::json(['success' => false, 'error' => $res['error'] ?? 'Not found.'], (int) ($res['status'] ?: 404));
+        }
+        Response::json($res, 200);
+    }
+
+    public static function aiActionConfirm(int $actionId): void
+    {
+        self::verifyCsrf();
+        $user = self::requireUser();
+        $res = AiService::confirmAction($actionId, (int) $user['id']);
+        if (!$res['success']) {
+            Response::json(['success' => false, 'error' => $res['error'] ?? 'Cannot confirm.'], (int) ($res['status'] ?: 409));
+        }
+        Response::json($res, 200);
+    }
+
+    public static function adminAiKbStatus(): void
+    {
+        self::requirePermission('menu.manage');
+        Response::json(['success' => true, 'data' => AiService::kbStatus()]);
+    }
+
+    public static function adminAiKbSync(): void
+    {
+        self::verifyCsrf();
+        self::requirePermission('menu.manage');
+        $data = self::request()->jsonBody();
+        $res = AiService::syncKb(
+            (bool) ($data['use_llm_context'] ?? true),
+            (bool) ($data['force_reembed'] ?? false),
+        );
+        Response::json($res, $res['success'] ? 200 : 500);
     }
 
     public static function aiStatus(): void

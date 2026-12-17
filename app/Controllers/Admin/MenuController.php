@@ -74,16 +74,17 @@ final class MenuController extends Controller
         }
 
         $imagePath = null;
-        if (isset($data['image']) && is_array($data['image']) && (int) ($data['image']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+        $uploadFile = $_FILES['image'] ?? null;
+        if (is_array($uploadFile) && (int) ($uploadFile['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
             try {
-                $imagePath = Uploader::store($data['image'], 'menu');
+                $imagePath = Uploader::store($uploadFile, 'menu');
             } catch (\Throwable $e) {
                 Flash::set('error', $e->getMessage());
                 Response::redirect('/admin/menu/create');
             }
         }
 
-        $id = Database::execute(
+        Database::execute(
             'INSERT INTO menu_items (category_id, name, description, price, image_path, prep_time, is_active)
              VALUES (%s, %s, %s, %s, %s, %s, 1)',
             [
@@ -95,6 +96,7 @@ final class MenuController extends Controller
                 !empty($data['prep_time']) ? (int) $data['prep_time'] : null,
             ],
         );
+        $id = (int) Database::lastId();
         $this->audit('menu.create', 'menu_items', $id, null, ['name' => $data['name']]);
         Flash::set('success', 'Đã thêm món vào thực đơn.');
         Response::redirect('/admin/menu');
@@ -134,9 +136,10 @@ final class MenuController extends Controller
         }
 
         $imagePath = $item['image_path'];
-        if (isset($data['image']) && is_array($data['image']) && (int) ($data['image']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+        $uploadFile = $_FILES['image'] ?? null;
+        if (is_array($uploadFile) && (int) ($uploadFile['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
             try {
-                $imagePath = Uploader::store($data['image'], 'menu');
+                $imagePath = Uploader::store($uploadFile, 'menu');
             } catch (\Throwable $e) {
                 Flash::set('error', $e->getMessage());
                 Response::redirect('/admin/menu/' . $id . '/edit');
