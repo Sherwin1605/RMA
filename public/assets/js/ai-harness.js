@@ -619,10 +619,15 @@
             document.body.classList.add('ai-drawer-open');
             if (gap > 0) document.body.style.paddingRight = gap + 'px';
         } else {
+            if (!root.classList.contains('ai-drawer-open')) return;
             root.classList.remove('ai-drawer-open');
             document.body.classList.remove('ai-drawer-open');
             document.body.style.paddingRight = '';
         }
+        // Báo cho script trang (vd. cuộn theo phần ở trang chủ) tạm dừng/bật lại.
+        try {
+            document.dispatchEvent(new CustomEvent('ra:ai-drawer', { detail: { open: !!lock } }));
+        } catch (err) { /* trình duyệt quá cũ: bỏ qua */ }
     }
 
     function closeDrawer() {

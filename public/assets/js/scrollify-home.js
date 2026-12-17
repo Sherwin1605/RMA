@@ -13,10 +13,17 @@
             updateHash: false,
             scrollSpeed: calm ? 500 : 800,
             setHeights: false,
+            // Lăn chuột trong khung Trợ lý R&A: để trình duyệt tự cuộn tin nhắn, không chuyển phần trang.
+            standardScrollElements: '.ai-drawer, .ai-drawer-backdrop',
             offset: -(document.querySelector('.ra-header') ? document.querySelector('.ra-header').offsetHeight : 0)
         });
         // Vị trí các phần đổi sau khi ảnh/phông tải xong: đo lại để bấm 01–05 tới đúng chỗ.
         var refresh = function () { jQuery.scrollify.update(); };
+        // Khung chat mở thì tắt cuộn theo phần (kể cả phím mũi tên/PageDown), đóng thì bật lại.
+        document.addEventListener('ra:ai-drawer', function (e) {
+            if (e.detail && e.detail.open) jQuery.scrollify.disable();
+            else jQuery.scrollify.enable();
+        });
         window.addEventListener('load', refresh);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
     }
