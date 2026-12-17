@@ -159,7 +159,7 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 ### 🧠 AI Tư Vấn Thực Đơn (Gemini)
 - **Hỏi bằng tiếng Việt tự nhiên** — Một ô nhập, không cần form
 - **Tự hiểu ngữ cảnh** — Đọc số khách, ngân sách, kiêng cữ từ câu hỏi và các lượt trước
-- **RAG** — Truy xuất món từ knowledge base bằng Gemini embeddings
+- **RAG** — Truy xuất món từ knowledge base bằng Voyage embeddings (`voyage-4-lite`)
 - **Model dự phòng** — `GEMINI_MODEL` → `GEMINI_FALLBACK_MODEL` → rule-based
 - **Lịch sử hội thoại** — Lưu trong `ai_conversations` / `ai_messages`
 
@@ -233,7 +233,7 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 │  search_knowledge_base        query_menu_and_combos              propose_booking_and_payment
 │  • Contextual Retrieval       check_table_availability           request_cancel_booking
 │    (2-line validated header)  calculate_deposit_quote                    │   │
-│  • Gemini Embedding 2 (768d)  read_my_bookings_and_logs                  │   │
+│  • voyage-4-lite (1024d)      read_my_bookings_and_logs                  │   │
 │  • BM25 + pgvector Cosine                                                ▼   │
 │    + Weighted RRF + Siblings                             ┌────────────────────────┐
 │                                                          │ Guardrail Engine (HITL)│
@@ -257,7 +257,7 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 ### Kho Tri thức Contextual Retrieval (`kb_documents` + `kb_chunks` + `menu_embeddings`)
 - **Dữ liệu động từ PostgreSQL:** 100 món (`menu_items` + định lượng nguyên liệu `menu_item_ingredients` + tình trạng tồn kho thực tế), 12 combo (`combos` + `combo_items`), danh sách khu vực & bàn (`zones`/`tables`).
 - **Tài liệu nghiệp vụ có cấu trúc:** Chính sách đặt bàn/đặt cọc/hủy bàn hoàn cọc, giờ mở cửa & tiện ích, hướng dẫn thanh toán VietQR & SePay, FAQ dị ứng thực phẩm/ăn chay/trẻ nhỏ, quy định giới hạn quyền AI & HITL.
-- **Contextual Retrieval + Delta Sync (`python backend/sync_kb.py` hoặc nút đồng bộ tại `/admin/ai-approvals`):** Gắn header ngữ cảnh 2 dòng (có bộ kiểm duyệt chống bịa số + đồng nghĩa tiếng Việt/tiếng Anh), nhúng vector 768 chiều bằng `gemini-embedding-2` (dự phòng `gemini-embedding-001`), lưu bền vững trên PostgreSQL (`pgvector` HNSW cosine hoặc fallback `JSONB`), kết hợp **Vietnamese Okapi BM25 + Vector Cosine + Weighted RRF + Sibling Expansion**.
+- **Contextual Retrieval + Delta Sync (`python backend/sync_kb.py` hoặc nút đồng bộ tại `/admin/ai-approvals`):** Gắn header ngữ cảnh 2 dòng (có bộ kiểm duyệt chống bịa số + đồng nghĩa tiếng Việt/tiếng Anh), nhúng vector 1024 chiều bằng Voyage AI `voyage-4-lite` (`input_type` query/document), lưu bền vững trên PostgreSQL (`pgvector` HNSW cosine hoặc fallback `JSONB`), kết hợp **Vietnamese Okapi BM25 + Vector Cosine + Weighted RRF + Sibling Expansion**.
 
 ### Cấu hình model
 
@@ -265,9 +265,11 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 |:-----|:--------:|:--------|
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Model chính cho Agentic Function Calling & Contextualizer |
 | `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash` | Dùng khi model chính lỗi |
-| `GEMINI_EMBEDDING_MODEL` | `gemini-embedding-2` | Embeddings 768 chiều cho Contextual Hybrid RAG |
-| `GEMINI_EMBEDDING_FALLBACK_MODEL` | `gemini-embedding-001` | Embeddings dự phòng khi model chính không khả dụng / 429 |
-| `GEMINI_EMBEDDING_DIM` | `768` | Số chiều vector chuẩn hóa L2 |
+| `VOYAGE_API_KEY` | — | Khoá API Voyage AI cho embedding (bắt buộc để dùng vector; thiếu thì chỉ dùng BM25/từ khoá) |
+| `VOYAGE_MAX_BATCH_TOKENS` | `6000` | Số token ước tính tối đa mỗi request Voyage (tài khoản chưa thêm thẻ: 3 request + 10K token mỗi phút; mỗi lần đồng bộ nhúng tiếp phần còn thiếu) |
+| `EMBEDDING_MODEL` | `voyage-4-lite` | Embeddings cho Contextual Hybrid RAG |
+| `EMBEDDING_FALLBACK_MODEL` | _(trống)_ | Model dự phòng tuỳ chọn, ví dụ `gemini-embedding-001` (dùng `GEMINI_API_KEY`) |
+| `EMBEDDING_DIM` | `1024` | Số chiều vector chuẩn hóa L2 (voyage-4-lite: 256/512/1024/2048) |
 | `AI_TIMEOUT` | `45` (prod) | Thời gian PHP chờ backend AI (giây) |
 
 ### Phân tầng quyền & Human-in-the-Loop (HITL)
@@ -355,7 +357,7 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 | Technology | Purpose |
 |:---:|:---|
 | ![Gemini](https://img.shields.io/badge/-Google_Gemini_3.5_Flash-4285F4?style=flat-square&logo=google&logoColor=white) | Sinh gợi ý thực đơn bằng tiếng Việt |
-| ![Embeddings](https://img.shields.io/badge/-Gemini_Embeddings-4285F4?style=flat-square&logo=google&logoColor=white) | Vector hoá món ăn cho RAG |
+| ![Embeddings](https://img.shields.io/badge/-Voyage_AI_voyage--4--lite-1F2937?style=flat-square) | Vector hoá món ăn cho RAG |
 | ![FastAPI](https://img.shields.io/badge/-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) | Dịch vụ AI riêng, chỉ PHP gọi được (token nội bộ) |
 | ![RAG](https://img.shields.io/badge/-RAG_+_Rule--based-FF6B6B?style=flat-square) | Truy xuất món liên quan, fallback khi không có Gemini |
 

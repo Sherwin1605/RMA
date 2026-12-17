@@ -601,7 +601,7 @@
         if (backdrop) backdrop.hidden = false;
         if (fab) fab.setAttribute('aria-expanded', 'true');
         if (teaser) teaser.hidden = true;
-        document.body.classList.add('ai-drawer-open');
+        lockPageScroll(true);
         if (drawerApi && prefillAndSend) {
             drawerApi.sendPrompt(prefillAndSend);
         } else if (drawerApi && drawerApi.input) {
@@ -609,12 +609,33 @@
         }
     }
 
+    // Khóa cuộn trang chính khi khung chat mở; bù độ rộng thanh cuộn để trang không bị giật ngang.
+    function lockPageScroll(lock) {
+        var root = document.documentElement;
+        if (lock) {
+            if (root.classList.contains('ai-drawer-open')) return;
+            var gap = window.innerWidth - root.clientWidth;
+            root.classList.add('ai-drawer-open');
+            document.body.classList.add('ai-drawer-open');
+            if (gap > 0) document.body.style.paddingRight = gap + 'px';
+        } else {
+            if (!root.classList.contains('ai-drawer-open')) return;
+            root.classList.remove('ai-drawer-open');
+            document.body.classList.remove('ai-drawer-open');
+            document.body.style.paddingRight = '';
+        }
+        // Báo cho script trang (vd. cuộn theo phần ở trang chủ) tạm dừng/bật lại.
+        try {
+            document.dispatchEvent(new CustomEvent('ra:ai-drawer', { detail: { open: !!lock } }));
+        } catch (err) { /* trình duyệt quá cũ: bỏ qua */ }
+    }
+
     function closeDrawer() {
         if (!drawer) return;
         drawer.hidden = true;
         if (backdrop) backdrop.hidden = true;
         if (fab) fab.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('ai-drawer-open');
+        lockPageScroll(false);
     }
 
     if (fab) fab.addEventListener('click', function () { openDrawer(); });

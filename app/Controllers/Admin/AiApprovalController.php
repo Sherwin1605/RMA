@@ -127,17 +127,39 @@ final class AiApprovalController extends Controller
         }
         $d = $res['data'] ?? [];
         $this->audit('ai_kb.sync', 'kb_documents', null, null, $d);
-        Flash::set(
-            'success',
-            sprintf(
-                'Đồng bộ Contextual KB hoàn tất (%d tài liệu · %d chunks · nhúng mới %d · dùng lại cache %d · %s).',
-                (int) ($d['docs_total'] ?? 0),
-                (int) ($d['chunks_total'] ?? 0),
-                (int) ($d['chunks_embedded'] ?? 0),
-                (int) ($d['chunks_reused'] ?? 0),
-                (string) ($d['embedding_model'] ?? 'gemini-embedding-2'),
-            ),
+        $total = (int) ($d['chunks_total'] ?? 0);
+        $withVectors = (int) ($d['chunks_with_vectors'] ?? 0);
+        $embedPending = (int) ($d['embed_pending'] ?? max(0, $total - $withVectors));
+        $message = sprintf(
+            'Đồng bộ Contextual KB: %d tài liệu · %d chunks · đã có vector %d/%d (nhúng mới %d) · %s.',
+            (int) ($d['docs_total'] ?? 0),
+            $total,
+            $withVectors,
+            $total,
+            (int) ($d['chunks_embedded'] ?? 0),
+            (string) ($d['embedding_model'] ?? 'voyage-4-lite'),
         );
+        $pending = (int) ($d['llm_pending'] ?? 0);
+        if ($pending > 0) {
+            $message .= sprintf(' Còn %d chunk chưa có ngữ cảnh AI (đang dùng ngữ cảnh cấu trúc).', $pending);
+        }
+        $error = (string) ($d['embed_error'] ?? '');
+        if ($embedPending > 0) {
+            if (str_contains($error, '429')) {
+                $message .= sprintf(
+                    ' Còn %d chunk chưa có vector do giới hạn tốc độ của Voyage (tài khoản chưa thêm phương thức thanh toán: 3 request và 10K token mỗi phút). Đợi khoảng 1 phút rồi bấm đồng bộ lại; mỗi lần sẽ nhúng tiếp một phần.',
+                    $embedPending,
+                );
+            } else {
+                $message .= sprintf(' Còn %d chunk chưa có vector, bấm đồng bộ lại để làm tiếp.', $embedPending);
+                if ($error !== '') {
+                    $message .= ' Lỗi embedding: ' . mb_substr($error, 0, 200);
+                }
+            }
+        } elseif ($pending > 0) {
+            $message .= ' Bấm đồng bộ lại để làm tiếp.';
+        }
+        Flash::set($embedPending > 0 || $pending > 0 ? 'warning' : 'success', $message);
         Response::redirect('/admin/ai-approvals');
     }
 }

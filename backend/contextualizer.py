@@ -289,7 +289,8 @@ def resolve_contexts_for_documents(
     cached_by_key: dict[str, tuple[str, str]],
     use_llm: bool = True,
     contextualize_menu_with_llm: bool = False,
-    max_workers: int = 4,
+    max_workers: int = 3,
+    budget_seconds: float | None = None,
 ) -> dict[str, Any]:
     """Resolve contextual headers for all document chunks using SHA-256 delta cache.
 
@@ -301,7 +302,7 @@ def resolve_contexts_for_documents(
     key = ai_service.api_key() if use_llm else ""
     results_by_chunk_id: dict[str, dict[str, str]] = {}
     pending_llm: list[tuple[dict[str, Any], list[dict[str, Any]], int, str]] = []
-    stats = {"llm_ok": 0, "rule_ok": 0, "cached": 0, "fallback": 0}
+    stats = {"llm_ok": 0, "rule_ok": 0, "cached": 0, "fallback": 0, "pending": 0}
 
     for doc, chunks in docs_with_chunks:
         outline_hash = compute_doc_outline_hash(chunks)
@@ -338,21 +339,43 @@ def resolve_contexts_for_documents(
     if pending_llm:
         import time as _time
 
-        for pos, (doc, chunks, idx, c_key) in enumerate(pending_llm):
-            if pos > 0:
-                _time.sleep(0.45)  # stay comfortably inside Gemini free-tier RPM
-            ctx, status = contextualize_chunk_llm(doc, chunks, idx, key)
-            if status == "FALLBACK_ERROR":
+        # The admin "Đồng bộ KB" button must answer well inside the serverless limit
+        # (backend maxDuration 60s), so LLM contexts get a time budget.  Chunks not
+        # reached in time keep the deterministic context without a cache key, so the
+        # next sync picks them up again (delta sync makes each run cheaper).
+        deadline = _time.perf_counter() + max(0.0, budget_seconds) if budget_seconds is not None else None
+
+        def _run(item: tuple[dict[str, Any], list[dict[str, Any]], int, str]) -> tuple[str, str]:
+            doc, chunks, idx, _ = item
+            if deadline is not None:
+                remaining = deadline - _time.perf_counter()
+                if remaining <= 2:
+                    return deterministic_context_for_doc(doc, chunks[idx]), "PENDING_BUDGET"
+                timeout = min(18.0, remaining + 4)
+            else:
+                timeout = 18.0
+            ctx, status = contextualize_chunk_llm(doc, chunks, idx, key, timeout=timeout)
+            if status == "FALLBACK_ERROR" and (deadline is None or deadline - _time.perf_counter() > 8):
                 _time.sleep(4.0)
-                ctx, status = contextualize_chunk_llm(doc, chunks, idx, key)
+                ctx, status = contextualize_chunk_llm(doc, chunks, idx, key, timeout=timeout)
+            return ctx, status
+
+        workers = max(1, min(max_workers, len(pending_llm)))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            outcomes = list(pool.map(_run, pending_llm))
+
+        for (doc, chunks, idx, c_key), (ctx, status) in zip(pending_llm, outcomes):
             cid = str(chunks[idx]["chunk_id"])
+            keep_key = status not in ("FALLBACK_ERROR", "PENDING_BUDGET")
             results_by_chunk_id[cid] = {
                 "context_summary": ctx,
                 "context_status": status,
-                "context_cache_key": c_key if status != "FALLBACK_ERROR" else "",
+                "context_cache_key": c_key if keep_key else "",
             }
             if status in ("OK", "OK_RETRY"):
                 stats["llm_ok"] += 1
+            elif status == "PENDING_BUDGET":
+                stats["pending"] += 1
             else:
                 stats["fallback"] += 1
 

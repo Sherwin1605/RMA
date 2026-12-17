@@ -66,7 +66,7 @@ Vercel project (Services)
 
 1. Vercel → **Add New → Project** → import repo, đặt framework là **Services** (`vercel.json` đã khai báo sẵn hai service).
 2. Biến môi trường của `app`: `APP_URL`, `APP_ENV=production`, `APP_DEBUG=0`, `APP_HTTPS=1`, `APP_TIMEZONE`, `DATABASE_URL` (hoặc `DB_*`), `AI_INTERNAL_TOKEN`, `SEPAY_WEBHOOK_SECRET`.
-3. Biến môi trường của `backend`: `DATABASE_URL` (hoặc `DB_*` trỏ tới cùng PostgreSQL để đọc kho tri thức Contextual RAG `kb_documents`/`kb_chunks`, tồn kho, bàn trống và ghi `ai_action_requests`/`ai_tool_logs`), `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `GEMINI_FALLBACK_MODEL=gemini-3.5-flash` (tuỳ chọn), `GEMINI_EMBEDDING_MODEL=gemini-embedding-2`, `GEMINI_EMBEDDING_FALLBACK_MODEL=gemini-embedding-001`, `AI_INTERNAL_TOKEN`, `VIETQR_BANK`, `VIETQR_ACCOUNT`, `VIETQR_HOLDER`.
+3. Biến môi trường của `backend`: `DATABASE_URL` (hoặc `DB_*` trỏ tới cùng PostgreSQL để đọc kho tri thức Contextual RAG `kb_documents`/`kb_chunks`, tồn kho, bàn trống và ghi `ai_action_requests`/`ai_tool_logs`), `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `GEMINI_FALLBACK_MODEL=gemini-3.5-flash` (tuỳ chọn), `VOYAGE_API_KEY`, `EMBEDDING_MODEL=voyage-4-lite`, `AI_INTERNAL_TOKEN`, `VIETQR_BANK`, `VIETQR_ACCOUNT`, `VIETQR_HOLDER`.
 4. **Không** đặt tay `AI_BASE_URL`. `GEMINI_API_KEY` chỉ cần ở `backend`.
 5. Trỏ webhook ngân hàng SePay về `https://<web>/api/payments/sepay/ipn`.
 6. Deploy, rồi làm theo mục [Kiểm Tra Sau Deploy](#-kiểm-tra-sau-deploy).
@@ -95,9 +95,11 @@ psql -h <DB_HOST> -p <DB_PORT> -U <DB_USER> -d <DB_NAME> -f database/migrations/
 # Tuỳ chọn: nạp dữ liệu demo (100 món có ảnh, 12 combo, 150 nguyên liệu, tài khoản demo)
 DB_HOST=... DB_PORT=... DB_USER=... DB_PASS=... DB_NAME=... DB_SSLMODE=require python database/seed.py
 
-# Đồng bộ Kho Tri thức Contextual Retrieval & nhúng vector Gemini Embedding 2 vào PostgreSQL
+# Đồng bộ Kho Tri thức Contextual Retrieval & nhúng vector voyage-4-lite vào PostgreSQL
 python backend/sync_kb.py
 ```
+
+> 🔄 Web app tự áp dụng các file `database/migrations/*.sql` (idempotent) ở lần kết nối DB đầu tiên nếu DB còn thiếu cột `ai_messages.metadata` hoặc các bảng AI Harness. Mỗi câu lệnh chạy riêng, kết quả xem ở `GET /api/ai/status` (trường `schema`). Đặt `DB_AUTO_MIGRATE=false` để tắt, user DB cần quyền ALTER/CREATE. File migration không dùng khối `DO $$`, nên dán thẳng vào web SQL editor (tách câu theo dấu `;`) cũng chạy được.
 
 > 💡 Seed chỉ dùng cho demo, chạy lại sẽ xoá và nạp lại dữ liệu (`--no-reset` để ghi đè lên dữ liệu đang có).
 
@@ -113,7 +115,7 @@ Dùng khi cần deploy/rollback độc lập hoặc Services Beta chưa phù h�
 |:-----|:---------|
 | Root Directory | `backend` |
 | Framework | Để Vercel tự nhận FastAPI/Python |
-| Biến môi trường | `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`, `AI_INTERNAL_TOKEN` |
+| Biến môi trường | `GEMINI_API_KEY`, `GEMINI_MODEL`, `VOYAGE_API_KEY`, `EMBEDDING_MODEL`, `AI_INTERNAL_TOKEN` |
 | Kiểm tra | `https://<ai-url>/api/health` → `gemini_configured` true/false |
 
 ### 🌐 Project Web (PHP)
