@@ -43,6 +43,7 @@ final class Database
                                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                                 PDO::ATTR_EMULATE_PREPARES => false,
                             ]);
+                            SchemaUpgrade::ensure(self::$pdo);
                             return self::$pdo;
                         } catch (PDOException $e) {
                             $lastError = $e;
