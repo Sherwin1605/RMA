@@ -3,7 +3,8 @@
 tools
 vendor
 backend
-database
+database/*
+!database/migrations
 storage
 public/uploads
 .env
