@@ -11,6 +11,7 @@ use App\Core\Flash;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\Validator;
+use App\Services\PaymentService;
 
 final class OrderController extends Controller
 {
@@ -119,6 +120,7 @@ final class OrderController extends Controller
             Database::execute('UPDATE payments SET status = %s WHERE invoice_id IN (SELECT id FROM invoices WHERE order_id = %s)', ['cancelled', (int) $id]);
         } elseif ($status === 'completed') {
             Database::execute('UPDATE invoices SET status = %s WHERE order_id = %s', ['paid', (int) $id]);
+            PaymentService::decrementStockForOrder((int) $id);
         }
 
         $this->audit('order.status_update', 'orders', (int) $id, ['status' => $order['status']], ['status' => $status]);

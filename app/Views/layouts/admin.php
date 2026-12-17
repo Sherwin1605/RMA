@@ -15,6 +15,7 @@ $groups = [
     ],
     'Vận hành' => [
         'bookings' => ['/admin/bookings', 'calendar-check', 'Đặt bàn/tiệc', 'booking.view'],
+        'ai_approvals' => ['/admin/ai-approvals', 'shield-check', 'Duyệt đặt bàn AI', 'booking.manage'],
         'orders' => ['/admin/orders', 'receipt', 'Đơn hàng', 'order.view'],
         'inventory' => ['/admin/inventory', 'boxes', 'Tồn kho', 'inventory.manage'],
     ],
@@ -72,6 +73,9 @@ $loadCharts = in_array($adminActive, ['dashboard', 'reports'], true);
                     <?php foreach ($visible as $key => [$href, $icon, $label]): ?>
                         <a class="admin-nav__link<?= $key === $adminActive ? ' is-active' : '' ?>" href="<?= url($href) ?>"<?= $key === $adminActive ? ' aria-current="page"' : '' ?>>
                             <i data-lucide="<?= e($icon) ?>" aria-hidden="true"></i><span><?= e($label) ?></span>
+                            <?php if ($key === 'ai_approvals' && ($hitlCnt = pending_hitl_count()) > 0): ?>
+                                <span class="admin-nav__badge"><?= $hitlCnt ?></span>
+                            <?php endif; ?>
                         </a>
                     <?php endforeach; ?>
                 </div>

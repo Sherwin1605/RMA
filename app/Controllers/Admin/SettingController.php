@@ -38,10 +38,17 @@ final class SettingController extends Controller
             if ($title === '') {
                 continue;
             }
-            Database::execute(
-                'UPDATE homepage_contents SET title = %s, content = %s, image_path = NULL, is_active = %s WHERE key = %s',
-                [$title, $content, $active, $key],
-            );
+            if ($image !== '') {
+                Database::execute(
+                    'UPDATE homepage_contents SET title = %s, content = %s, image_path = %s, is_active = %s WHERE key = %s',
+                    [$title, $content, $image, $active, $key],
+                );
+            } else {
+                Database::execute(
+                    'UPDATE homepage_contents SET title = %s, content = %s, is_active = %s WHERE key = %s',
+                    [$title, $content, $active, $key],
+                );
+            }
         }
         Flash::set('success', 'Đã cập nhật nội dung trang chủ.');
         Response::redirect('/admin/settings');

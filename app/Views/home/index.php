@@ -31,9 +31,16 @@ $sections = [
             <?= (int) $stats['items'] ?> món và <?= (int) $stats['combos'] ?> combo từ phở, bún đến lẩu, nướng; đặt bàn hoặc đặt tiệc trực tuyến,
             và hỏi AI để chọn thực đơn vừa số khách, vừa ngân sách.
         </p>
+        <form class="hero-ai-bar" data-hero-ai-form>
+            <span class="hero-ai-bar__icon" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+            <label class="visually-hidden" for="heroAiInput">Hỏi Trợ lý AI hoặc đặt bàn ngay</label>
+            <input id="heroAiInput" type="text" placeholder="Hỏi AI: Đặt tiệc 8 người tối thứ 7, tư vấn món không cay hay xuất mã VietQR…" autocomplete="off">
+            <button class="btn-ra btn-ra--saffron" type="submit">Hỏi AI ngay <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+        </form>
         <div class="actions-ra">
             <a class="btn-ra btn-ra--on-image" href="<?= url('/menu') ?>">Xem thực đơn <i data-lucide="arrow-right" aria-hidden="true"></i></a>
             <a class="btn-ra btn-ra--outline-light" href="<?= url('/bookings/create') ?>">Đặt bàn/tiệc</a>
+            <a class="btn-ra btn-ra--outline-light" href="<?= url('/ai') ?>"><i data-lucide="sparkles" aria-hidden="true"></i> Mở Trợ lý AI</a>
         </div>
     </div>
     <a class="home-hero__cue" href="#story">
@@ -111,15 +118,15 @@ $sections = [
 <section class="home-section home-ai" id="ai" data-section>
     <div class="container-ra home-split__grid">
         <div class="home-split__copy">
-            <span class="kicker"><span class="kicker-index">05</span>Tư vấn thực đơn bằng AI</span>
-            <h2 class="section-title">Chưa biết ăn gì?<br>Hỏi AI.</h2>
+            <span class="kicker"><span class="kicker-index">05</span>Trợ lý đặt bàn &amp; tư vấn ẩm thực</span>
+            <h2 class="section-title">Chọn món, giữ bàn &amp; VietQR<br>ngay trong một khung chat.</h2>
             <p class="section-lead">
-                Cho AI biết số khách, ngân sách và khẩu vị. Gợi ý lấy từ thực đơn và giá đang bán của R&amp;A,
-                kèm món, combo và đồ uống để bạn quyết định nhanh rồi đặt bàn luôn.
+                Gợi ý thực đơn theo số khách, ngân sách và lưu ý dị ứng; kiểm tra bàn trống theo thời gian thực,
+                báo giá cọc minh bạch và hỗ trợ giữ bàn nhanh qua mã VietQR.
             </p>
             <div class="actions-ra">
-                <a class="btn-ra" href="<?= url('/ai') ?>"><i data-lucide="sparkles" aria-hidden="true"></i> Hỏi AI tư vấn</a>
-                <a class="btn-ra btn-ra--accent" href="<?= url('/bookings/create') ?>"><i data-lucide="calendar-plus" aria-hidden="true"></i> Đặt bàn ngay</a>
+                <button class="btn-ra" type="button" data-ai-open-drawer><i data-lucide="sparkles" aria-hidden="true"></i> Trò chuyện ngay</button>
+                <a class="btn-ra btn-ra--accent" href="<?= url('/ai') ?>"><i data-lucide="maximize-2" aria-hidden="true"></i> Mở toàn màn hình</a>
             </div>
         </div>
         <div class="home-chat" aria-hidden="true">

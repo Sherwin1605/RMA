@@ -175,7 +175,7 @@ final class AiService
      *
      * @return list<array{role:string,content:string}>
      */
-    private static function recentHistory(int $conversationId, int $limit = 8): array
+    private static function recentHistory(int $conversationId, int $limit = 28): array
     {
         $rows = Database::fetchAll(
             'SELECT role, content FROM ai_messages WHERE conversation_id = %s ORDER BY id DESC LIMIT %s',
@@ -185,7 +185,7 @@ final class AiService
         $rows = array_reverse($rows);
         return array_values(array_map(static fn (array $r): array => [
             'role' => ($r['role'] ?? '') === 'assistant' ? 'assistant' : 'user',
-            'content' => mb_substr((string) ($r['content'] ?? ''), 0, 1500),
+            'content' => mb_substr((string) ($r['content'] ?? ''), 0, 1800),
         ], $rows));
     }
 
@@ -286,10 +286,269 @@ final class AiService
         if ($owner === null || (int) $owner['user_id'] !== $userId) {
             return [];
         }
-        return Database::fetchAll(
-            'SELECT id, role, content, model, fallback_used, latency_ms, created_at
+        $rows = Database::fetchAll(
+            'SELECT id, role, content, model, fallback_used, latency_ms, metadata, created_at
              FROM ai_messages WHERE conversation_id = %s ORDER BY id ASC',
             [$conversationId],
         );
+        foreach ($rows as &$row) {
+            if (is_string($row['metadata'] ?? null) && $row['metadata'] !== '') {
+                $decoded = json_decode($row['metadata'], true);
+                $row['metadata'] = is_array($decoded) ? $decoded : null;
+            }
+        }
+        unset($row);
+        return $rows;
+    }
+
+    /**
+     * Helper to call private FastAPI Harness endpoints with internal token authentication.
+     */
+    private static function backendRequest(string $method, string $path, ?array $payload = null, int $timeout = 45): array
+    {
+        $ch = curl_init(self::baseUrl() . $path);
+        $headers = [
+            'Accept: application/json',
+            'X-Internal-Token: ' . (Env::get('AI_INTERNAL_TOKEN', '') ?? ''),
+        ];
+        $opts = [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => max(5, $timeout),
+            CURLOPT_CUSTOMREQUEST => strtoupper($method),
+        ];
+        if ($payload !== null) {
+            $headers[] = 'Content-Type: application/json';
+            $opts[CURLOPT_POSTFIELDS] = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        }
+        $opts[CURLOPT_HTTPHEADER] = $headers;
+        curl_setopt_array($ch, $opts);
+        $raw = curl_exec($ch);
+        $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        $error = curl_error($ch);
+        curl_close($ch);
+
+        $decoded = is_string($raw) ? json_decode($raw, true) : null;
+        return [
+            'ok' => $raw !== false && $status >= 200 && $status < 300 && is_array($decoded),
+            'status' => $status,
+            'error' => $error ?: (is_array($decoded) ? ($decoded['detail'] ?? $decoded['error'] ?? null) : null),
+            'body' => is_array($decoded) ? $decoded : null,
+            'raw' => is_string($raw) ? mb_substr($raw, 0, 300) : null,
+        ];
+    }
+
+    /**
+     * Agentic Harness chat entry point (supports both authenticated full-action users
+     * and guest visitors in read-only Contextual RAG mode).
+     */
+    public static function chat(array $input, ?array $user = null): array
+    {
+        $message = trim((string) ($input['message'] ?? ''));
+        if ($message === '') {
+            return ['success' => false, 'error' => 'Vui lòng nhập câu hỏi hoặc yêu cầu.'];
+        }
+
+        $userId = $user !== null ? (int) ($user['id'] ?? 0) : 0;
+        $conversationId = null;
+        $history = [];
+
+        if ($userId > 0) {
+            $reqConvId = isset($input['conversation_id']) && (int) $input['conversation_id'] > 0
+                ? (int) $input['conversation_id']
+                : null;
+            if ($reqConvId === null) {
+                $title = mb_substr($message, 0, 120);
+                Database::execute(
+                    'INSERT INTO ai_conversations (user_id, title) VALUES (%s, %s)',
+                    [$userId, $title],
+                );
+                $conversationId = (int) Database::lastId();
+            } else {
+                $owner = Database::fetchOne('SELECT user_id FROM ai_conversations WHERE id = %s', [$reqConvId]);
+                if ($owner === null || (int) $owner['user_id'] !== $userId) {
+                    return ['success' => false, 'error' => 'Không tìm thấy cuộc hội thoại.'];
+                }
+                $conversationId = $reqConvId;
+            }
+
+            Database::execute(
+                'INSERT INTO ai_messages (conversation_id, role, content) VALUES (%s, %s, %s)',
+                [$conversationId, 'user', $message],
+            );
+            $history = self::recentHistory($conversationId, 28);
+        } elseif (!empty($input['history']) && is_array($input['history'])) {
+            foreach (array_slice($input['history'], -16) as $turn) {
+                if (!is_array($turn) || empty($turn['content'])) {
+                    continue;
+                }
+                $history[] = [
+                    'role' => ($turn['role'] ?? '') === 'assistant' ? 'assistant' : 'user',
+                    'content' => mb_substr((string) $turn['content'], 0, 1200),
+                ];
+            }
+        }
+
+        $userPhone = '';
+        if ($userId > 0) {
+            $contactRow = Database::fetchOne(
+                'SELECT COALESCE(NULLIF(c.phone, \'\'), u.phone) AS phone FROM users u LEFT JOIN customers c ON c.user_id = u.id WHERE u.id = %s',
+                [$userId],
+            );
+            $userPhone = trim((string) ($contactRow['phone'] ?? ($user['phone'] ?? '')));
+        }
+
+        $payload = [
+            'message' => $message,
+            'conversation_id' => $conversationId,
+            'history' => $history,
+            'user_context' => $userId > 0 ? [
+                'id' => $userId,
+                'full_name' => (string) ($user['full_name'] ?? ''),
+                'email' => (string) ($user['email'] ?? ''),
+                'phone' => $userPhone,
+                'role' => (string) ($user['role'] ?? 'customer'),
+            ] : null,
+        ];
+
+        $timeout = max(Env::getInt('AI_TIMEOUT', 45) ?: 45, 35);
+        $resp = self::backendRequest('POST', '/api/ai/chat', $payload, $timeout);
+
+        if (!$resp['ok'] || !is_array($resp['body'])) {
+            Logger::warning('AI harness call failed', [
+                'status' => $resp['status'],
+                'error' => $resp['error'],
+                'raw' => $resp['raw'],
+            ]);
+            $fallbackMsg = 'Hiện không kết nối được dịch vụ Trợ lý AI. Bạn vui lòng thử lại sau hoặc dùng trang Đặt bàn trực tiếp.';
+            if ($conversationId !== null) {
+                Database::execute(
+                    'INSERT INTO ai_messages (conversation_id, role, content, model, fallback_used) VALUES (%s, %s, %s, %s, 1)',
+                    [$conversationId, 'assistant', $fallbackMsg, 'fallback'],
+                );
+            }
+            return [
+                'success' => true,
+                'fallback' => true,
+                'answer' => $fallbackMsg,
+                'model' => 'fallback',
+                'tool_traces' => [],
+                'cards' => [],
+                'conversation_id' => $conversationId,
+            ];
+        }
+
+        $decoded = $resp['body'];
+        $answer = (string) ($decoded['answer'] ?? 'Xin lỗi, chưa có phản hồi.');
+        $toolTraces = is_array($decoded['tool_traces'] ?? null) ? $decoded['tool_traces'] : [];
+        $cards = is_array($decoded['cards'] ?? null) ? $decoded['cards'] : [];
+        $meta = ['tool_traces' => $toolTraces, 'cards' => $cards];
+
+        if ($conversationId !== null) {
+            Database::execute(
+                'INSERT INTO ai_messages (conversation_id, role, content, prompt_tokens, response_tokens, latency_ms, model, fallback_used, metadata)
+                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)',
+                [
+                    $conversationId,
+                    'assistant',
+                    $answer,
+                    isset($decoded['prompt_tokens']) ? (int) $decoded['prompt_tokens'] : null,
+                    isset($decoded['response_tokens']) ? (int) $decoded['response_tokens'] : null,
+                    isset($decoded['latency_ms']) ? (int) $decoded['latency_ms'] : null,
+                    (string) ($decoded['model'] ?? 'unknown'),
+                    empty($decoded['fallback']) ? 0 : 1,
+                    json_encode($meta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                ],
+            );
+            Database::execute('UPDATE ai_conversations SET updated_at = NOW() WHERE id = %s', [$conversationId]);
+        }
+
+        return [
+            'success' => true,
+            'fallback' => !empty($decoded['fallback']),
+            'fallback_reason' => $decoded['fallback_reason'] ?? null,
+            'answer' => $answer,
+            'model' => (string) ($decoded['model'] ?? 'unknown'),
+            'tool_traces' => $toolTraces,
+            'cards' => $cards,
+            'conversation_id' => $conversationId,
+            'guest_mode' => $userId === 0,
+            'latency_ms' => isset($decoded['latency_ms']) ? (int) $decoded['latency_ms'] : null,
+            'tokens' => [
+                'prompt' => isset($decoded['prompt_tokens']) ? (int) $decoded['prompt_tokens'] : null,
+                'response' => isset($decoded['response_tokens']) ? (int) $decoded['response_tokens'] : null,
+            ],
+        ];
+    }
+
+    public static function actionStatus(int $actionId, ?int $userId, bool $allowAdmin = false): array
+    {
+        $query = http_build_query([
+            'user_id' => $userId ?? 0,
+            'allow_admin' => $allowAdmin ? 'true' : 'false',
+        ]);
+        $resp = self::backendRequest('GET', '/api/ai/actions/' . $actionId . '?' . $query, null, 15);
+        if (!$resp['ok']) {
+            return ['success' => false, 'error' => $resp['error'] ?? 'Not found', 'status' => $resp['status']];
+        }
+        return ['success' => true, 'data' => $resp['body']['data'] ?? null];
+    }
+
+    public static function confirmAction(int $actionId, int $userId): array
+    {
+        $resp = self::backendRequest('POST', '/api/ai/actions/' . $actionId . '/confirm', ['user_id' => $userId], 20);
+        if (!$resp['ok']) {
+            return ['success' => false, 'error' => (string) ($resp['error'] ?? 'Không thể xác nhận yêu cầu.'), 'status' => $resp['status']];
+        }
+        return ['success' => true, 'data' => $resp['body']['data'] ?? []];
+    }
+
+    public static function adminDecideAction(int $actionId, int $adminUserId, string $decision, string $reviewNote = ''): array
+    {
+        $resp = self::backendRequest('POST', '/api/ai/actions/' . $actionId . '/admin-decision', [
+            'admin_user_id' => $adminUserId,
+            'decision' => $decision,
+            'review_note' => $reviewNote,
+        ], 25);
+        if (!$resp['ok']) {
+            return ['success' => false, 'error' => (string) ($resp['error'] ?? 'Không thể xử lý quyết định HITL.'), 'status' => $resp['status']];
+        }
+        return ['success' => true, 'data' => $resp['body']['data'] ?? []];
+    }
+
+    public static function dispatchSepayEvent(string $paymentReference, string $eventId, float $amount, array $rawPayload = []): array
+    {
+        $resp = self::backendRequest('POST', '/api/ai/events/sepay-paid', [
+            'payment_reference' => $paymentReference,
+            'event_id' => $eventId,
+            'amount' => $amount,
+            'raw_payload' => $rawPayload,
+        ], 25);
+        if (!$resp['ok']) {
+            Logger::warning('Failed to dispatch SePay event to AI Harness', [
+                'reference' => $paymentReference,
+                'status' => $resp['status'],
+                'error' => $resp['error'],
+            ]);
+            return ['ok' => false, 'matched' => false, 'error' => $resp['error'] ?? 'Harness unreachable'];
+        }
+        return is_array($resp['body']['data'] ?? null) ? $resp['body']['data'] : ['ok' => true, 'matched' => true];
+    }
+
+    public static function kbStatus(): array
+    {
+        $resp = self::backendRequest('GET', '/api/ai/kb/status', null, 15);
+        return $resp['ok'] ? ($resp['body']['data'] ?? []) : ['error' => $resp['error'] ?? 'Unavailable'];
+    }
+
+    public static function syncKb(bool $useLlmContext = true, bool $forceReembed = false): array
+    {
+        $resp = self::backendRequest('POST', '/api/ai/kb/sync', [
+            'use_llm_context' => $useLlmContext,
+            'force_reembed' => $forceReembed,
+        ], 120);
+        if (!$resp['ok']) {
+            return ['success' => false, 'error' => (string) ($resp['error'] ?? 'Đồng bộ KB thất bại.')];
+        }
+        return ['success' => true, 'data' => $resp['body']['data'] ?? []];
     }
 }

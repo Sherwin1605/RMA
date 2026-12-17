@@ -66,7 +66,7 @@ Vercel project (Services)
 
 1. Vercel → **Add New → Project** → import repo, đặt framework là **Services** (`vercel.json` đã khai báo sẵn hai service).
 2. Biến môi trường của `app`: `APP_URL`, `APP_ENV=production`, `APP_DEBUG=0`, `APP_HTTPS=1`, `APP_TIMEZONE`, `DATABASE_URL` (hoặc `DB_*`), `AI_INTERNAL_TOKEN`, `SEPAY_WEBHOOK_SECRET`.
-3. Biến môi trường của `backend`: `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `GEMINI_FALLBACK_MODEL=gemini-3.5-flash` (tuỳ chọn), `GEMINI_EMBEDDING_MODEL=gemini-embedding-2`, `AI_INTERNAL_TOKEN`.
+3. Biến môi trường của `backend`: `DATABASE_URL` (hoặc `DB_*` trỏ tới cùng PostgreSQL để đọc kho tri thức Contextual RAG `kb_documents`/`kb_chunks`, tồn kho, bàn trống và ghi `ai_action_requests`/`ai_tool_logs`), `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `GEMINI_FALLBACK_MODEL=gemini-3.5-flash` (tuỳ chọn), `GEMINI_EMBEDDING_MODEL=gemini-embedding-2`, `GEMINI_EMBEDDING_FALLBACK_MODEL=gemini-embedding-001`, `AI_INTERNAL_TOKEN`, `VIETQR_BANK`, `VIETQR_ACCOUNT`, `VIETQR_HOLDER`.
 4. **Không** đặt tay `AI_BASE_URL`. `GEMINI_API_KEY` chỉ cần ở `backend`.
 5. Trỏ webhook ngân hàng SePay về `https://<web>/api/payments/sepay/ipn`.
 6. Deploy, rồi làm theo mục [Kiểm Tra Sau Deploy](#-kiểm-tra-sau-deploy).
@@ -86,11 +86,17 @@ Vercel không có database quản lý sẵn, dùng PostgreSQL 16/17 bên ngoài 
 | Chuỗi kết nối | `DATABASE_URL=postgresql://user:***@host:port/dbname?sslmode=require` (ưu tiên hơn `DB_*`) |
 
 ```bash
-# Tạo bảng (có cả bảng sessions cho session handler)
+# Tạo bảng (có cả bảng sessions, kb_documents, kb_chunks, ai_action_requests, ai_tool_logs)
 psql -h <DB_HOST> -p <DB_PORT> -U <DB_USER> -d <DB_NAME> -f database/schema.sql
+
+# Hoặc nâng cấp an toàn trên DB đã có sẵn dữ liệu (không xóa bảng cũ):
+psql -h <DB_HOST> -p <DB_PORT> -U <DB_USER> -d <DB_NAME> -f database/migrations/20261217_ai_harness_rag.sql
 
 # Tuỳ chọn: nạp dữ liệu demo (100 món có ảnh, 12 combo, 150 nguyên liệu, tài khoản demo)
 DB_HOST=... DB_PORT=... DB_USER=... DB_PASS=... DB_NAME=... DB_SSLMODE=require python database/seed.py
+
+# Đồng bộ Kho Tri thức Contextual Retrieval & nhúng vector Gemini Embedding 2 vào PostgreSQL
+python backend/sync_kb.py
 ```
 
 > 💡 Seed chỉ dùng cho demo, chạy lại sẽ xoá và nạp lại dữ liệu (`--no-reset` để ghi đè lên dữ liệu đang có).

@@ -79,7 +79,9 @@ function login(string $email, string $password): array
 function ai(string $message, int $party, float $budget, string $dietary = '', ?array $menu = null): array
 {
     $env = env_file(ROOT . '/.env');
-    $ch = curl_init(AI_BASE . '/api/ai/recommend');
+    $base = rtrim($env['AI_BASE_URL'] ?? AI_BASE, '/');
+    if ($base === '') $base = AI_BASE;
+    $ch = curl_init($base . '/api/ai/recommend');
     $payload = [
         'message' => $message,
         'party_size' => $party,
