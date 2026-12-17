@@ -99,7 +99,7 @@ DB_HOST=... DB_PORT=... DB_USER=... DB_PASS=... DB_NAME=... DB_SSLMODE=require p
 python backend/sync_kb.py
 ```
 
-> 🔄 Web app tự áp dụng các file `database/migrations/*.sql` (idempotent) ở lần kết nối DB đầu tiên nếu DB còn thiếu cột `ai_messages.metadata` hoặc các bảng AI Harness. Đặt `DB_AUTO_MIGRATE=false` để tắt; user DB cần quyền ALTER/CREATE.
+> 🔄 Web app tự áp dụng các file `database/migrations/*.sql` (idempotent) ở lần kết nối DB đầu tiên nếu DB còn thiếu cột `ai_messages.metadata` hoặc các bảng AI Harness. Mỗi câu lệnh chạy riêng, kết quả xem ở `GET /api/ai/status` (trường `schema`). Đặt `DB_AUTO_MIGRATE=false` để tắt, user DB cần quyền ALTER/CREATE. File migration không dùng khối `DO $$`, nên dán thẳng vào web SQL editor (tách câu theo dấu `;`) cũng chạy được.
 
 > 💡 Seed chỉ dùng cho demo, chạy lại sẽ xoá và nạp lại dữ liệu (`--no-reset` để ghi đè lên dữ liệu đang có).
 
