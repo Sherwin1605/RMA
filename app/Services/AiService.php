@@ -306,6 +306,13 @@ final class AiService
      */
     private static function backendRequest(string $method, string $path, ?array $payload = null, int $timeout = 45): array
     {
+        // PHP's max_execution_time (30s by default) would kill the request while
+        // curl is still waiting on FastAPI (e.g. the KB sync), so allow the full wait.
+        $limit = (int) ini_get('max_execution_time');
+        if ($limit > 0 && $limit < $timeout + 15) {
+            @set_time_limit($timeout + 15);
+        }
+
         $ch = curl_init(self::baseUrl() . $path);
         $headers = [
             'Accept: application/json',
@@ -545,7 +552,7 @@ final class AiService
         $resp = self::backendRequest('POST', '/api/ai/kb/sync', [
             'use_llm_context' => $useLlmContext,
             'force_reembed' => $forceReembed,
-        ], 120);
+        ], 75);
         if (!$resp['ok']) {
             return ['success' => false, 'error' => (string) ($resp['error'] ?? 'Đồng bộ KB thất bại.')];
         }

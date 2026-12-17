@@ -105,3 +105,49 @@ def test_live_catalog_includes_menu_combos_and_policies():
     assert len(combo_docs) >= 12
     # Menu items carry live recipe ingredients & stock metadata
     assert any(d["metadata"].get("ingredients") for d in menu_docs)
+
+
+def _policy_docs(n: int) -> list:
+    doc = {"id": "policy:test", "doc_type": "policy", "title": "Chính sách thử", "category": "Chính sách"}
+    chunks = [
+        {"chunk_id": f"policy:test#{i}", "doc_id": "policy:test", "chunk_index": i,
+         "section_title": f"Mục {i}", "content": f"Nội dung mục {i}."}
+        for i in range(n)
+    ]
+    return [(doc, chunks)]
+
+
+def test_llm_context_respects_time_budget(monkeypatch):
+    """Chunks not reached within the budget are left pending (no cache key) for the next sync."""
+    import time
+
+    calls = []
+
+    def slow_llm(doc, chunks, idx, key, model=None, timeout=18.0):
+        calls.append(idx)
+        time.sleep(0.4)
+        return "Ngữ cảnh.\nTừ khóa: a, b, c", "OK"
+
+    monkeypatch.setattr(contextualizer.ai_service, "api_key", lambda: "k")
+    monkeypatch.setattr(contextualizer, "contextualize_chunk_llm", slow_llm)
+    t0 = time.perf_counter()
+    out = contextualizer.resolve_contexts_for_documents(
+        _policy_docs(12), cached_by_key={}, use_llm=True, max_workers=3, budget_seconds=2.5
+    )
+    elapsed = time.perf_counter() - t0
+    stats = out["stats"]
+    assert elapsed < 3.5
+    assert stats["llm_ok"] + stats["pending"] == 12
+    assert stats["llm_ok"] >= 3 and stats["pending"] >= 1
+    pending = [r for r in out["by_chunk_id"].values() if r["context_status"] == "PENDING_BUDGET"]
+    assert pending and all(r["context_cache_key"] == "" and r["context_summary"] for r in pending)
+
+
+def test_llm_context_without_budget_runs_all(monkeypatch):
+    monkeypatch.setattr(contextualizer.ai_service, "api_key", lambda: "k")
+    monkeypatch.setattr(
+        contextualizer, "contextualize_chunk_llm",
+        lambda doc, chunks, idx, key, model=None, timeout=18.0: ("Ngữ cảnh.\nTừ khóa: a", "OK"),
+    )
+    out = contextualizer.resolve_contexts_for_documents(_policy_docs(5), cached_by_key={}, use_llm=True)
+    assert out["stats"]["llm_ok"] == 5 and out["stats"]["pending"] == 0

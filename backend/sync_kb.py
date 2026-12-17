@@ -32,6 +32,7 @@ def main() -> None:
         use_llm_context=not args.no_llm_context,
         contextualize_menu_with_llm=args.llm_menu,
         force_reembed=args.force_reembed,
+        llm_budget_seconds=float("inf"),  # CLI has no request time limit
     )
     print(json.dumps(res, ensure_ascii=False, indent=2))
 
