@@ -449,6 +449,9 @@ final class ApiController
     public static function aiStatus(): void
     {
         $data = AiService::status();
+        // Kết quả tự nâng cấp schema DB (cột/bảng còn thiếu, lỗi khi chạy migration).
+        \App\Core\Database::pdo();
+        $data['schema'] = \App\Core\SchemaUpgrade::report();
         // ?probe=1: gọi thử Gemini thật để thấy lỗi (cần đăng nhập để tránh người lạ tiêu quota).
         if ((string) (self::request()->input('probe', '') ?? '') === '1') {
             self::requireUser();
