@@ -136,6 +136,8 @@ Dùng khi cần deploy/rollback độc lập hoặc Services Beta chưa phù h�
 | `GEMINI_API_KEY` | backend | Secret, không bao giờ đưa ra trình duyệt |
 | `SEPAY_WEBHOOK_SECRET` | app | API key của webhook ngân hàng SePay |
 | `VIETQR_BANK` / `VIETQR_ACCOUNT` / `VIETQR_HOLDER` | app | Tuỳ chọn, mặc định BIDV 96247RMA |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | app | Tuỳ chọn, bật nút "Đăng nhập bằng Google" (OAuth 2.0). Redirect URI: `<APP_URL>/auth/google/callback` |
+| `GOOGLE_REDIRECT_URI` | app | Tuỳ chọn, ghi đè redirect URI mặc định |
 | `AI_TIMEOUT` | app | Mặc định 45 giây |
 
 - Không commit `.env`; đặt biến trong **Settings → Environment Variables**.
