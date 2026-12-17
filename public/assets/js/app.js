@@ -118,9 +118,9 @@
         });
     }
 
-    // Tư vấn AI: gửi qua REST API rồi thêm câu trả lời (kèm thẻ món) vào khung chat.
+    // Tư vấn AI legacy: chỉ chạy khi không dùng Harness mới (ai-harness.js).
     const aiForm = document.getElementById('aiChatForm');
-    if (aiForm) {
+    if (aiForm && !aiForm.closest('[data-ai-harness-root]')) {
         const messages = document.getElementById('chatMessages');
         const input = document.getElementById('aiMessage');
         const conversationId = document.getElementById('conversationId');

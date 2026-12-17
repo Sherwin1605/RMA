@@ -15,7 +15,7 @@ namespace App\Core;
 final class PageCache
 {
     private const DIR = '/tmp/restaurant-management-cache';
-    private const VERSION = '2026-12-16-vietqr';
+    private const VERSION = '2026-12-17-ai-harness-v2';
     private const TTL = 120;
     private const MAX_BYTES = 2 * 1024 * 1024;
 
@@ -110,6 +110,7 @@ final class PageCache
 
     private static function file(string $path): string
     {
-        return self::DIR . '/' . hash('sha256', self::VERSION . '|' . $path) . '.json';
+        $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+        return self::DIR . '/' . hash('sha256', self::VERSION . '|' . $host . '|' . $path) . '.json';
     }
 }

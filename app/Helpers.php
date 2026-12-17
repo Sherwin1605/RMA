@@ -288,3 +288,24 @@ if (!function_exists('dish_image')) {
         return asset($fallback);
     }
 }
+
+if (!function_exists('pending_hitl_count')) {
+    /** Số yêu cầu AI đang chờ quản trị viên duyệt (Human-in-the-Loop). */
+    function pending_hitl_count(): int
+    {
+        static $count = null;
+        if ($count !== null) {
+            return $count;
+        }
+        try {
+            $count = (int) \App\Core\Database::fetchValue(
+                "SELECT COUNT(*) FROM ai_action_requests WHERE status = 'awaiting_admin_approval'",
+                [],
+                0,
+            );
+        } catch (\Throwable) {
+            $count = 0;
+        }
+        return $count;
+    }
+}
