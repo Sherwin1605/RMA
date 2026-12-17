@@ -135,7 +135,7 @@ final class AiApprovalController extends Controller
                 (int) ($d['chunks_total'] ?? 0),
                 (int) ($d['chunks_embedded'] ?? 0),
                 (int) ($d['chunks_reused'] ?? 0),
-                (string) ($d['embedding_model'] ?? 'gemini-embedding-2'),
+                (string) ($d['embedding_model'] ?? 'voyage-4-lite'),
             ),
         );
         Response::redirect('/admin/ai-approvals');

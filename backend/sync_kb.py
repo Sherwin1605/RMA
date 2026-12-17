@@ -22,7 +22,7 @@ import hybrid_rag  # noqa: E402
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Sync R&A Knowledge Base with Contextual Retrieval & Gemini Embeddings")
+    parser = argparse.ArgumentParser(description="Sync R&A Knowledge Base with Contextual Retrieval & Voyage embeddings")
     parser.add_argument("--no-llm-context", action="store_true", help="Use deterministic contextual headers only")
     parser.add_argument("--llm-menu", action="store_true", help="Also run LLM contextualizer on all individual menu items")
     parser.add_argument("--force-reembed", action="store_true", help="Re-embed all chunks ignoring hash cache")

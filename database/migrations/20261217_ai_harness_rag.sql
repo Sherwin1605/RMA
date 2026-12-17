@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS kb_chunks (
   context_cache_key VARCHAR(160) NULL,
   embedding_text TEXT NOT NULL,
   embedding_model VARCHAR(80) NULL,
-  embedding_dim INTEGER NOT NULL DEFAULT 768,
+  embedding_dim INTEGER NOT NULL DEFAULT 1024,
   embedding_json JSONB NULL,
   content_hash VARCHAR(64) NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -51,7 +51,7 @@ BEGIN
     SELECT 1 FROM information_schema.columns
     WHERE table_name = 'kb_chunks' AND column_name = 'embedding_vec'
   ) THEN
-    ALTER TABLE kb_chunks ADD COLUMN embedding_vec vector(768);
+    ALTER TABLE kb_chunks ADD COLUMN embedding_vec vector(1024);
   END IF;
   CREATE INDEX IF NOT EXISTS idx_kb_chunks_vec_hnsw
     ON kb_chunks USING hnsw (embedding_vec vector_cosine_ops);
