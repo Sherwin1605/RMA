@@ -1,7 +1,12 @@
 -- ============================================================
 -- Migration: Agentic AI Harness + Contextual Retrieval RAG
 -- Safe, idempotent migration compatible with PostgreSQL 16/17
--- (uses pgvector automatically when available; JSONB fallback otherwise)
+-- (uses pgvector automatically when available, JSONB fallback otherwise)
+--
+-- Every statement is plain SQL (no DO blocks), so it also works in web SQL
+-- editors that split the script at semicolons. Each statement can be re-run safely.
+-- The optional pgvector statements are at the very end: if the database has
+-- no pgvector, they fail and can be ignored (the app uses JSONB cosine).
 -- ============================================================
 
 -- Persist structured Harness cards & tool traces on chat history
@@ -42,22 +47,6 @@ CREATE TABLE IF NOT EXISTS kb_chunks (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-
--- Enable pgvector HNSW column & cosine index if the PostgreSQL instance supports it
-DO $$
-BEGIN
-  CREATE EXTENSION IF NOT EXISTS vector;
-  IF NOT EXISTS (
-    SELECT 1 FROM information_schema.columns
-    WHERE table_name = 'kb_chunks' AND column_name = 'embedding_vec'
-  ) THEN
-    ALTER TABLE kb_chunks ADD COLUMN embedding_vec vector(1024);
-  END IF;
-  CREATE INDEX IF NOT EXISTS idx_kb_chunks_vec_hnsw
-    ON kb_chunks USING hnsw (embedding_vec vector_cosine_ops);
-EXCEPTION WHEN OTHERS THEN
-  RAISE NOTICE 'pgvector not enabled on this instance; using JSONB cosine fallback: %', SQLERRM;
-END $$;
 
 -- 3. AI Harness Action State Machine (VietQR Payment Hold + HITL Admin Approval)
 CREATE TABLE IF NOT EXISTS ai_action_requests (
@@ -129,19 +118,16 @@ CREATE INDEX IF NOT EXISTS idx_ai_action_requests_status ON ai_action_requests (
 CREATE INDEX IF NOT EXISTS idx_ai_action_requests_user ON ai_action_requests (user_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_ai_tool_logs_conv ON ai_tool_logs (conversation_id, created_at DESC);
 
--- Triggers for updated_at on new tables (idempotent)
-DO $$
-BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'trg_kb_documents_updated_at') THEN
-    CREATE TRIGGER trg_kb_documents_updated_at
-    BEFORE UPDATE ON kb_documents FOR EACH ROW EXECUTE FUNCTION set_updated_at();
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'trg_kb_chunks_updated_at') THEN
-    CREATE TRIGGER trg_kb_chunks_updated_at
-    BEFORE UPDATE ON kb_chunks FOR EACH ROW EXECUTE FUNCTION set_updated_at();
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'trg_ai_action_requests_updated_at') THEN
-    CREATE TRIGGER trg_ai_action_requests_updated_at
-    BEFORE UPDATE ON ai_action_requests FOR EACH ROW EXECUTE FUNCTION set_updated_at();
-  END IF;
-END $$;
+-- Triggers for updated_at on new tables (idempotent, PostgreSQL 14+)
+CREATE OR REPLACE TRIGGER trg_kb_documents_updated_at
+BEFORE UPDATE ON kb_documents FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+CREATE OR REPLACE TRIGGER trg_kb_chunks_updated_at
+BEFORE UPDATE ON kb_chunks FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+CREATE OR REPLACE TRIGGER trg_ai_action_requests_updated_at
+BEFORE UPDATE ON ai_action_requests FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
+-- OPTIONAL: pgvector HNSW column & cosine index (errors here can be ignored
+-- when the PostgreSQL instance does not offer the vector extension)
+CREATE EXTENSION IF NOT EXISTS vector;
+ALTER TABLE kb_chunks ADD COLUMN IF NOT EXISTS embedding_vec vector(1024);
+CREATE INDEX IF NOT EXISTS idx_kb_chunks_vec_hnsw ON kb_chunks USING hnsw (embedding_vec vector_cosine_ops);
