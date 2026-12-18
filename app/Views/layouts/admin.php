@@ -44,24 +44,26 @@ $loadCharts = in_array($adminActive, ['dashboard', 'reports'], true);
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
-    <meta name="theme-color" content="#264336">
+    <meta name="theme-color" content="#ffffff">
     <meta name="robots" content="noindex">
     <title><?= e($pageHeading) ?> · R&amp;A Quản trị</title>
-    <link rel="icon" href="<?= asset('images/favicon.svg') ?>" type="image/svg+xml">
+    <link rel="icon" href="<?= asset('images/favicon.png') ?>" type="image/png">
+    <link rel="apple-touch-icon" href="<?= asset('images/apple-touch-icon.png') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@300;400;600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="<?= asset('vendor/bootstrap/bootstrap.min.css') ?>" rel="stylesheet">
     <link rel="stylesheet" href="<?= asset('css/tokens.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/components.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/admin.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/theme-eva.css') ?>">
 </head>
 <body class="ra-body admin-body">
 <a class="skip-link" href="#admin-content">Chuyển đến nội dung</a>
 <div class="admin-shell">
     <aside class="admin-sidebar" id="adminSidebar">
         <a class="admin-brand" href="<?= url('/admin') ?>">
-            <img src="<?= asset('images/logo.svg') ?>" alt="" width="40" height="40">
+            <img src="<?= asset('images/logo-mark.png') ?>" alt="" width="40" height="40">
             <span><strong>R&amp;A</strong><small>Quản trị nhà hàng</small></span>
         </a>
         <nav class="admin-nav" aria-label="Điều hướng quản trị">

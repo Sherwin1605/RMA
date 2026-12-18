@@ -1,5 +1,9 @@
+<p align="center">
+  <img src="public/assets/images/logo-full.png" alt="Logo R&A Vietnamese Cuisine" width="160" />
+</p>
+
 <h1 align="center">
-  🍜 R&A — Restaurant Management & AI<br/>
+  R&A — Restaurant Management & AI<br/>
   <sub>Website quản lý dịch vụ nhà hàng tích hợp AI tư vấn thực đơn</sub>
 </h1>
 
@@ -366,7 +370,7 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 | Technology | Version | Purpose |
 |:---:|:---:|:---|
 | ![PHP Views](https://img.shields.io/badge/-PHP_Views_(SSR)-777BB4?style=flat-square&logo=php&logoColor=white) | 8.x | Giao diện render phía server |
-| ![CSS](https://img.shields.io/badge/-Design_tokens_CSS-1572B6?style=flat-square&logo=css3&logoColor=white) | — | `tokens.css`, `components.css`, `site.css`, `admin.css` |
+| ![CSS](https://img.shields.io/badge/-Design_tokens_CSS-1572B6?style=flat-square&logo=css3&logoColor=white) | — | `tokens.css`, `components.css`, `site.css`, `admin.css`, `theme-eva.css` (lớp giao diện đơn sắc chung) |
 | ![JavaScript](https://img.shields.io/badge/-Vanilla_JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black) | ES2020 | Bàn trống, chat AI, hiệu ứng cuộn (`motion.js`) |
 | ![Chart.js](https://img.shields.io/badge/-Chart.js-FF6384?style=flat-square&logo=chartdotjs&logoColor=white) | 4.x | Biểu đồ dashboard & báo cáo |
 | ![WebP](https://img.shields.io/badge/-WebP_images-5A0FC8?style=flat-square) | — | 112 ảnh món/combo, nguồn trong `CREDITS.md` |
@@ -402,7 +406,7 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
   <img src="docs/screenshots/home.jpg" alt="Trang chủ" width="90%" />
 </p>
 <p align="center"><sub>
-  <i>Hero ảnh toàn khung với lời mời "Xem thực đơn" và "Đặt bàn/tiệc", header cố định có tìm kiếm, cuộn xuống để xem món nổi bật và combo.</i>
+  <i>Hero ảnh tràn viền, tiêu đề serif in hoa căn giữa, ô hỏi AI và các nút "Xem thực đơn", "Đặt bàn/tiệc"; header trắng cố định có tìm kiếm, cuộn xuống để xem món nổi bật và combo.</i>
 </sub></p>
 </details>
 
@@ -414,6 +418,17 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 </p>
 <p align="center"><sub>
   <i>100 món chia 5 nhóm, tìm theo tên, lọc theo mức giá và nhóm món, thẻ món có ảnh thật và giá.</i>
+</sub></p>
+</details>
+
+<details>
+<summary>🥢 <b>Chi tiết món</b> — Giá, thời gian & nguyên liệu</summary>
+<br/>
+<p align="center">
+  <img src="docs/screenshots/dish-detail.jpg" alt="Chi tiết món" width="90%" />
+</p>
+<p align="center"><sub>
+  <i>Ảnh món, giá, thời gian chế biến, nhóm món và định lượng nguyên liệu cho 1 phần; đặt bàn kèm món hoặc hỏi AI về món này.</i>
 </sub></p>
 </details>
 
@@ -446,7 +461,18 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
   <img src="docs/screenshots/ai.jpg" alt="AI tư vấn" width="90%" />
 </p>
 <p align="center"><sub>
-  <i>Chat bằng tiếng Việt, ví dụ "6 người, khoảng 1 triệu, có trẻ nhỏ, không ăn cay". AI trả lời kèm thẻ món và giá; danh sách hội thoại gần đây ở cột trái.</i>
+  <i>Chat bằng tiếng Việt với các gợi ý nhanh (đặt tiệc, Phòng VIP, thực đơn không hải sản, giờ mở cửa & đặt cọc). AI trả lời kèm thẻ món và giá; danh sách hội thoại gần đây ở cột trái.</i>
+</sub></p>
+</details>
+
+<details>
+<summary>🔐 <b>Đăng nhập</b> — Tài khoản khách hàng</summary>
+<br/>
+<p align="center">
+  <img src="docs/screenshots/login.jpg" alt="Đăng nhập" width="90%" />
+</p>
+<p align="center"><sub>
+  <i>Khung hai cột: ảnh không gian nhà hàng bên trái, form đăng nhập (email/mật khẩu hoặc Google) bên phải.</i>
 </sub></p>
 </details>
 
@@ -480,6 +506,28 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 </p>
 <p align="center"><sub>
   <i>Doanh thu theo tháng, món bán chạy, trạng thái đặt bàn; xuất CSV đặt bàn, đơn hàng và tồn kho.</i>
+</sub></p>
+</details>
+
+<details>
+<summary>🍽️ <b>Quản lý thực đơn</b> — Món ăn</summary>
+<br/>
+<p align="center">
+  <img src="docs/screenshots/admin-menu.jpg" alt="Quản lý thực đơn" width="90%" />
+</p>
+<p align="center"><sub>
+  <i>Lọc theo tên và nhóm món, bảng món có ảnh, giá, trạng thái đang bán/ẩn; thêm, sửa và ẩn món.</i>
+</sub></p>
+</details>
+
+<details>
+<summary>🛡️ <b>Duyệt đặt bàn AI</b> — Kho tri thức & hàng đợi duyệt</summary>
+<br/>
+<p align="center">
+  <img src="docs/screenshots/admin-ai-approvals.jpg" alt="Duyệt đặt bàn AI" width="90%" />
+</p>
+<p align="center"><sub>
+  <i>Chỉ số chờ duyệt / chờ VietQR / đã xác nhận, đồng bộ kho tri thức RAG, hàng đợi yêu cầu vượt ngưỡng tự động và lịch sử webhook SePay.</i>
 </sub></p>
 </details>
 

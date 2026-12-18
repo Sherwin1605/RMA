@@ -11,17 +11,19 @@ $pageTitle = isset($title) && $title !== '' ? $title . ' · R&A' : 'R&A — Nhà
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
-    <meta name="theme-color" content="#264336">
+    <meta name="theme-color" content="#ffffff">
     <meta name="description" content="<?= e($metaDescription ?? 'R&A — nhà hàng Việt truyền thống ấm cúng. Thực đơn, combo, đặt bàn/tiệc trực tuyến và tư vấn thực đơn bằng AI.') ?>">
     <title><?= e($pageTitle) ?></title>
-    <link rel="icon" href="<?= asset('images/favicon.svg') ?>" type="image/svg+xml">
+    <link rel="icon" href="<?= asset('images/favicon.png') ?>" type="image/png">
+    <link rel="apple-touch-icon" href="<?= asset('images/apple-touch-icon.png') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@300;400;600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="<?= asset('vendor/bootstrap/bootstrap.min.css') ?>" rel="stylesheet">
     <link rel="stylesheet" href="<?= asset('css/tokens.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/components.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/site.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/theme-eva.css') ?>">
 </head>
 <body class="ra-body <?= e($bodyClass ?? '') ?>">
 <a class="skip-link" href="#content">Chuyển đến nội dung</a>
