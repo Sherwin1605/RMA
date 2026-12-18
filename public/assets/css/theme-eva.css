@@ -295,3 +295,70 @@ body.ra-body { background: var(--paper); font-weight: 300; letter-spacing: 0.01e
     .home-hero__title { letter-spacing: 0.04em; }
     .kicker { letter-spacing: 0.2em; }
 }
+
+/* ==========================================================================
+   Trang quản trị — cùng ngôn ngữ: sidebar trắng, nhãn in hoa giãn rộng,
+   góc vuông, bảng viền mảnh.
+   ========================================================================== */
+.admin-body { background: var(--cream); }
+.admin-shell { background: linear-gradient(to right, #fff 256px, transparent 256px); }
+.admin-sidebar { background: #fff; color: var(--ink); border-right: 1px solid var(--line); }
+.admin-sidebar .admin-brand, .admin-brand strong { color: var(--ink); }
+.admin-brand strong { font-size: 1.5rem; letter-spacing: 0.12em; }
+.admin-brand small { color: var(--muted); font-family: var(--font-label); letter-spacing: 0.24em; text-transform: uppercase; font-size: 0.58rem; margin-top: 4px; }
+.admin-brand img { filter: grayscale(1) contrast(1.1); }
+.admin-nav__label { font-family: var(--font-label); font-weight: 400; letter-spacing: var(--tracking-label); color: var(--muted); font-size: 0.62rem; }
+.admin-sidebar .admin-nav__link {
+    color: var(--ink-soft); border-radius: 0; font-family: var(--font-label); font-weight: 400;
+    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 10px var(--sp-3) 8px;
+    border-left: 2px solid transparent;
+}
+.admin-nav__link svg { width: 16px; height: 16px; margin-top: -2px; }
+.admin-sidebar .admin-nav__link:hover { background: var(--cream); color: var(--ink); }
+.admin-sidebar .admin-nav__link.is-active { background: var(--cream); color: var(--ink); font-weight: 600; border-left-color: var(--ink); }
+.admin-nav__link:focus-visible { outline-color: var(--ink); }
+.admin-nav__badge { border-radius: 0; background: var(--ink); color: #fff; font-family: var(--font-label); }
+.admin-sidebar__foot { border-top-color: var(--line); }
+.admin-sidebar__foot strong { color: var(--ink); }
+.admin-sidebar__foot small { color: var(--muted); }
+.profile-avatar--sm { border-radius: 0; background: var(--ink); color: #fff; }
+
+.admin-topbar { background: rgba(255, 255, 255, 0.96); }
+.admin-topbar__toggle { border-radius: 0; }
+.admin-topbar__crumb { font-family: var(--font-label); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.62rem; }
+.admin-topbar__heading, .admin-head h1, .admin-content h1.h4, .admin-content .h4 {
+    text-transform: uppercase; letter-spacing: var(--tracking-title); font-weight: 600;
+}
+.admin-content h2.h6.text-uppercase { font-family: var(--font-label); font-weight: 400; letter-spacing: var(--tracking-label); color: var(--muted) !important; }
+
+.stat-card, .hitl-kpi, .hitl-card, .admin-content .card, .admin-content .app-card { border-radius: 0; box-shadow: none; }
+.stat-card__label, .hitl-kpi span { font-family: var(--font-label); font-weight: 400; letter-spacing: 0.2em; }
+.stat-card__value, .hitl-kpi strong { color: var(--ink); }
+.thumb-sm { border-radius: 0; }
+
+.admin-content .table > thead th { background: #fff; font-family: var(--font-label); font-weight: 400; letter-spacing: 0.18em; color: var(--muted); border-bottom-color: var(--ink); }
+.admin-content .table { --bs-table-hover-bg: var(--cream); }
+.admin-content .table > tbody tr:hover > * { background: var(--cream); }
+.admin-content .table-responsive { border-radius: 0; background: #fff; }
+.admin-content .form-control, .admin-content .form-select { border-radius: 0; }
+.admin-content .form-control:focus, .admin-content .form-select:focus { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.admin-content .form-check-input:checked { background-color: var(--ink); border-color: var(--ink); }
+.admin-content .btn {
+    border-radius: 0; font-family: var(--font-label); font-weight: 400; font-size: 0.68rem;
+    letter-spacing: 0.18em; text-transform: uppercase; padding: 10px 18px 8px;
+}
+.admin-content .btn-sm { padding: 7px 12px 5px; font-size: 0.62rem; }
+.admin-content .btn-app { background: var(--ink); border-color: var(--ink); }
+.admin-content .btn-app:hover { background: #fff; color: var(--ink); border-color: var(--ink); }
+.admin-content .btn-outline-app, .admin-content .btn-outline-secondary { border-color: var(--ink); }
+.admin-content .btn-outline-app:hover, .admin-content .btn-outline-secondary:hover { background: var(--ink); color: #fff; }
+.admin-content .badge, .hitl-badge, .hitl-tier, .hitl-reason-pill, .hitl-reasons { border-radius: 0; }
+.hitl-card--urgent { background: #fff; box-shadow: none; border-color: var(--ink); }
+.hitl-code { color: var(--ink); }
+.admin-content .pagination .page-link { border-radius: 0 !important; color: var(--ink); }
+.admin-content .pagination .active > .page-link { background: var(--ink); border-color: var(--ink); color: #fff; }
+.admin-content .nav-tabs .nav-link, .admin-content .nav-pills .nav-link { border-radius: 0; color: var(--ink); }
+.admin-content .nav-pills .nav-link.active { background: var(--ink); color: #fff; }
+@media (max-width: 1100px) { .admin-shell { background: none; } }
+.admin-content .btn-dark, .admin-content a.btn-dark, .admin-content a.btn-app { background: var(--ink); border-color: var(--ink); color: #fff !important; }
+.admin-content a.btn-dark:hover, .admin-content a.btn-app:hover { background: #fff; color: var(--ink) !important; }
