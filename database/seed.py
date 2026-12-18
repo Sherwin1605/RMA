@@ -940,8 +940,8 @@ def main() -> int:
                         (invoice_id, reservation_id, f"DEPPEND{deposit_count:08d}", float(res["deposit_amount"])),
                     )
 
-            # AI conversations/messages: 300 messages
-            ai_conv_count = 150
+            # AI conversations/messages: 300 hội thoại mẫu (600 tin nhắn) — PI 4.2
+            ai_conv_count = 300
             for c in range(1, ai_conv_count + 1):
                 user_id = RNG.choice(customer_user_ids)
                 title = RNG.choice(["Tư vấn thực đơn", "Gợi ý bữa tối", "Combo tiệc", "Đồ uống kèm món"])
