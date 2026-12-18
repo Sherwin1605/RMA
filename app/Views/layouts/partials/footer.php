@@ -1,12 +1,8 @@
 <footer class="ra-footer">
     <div class="container-ra ra-footer__top">
         <div class="ra-footer__brand">
-            <a class="ra-brand ra-brand--light" href="<?= url('/') ?>" aria-label="R&amp;A — trang chủ">
-                <img class="ra-brand__mark" src="<?= asset('images/logo.svg') ?>" alt="" width="40" height="40">
-                <span class="ra-brand__type">
-                    <span class="ra-brand__name">R&amp;A</span>
-                    <span class="ra-brand__tag">Nhà hàng Việt</span>
-                </span>
+            <a class="ra-footer__logo" href="<?= url('/') ?>" aria-label="R&amp;A — Vietnamese Cuisine — trang chủ">
+                <img src="<?= asset('images/logo-full.png') ?>" alt="Logo R&amp;A Vietnamese Cuisine" width="140" height="140" loading="lazy">
             </a>
             <p>Một góc ấm cho bữa cơm gia đình, những món Việt quen thuộc và thời gian ngồi lại cùng nhau.</p>
             <a class="btn-ra btn-ra--on-image btn-ra--sm" href="<?= url('/bookings/create') ?>">Đặt bàn ngay</a>

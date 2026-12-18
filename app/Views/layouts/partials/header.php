@@ -11,7 +11,7 @@ $canAdmin = $headerUser !== null && (Auth::can('report.view') || Auth::can('menu
 <header class="ra-header" id="raHeader" data-variant="<?= e($headerVariant) ?>">
     <div class="ra-header__bar container-ra">
         <a class="ra-brand" href="<?= url('/') ?>" aria-label="R&amp;A — Nhà hàng Việt — trang chủ">
-            <img class="ra-brand__mark" src="<?= asset('images/logo.svg') ?>" alt="" width="40" height="40">
+            <img class="ra-brand__mark" src="<?= asset('images/logo-mark.png') ?>" alt="" width="48" height="48">
             <span class="ra-brand__type">
                 <span class="ra-brand__name">R&amp;A</span>
                 <span class="ra-brand__tag">Nhà hàng Việt</span>

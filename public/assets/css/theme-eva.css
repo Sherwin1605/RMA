@@ -104,7 +104,7 @@ body.ra-body { background: var(--paper); font-weight: 300; letter-spacing: 0.01e
 }
 .ra-brand__name { font-weight: 600; font-size: 1.55rem; letter-spacing: 0.12em; }
 .ra-brand__tag { font-family: var(--font-label); font-weight: 400; letter-spacing: 0.3em; font-size: 0.58rem; }
-.ra-brand__mark { width: 36px; height: 36px; filter: grayscale(1) contrast(1.1); }
+.ra-brand__mark { width: 48px; height: 48px; filter: none; }
 .ra-nav { margin-left: auto; margin-right: auto; gap: var(--sp-2); }
 .ra-nav + .ra-header__actions { margin-left: 0; }
 .ra-nav__link {
@@ -306,7 +306,7 @@ body.ra-body { background: var(--paper); font-weight: 300; letter-spacing: 0.01e
 .admin-sidebar .admin-brand, .admin-brand strong { color: var(--ink); }
 .admin-brand strong { font-size: 1.5rem; letter-spacing: 0.12em; }
 .admin-brand small { color: var(--muted); font-family: var(--font-label); letter-spacing: 0.24em; text-transform: uppercase; font-size: 0.58rem; margin-top: 4px; }
-.admin-brand img { filter: grayscale(1) contrast(1.1); }
+.admin-brand img { width: 44px; height: 44px; border-radius: 0; background: transparent; filter: none; }
 .admin-nav__label { font-family: var(--font-label); font-weight: 400; letter-spacing: var(--tracking-label); color: var(--muted); font-size: 0.62rem; }
 .admin-sidebar .admin-nav__link {
     color: var(--ink-soft); border-radius: 0; font-family: var(--font-label); font-weight: 400;
@@ -362,3 +362,8 @@ body.ra-body { background: var(--paper); font-weight: 300; letter-spacing: 0.01e
 @media (max-width: 1100px) { .admin-shell { background: none; } }
 .admin-content .btn-dark, .admin-content a.btn-dark, .admin-content a.btn-app { background: var(--ink); border-color: var(--ink); color: #fff !important; }
 .admin-content a.btn-dark:hover, .admin-content a.btn-app:hover { background: #fff; color: var(--ink) !important; }
+
+/* ---------- Logo R&A (hoa sen tím) ---------- */
+.ra-footer__logo { display: inline-block; }
+.ra-footer__logo img { width: 140px; height: 140px; }
+.ra-footer__brand p { margin-top: var(--sp-3); }

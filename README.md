@@ -1,5 +1,9 @@
+<p align="center">
+  <img src="public/assets/images/logo-full.png" alt="Logo R&A Vietnamese Cuisine" width="160" />
+</p>
+
 <h1 align="center">
-  🍜 R&A — Restaurant Management & AI<br/>
+  R&A — Restaurant Management & AI<br/>
   <sub>Website quản lý dịch vụ nhà hàng tích hợp AI tư vấn thực đơn</sub>
 </h1>
 
