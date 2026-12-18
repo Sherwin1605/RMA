@@ -17,5 +17,6 @@ COPY Caddyfile /etc/caddy/Caddyfile
 COPY app ./app
 COPY api ./api
 COPY public ./public
+COPY database/migrations ./database/migrations
 ENV PORT=80
 CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]

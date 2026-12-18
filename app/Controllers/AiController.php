@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Core\Auth;
 use App\Core\Controller;
 use App\Core\Database;
 use App\Services\AiService;
@@ -42,12 +43,13 @@ final class AiController extends Controller
         }
 
         $this->view('ai/index', [
-            'title' => 'Tư vấn thực đơn AI',
+            'title' => 'Trợ lý AI R&A · Tư vấn & Đặt bàn thông minh',
             'prefill' => trim((string) ($this->request()->input('q', '') ?? '')),
             'menuLookup' => $menuLookup,
             'conversations' => $conversations,
             'active_conversation_id' => $active,
             'messages' => $messages,
+            'isAdmin' => Auth::can('booking.manage'),
         ]);
     }
 

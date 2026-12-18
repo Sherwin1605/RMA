@@ -159,7 +159,7 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 ### 🧠 AI Tư Vấn Thực Đơn (Gemini)
 - **Hỏi bằng tiếng Việt tự nhiên** — Một ô nhập, không cần form
 - **Tự hiểu ngữ cảnh** — Đọc số khách, ngân sách, kiêng cữ từ câu hỏi và các lượt trước
-- **RAG** — Truy xuất món từ knowledge base bằng Gemini embeddings
+- **RAG** — Truy xuất món từ knowledge base bằng Voyage embeddings (`voyage-4-lite`)
 - **Model dự phòng** — `GEMINI_MODEL` → `GEMINI_FALLBACK_MODEL` → rule-based
 - **Lịch sử hội thoại** — Lưu trong `ai_conversations` / `ai_messages`
 
@@ -213,68 +213,69 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 
 ---
 
-## 🤖 AI Pipeline
+## 🤖 Agentic AI Harness & Contextual Retrieval RAG
 
-### Recommendation Flow
+### Kiến trúc Agentic Harness (Tool Calling + Contextual Hybrid RAG + SePay + HITL)
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│                     AI MENU ADVISOR (FastAPI, Vercel sin1)                   │
+│           R&A AGENTIC AI HARNESS (FastAPI + PostgreSQL pgvector)             │
 │                                                                              │
-│  ┌──────────┐    ┌──────────────┐    ┌───────────────┐    ┌───────────────┐  │
-│  │ Câu hỏi  │    │ PHP AiService│    │ Parse ngữ     │    │ RAG Retrieve  │  │
-│  │ tiếng    │───►│ (proxy,      │───►│ cảnh: số      │───►│ Gemini        │  │
-│  │ Việt     │    │ token nội bộ)│    │ khách, ngân   │    │ embeddings /  │  │
-│  │          │    │              │    │ sách, kiêng   │    │ keyword       │  │
-│  └──────────┘    └──────────────┘    └───────────────┘    └───────┬───────┘  │
-│                                                                   │          │
-│                                                       ┌───────────▼───────┐  │
-│                                                       │  Prompt + thực    │  │
-│                                                       │  đơn & giá thật   │  │
-│                                                       └───────────┬───────┘  │
-│                                                                   │          │
-│                         ┌─────────────────────────────────────────┤          │
-│                         ▼                                         ▼          │
-│              ┌────────────────────┐   lỗi/hết giờ   ┌────────────────────┐   │
-│              │  GEMINI_MODEL      │────────────────►│ GEMINI_FALLBACK_   │   │
-│              │  (flash-lite)      │                 │ MODEL (flash)      │   │
-│              └─────────┬──────────┘                 └─────────┬──────────┘   │
-│                        │                                      │ lỗi          │
-│                        │                            ┌─────────▼──────────┐   │
-│                        │                            │ Rule-based fallback│   │
-│                        │                            │ (knowledge base)   │   │
-│                        │                            └─────────┬──────────┘   │
-│                        ▼                                      ▼              │
-│              ┌───────────────────────────────────────────────────────────┐   │
-│              │  Gợi ý món + tổng tiền VND  →  lưu ai_conversations       │   │
-│              └───────────────────────────────────────────────────────────┘   │
+│  ┌──────────────┐   ┌────────────────────┐   ┌────────────────────────────┐  │
+│  │ Floating AI  │   │ PHP AiService      │   │ Gemini Native Function     │  │
+│  │ Drawer / /ai │──►│ /api/ai/chat       │──►│ Calling Loop (max 5 steps) │  │
+│  │ (Guest/User) │   │ (X-Internal-Token) │   │ + Prompt Injection Guard   │  │
+│  └──────────────┘   └────────────────────┘   └─────────────┬──────────────┘  │
+│                                                            │                 │
+│     ┌──────────────────────────────────────────────────────┴──────────────┐  │
+│     ▼                              ▼                                      ▼  │
+│  [READ_KB]                    [READ_DB / CALC]                   [PROPOSE_WRITE]
+│  search_knowledge_base        query_menu_and_combos              propose_booking_and_payment
+│  • Contextual Retrieval       check_table_availability           request_cancel_booking
+│    (2-line validated header)  calculate_deposit_quote                    │   │
+│  • voyage-4-lite (1024d)      read_my_bookings_and_logs                  │   │
+│  • BM25 + pgvector Cosine                                                ▼   │
+│    + Weighted RRF + Siblings                             ┌────────────────────────┐
+│                                                          │ Guardrail Engine (HITL)│
+│  (Lưu vết mọi lượt gọi vào ai_tool_logs)                 └────┬──────────────┬────┘
+│                                                               │              │
+│                        ┌──────────────────────────────────────┘              │
+│                        ▼ (Cần cọc VietQR: AIDEP...)                          ▼ (≥12 khách / VIP / VAT / hoàn cọc)
+│               ┌─────────────────────┐                             ┌───────────────────────┐
+│               │ Trả thẻ VietQR ngay │                             │ Hàng đợi HITL Admin   │
+│               │ trong khung chat    │                             │ /admin/ai-approvals   │
+│               └──────────┬──────────┘                             └──────────┬────────────┘
+│                          │ SePay IPN (/api/payments/sepay/ipn)               │ Admin Approve
+│                          ▼                                                   ▼
+│               ┌───────────────────────────────────────────────────────────────────┐
+│               │  Gated Atomic DB WRITE (FOR UPDATE lock -> reservations,          │
+│               │  reservation_tables, invoices, payments, notifications, chat)     │
+│               └───────────────────────────────────────────────────────────────────┘
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
+
+### Kho Tri thức Contextual Retrieval (`kb_documents` + `kb_chunks` + `menu_embeddings`)
+- **Dữ liệu động từ PostgreSQL:** 100 món (`menu_items` + định lượng nguyên liệu `menu_item_ingredients` + tình trạng tồn kho thực tế), 12 combo (`combos` + `combo_items`), danh sách khu vực & bàn (`zones`/`tables`).
+- **Tài liệu nghiệp vụ có cấu trúc:** Chính sách đặt bàn/đặt cọc/hủy bàn hoàn cọc, giờ mở cửa & tiện ích, hướng dẫn thanh toán VietQR & SePay, FAQ dị ứng thực phẩm/ăn chay/trẻ nhỏ, quy định giới hạn quyền AI & HITL.
+- **Contextual Retrieval + Delta Sync (`python backend/sync_kb.py` hoặc nút đồng bộ tại `/admin/ai-approvals`):** Gắn header ngữ cảnh 2 dòng (có bộ kiểm duyệt chống bịa số + đồng nghĩa tiếng Việt/tiếng Anh), nhúng vector 1024 chiều bằng Voyage AI `voyage-4-lite` (`input_type` query/document), lưu bền vững trên PostgreSQL (`pgvector` HNSW cosine hoặc fallback `JSONB`), kết hợp **Vietnamese Okapi BM25 + Vector Cosine + Weighted RRF + Sibling Expansion**.
 
 ### Cấu hình model
 
 | Biến | Mặc định | Vai trò |
 |:-----|:--------:|:--------|
-| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Model chính, nhanh & rẻ |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Model chính cho Agentic Function Calling & Contextualizer |
 | `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash` | Dùng khi model chính lỗi |
-| `GEMINI_EMBEDDING_MODEL` | `gemini-embedding-2` | Embeddings cho RAG |
-| `GEMINI_EMBEDDING_FALLBACK_MODEL` | `gemini-embedding-001` | Embeddings dự phòng (khi model chính không có) |
-| `GEMINI_EMBEDDING_DIM` | `768` | Số chiều vector |
-| `RAG_TOP_K` | `40` | Số món gần nhất đưa vào prompt |
-| `GEMINI_EMBEDDING_TIMEOUT` | `8` | Thời gian tối đa cho bước embedding (giây) |
+| `VOYAGE_API_KEY` | — | Khoá API Voyage AI cho embedding (bắt buộc để dùng vector; thiếu thì chỉ dùng BM25/từ khoá) |
+| `VOYAGE_MAX_BATCH_TOKENS` | `6000` | Số token ước tính tối đa mỗi request Voyage (tài khoản chưa thêm thẻ: 3 request + 10K token mỗi phút; mỗi lần đồng bộ nhúng tiếp phần còn thiếu) |
+| `EMBEDDING_MODEL` | `voyage-4-lite` | Embeddings cho Contextual Hybrid RAG |
+| `EMBEDDING_FALLBACK_MODEL` | _(trống)_ | Model dự phòng tuỳ chọn, ví dụ `gemini-embedding-001` (dùng `GEMINI_API_KEY`) |
+| `EMBEDDING_DIM` | `1024` | Số chiều vector chuẩn hóa L2 (voyage-4-lite: 256/512/1024/2048) |
 | `AI_TIMEOUT` | `45` (prod) | Thời gian PHP chờ backend AI (giây) |
 
-### Ngữ cảnh hội thoại
-
-```python
-# Mỗi lượt hỏi:
-1. Đọc số khách / ngân sách / kiêng cữ từ câu hỏi hiện tại
-2. Bổ sung từ các lượt trước trong cùng cuộc hội thoại
-3. Truy xuất top-k món liên quan: mỗi món là 1 chunk, embedding Gemini (cache theo hash) + cosine;
-   lỗi embedding → xếp hạng theo từ khoá
-4. Gửi prompt kèm danh sách món + giá thật cho Gemini
-5. Hết thời gian / lỗi → model dự phòng → rule-based (trả fallback_reason)
-```
+### Phân tầng quyền & Human-in-the-Loop (HITL)
+- **Khách vãng lai:** Dùng ngay nút Trợ lý AI nổi ở mọi trang để tra cứu Contextual RAG, thực đơn/combo, bàn trống và báo giá cọc.
+- **Khách đã đăng nhập:** Toàn quyền xem lịch sử đơn, nhận mã VietQR (`AIDEP...`), xác nhận bàn thường 1 chạm, và tự động ghi nhận đặt bàn ngay khi SePay Webhook báo nhận cọc.
+- **Guardrail bắt buộc Quản trị viên duyệt (`/admin/ai-approvals`):** Đoàn ≥ 12 khách, Phòng VIP, ghép ≥ 3 bàn, cọc ≥ 600.000 ₫ hoặc Combo VIP, yêu cầu điều khoản đặc biệt (giảm giá, trang trí, mang rượu, xuất VAT), và hủy đơn đã đóng cọc.
 
 ---
 
@@ -356,7 +357,7 @@ Phía quản trị có bảng điều khiển doanh thu, quản lý thực đơn
 | Technology | Purpose |
 |:---:|:---|
 | ![Gemini](https://img.shields.io/badge/-Google_Gemini_3.5_Flash-4285F4?style=flat-square&logo=google&logoColor=white) | Sinh gợi ý thực đơn bằng tiếng Việt |
-| ![Embeddings](https://img.shields.io/badge/-Gemini_Embeddings-4285F4?style=flat-square&logo=google&logoColor=white) | Vector hoá món ăn cho RAG |
+| ![Embeddings](https://img.shields.io/badge/-Voyage_AI_voyage--4--lite-1F2937?style=flat-square) | Vector hoá món ăn cho RAG |
 | ![FastAPI](https://img.shields.io/badge/-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) | Dịch vụ AI riêng, chỉ PHP gọi được (token nội bộ) |
 | ![RAG](https://img.shields.io/badge/-RAG_+_Rule--based-FF6B6B?style=flat-square) | Truy xuất món liên quan, fallback khi không có Gemini |
 
@@ -548,6 +549,8 @@ GEMINI_FALLBACK_MODEL=gemini-3.5-flash
 
 # SePay webhook ngân hàng (tuỳ chọn, để tự xác nhận tiền cọc)
 SEPAY_WEBHOOK_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
 ```
 
 **4️⃣ Chạy web app**
